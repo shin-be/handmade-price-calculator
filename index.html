@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ハンドメイド価格計算ツール｜手元に残る額と時給換算 - 出品のしたくAI</title>
+<meta name="description" content="材料費・梱包費・送料・販売手数料・制作時間から、ハンドメイド作品の手元に残る額と時給換算、目標時給に必要な価格を無料で計算できます。">
+<style>
+:root{--bg:#fff8f1;--card:#fff;--ink:#2b2118;--muted:#7a6a5c;--accent:#e86a4a;--accent2:#f4a259;--line:#f0ddd0;--ok:#2e7d5b;--warn:#c0392b}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+header{text-align:center;padding:24px 0 8px}h1{font-size:26px;margin:0 0 8px;line-height:1.35}.sub{color:var(--muted);margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:20px;box-shadow:0 4px 20px rgba(180,110,60,.08)}
+label{display:block;font-weight:700;margin-top:16px}label:first-child{margin-top:0}
+.hint{font-weight:400;color:var(--muted);font-size:13px}
+input{width:100%;padding:12px;font-size:18px;border:1px solid var(--line);border-radius:10px;margin-top:6px;background:#fffdfb}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.result{background:linear-gradient(135deg,#fff3e8,#ffe9dc);border-radius:14px;padding:18px;margin-top:20px}
+.big{font-size:34px;font-weight:800}.big small{font-size:16px}
+.row{display:flex;justify-content:space-between;border-top:1px dashed var(--line);padding:8px 0}.row:first-of-type{border-top:none}
+.note{font-size:13px;color:var(--muted)}
+.cta{display:block;text-align:center;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;padding:16px;border-radius:999px;margin-top:20px;font-size:17px}
+.cta2{display:block;text-align:center;color:var(--accent);font-weight:700;margin-top:12px;text-decoration:none}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
+.warn{color:var(--warn);font-weight:700}.ok{color:var(--ok);font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>ハンドメイド価格計算ツール</h1>
+<p class="sub">その価格で、手元にいくら残る？ 時給換算はいくら？<br>入力するだけで自動計算します（無料・登録不要）</p>
+</header>
+
+<section class="card" aria-label="価格計算">
+<label>販売価格（円）</label>
+<input id="price" type="number" inputmode="numeric" value="3500" min="0">
+<div class="grid">
+<div><label>材料費（円）</label><input id="material" type="number" inputmode="numeric" value="800" min="0"></div>
+<div><label>制作時間（分）</label><input id="minutes" type="number" inputmode="numeric" value="120" min="0"></div>
+<div><label>梱包費（円）</label><input id="pack" type="number" inputmode="numeric" value="180" min="0"></div>
+<div><label>送料負担（円）<span class="hint"> 自分が負担する分</span></label><input id="ship" type="number" inputmode="numeric" value="250" min="0"></div>
+<div><label>販売手数料（%）<span class="hint"> 販売先により異なります</span></label><input id="feeRate" type="number" inputmode="decimal" value="10" min="0" max="99" step="0.1"></div>
+<div><label>目標の時給（円）</label><input id="targetHourly" type="number" inputmode="numeric" value="1000" min="0"></div>
+</div>
+
+<div class="result" aria-live="polite">
+<div>手元に残る額</div>
+<div class="big"><span id="remain">-</span><small> 円</small></div>
+<div class="row"><span>販売手数料</span><strong id="fee">-</strong></div>
+<div class="row"><span>時給換算</span><strong id="hourly">-</strong></div>
+<div class="row"><span>目標時給に必要な価格</span><strong id="needed">-</strong></div>
+<p id="verdict" class="note"></p>
+</div>
+<p class="note">計算式：手元に残る額 ＝ 価格 − 材料費 − 梱包費 − 送料負担 − 手数料（価格×手数料率）。時給換算 ＝ 手元に残る額 ÷（制作時間÷60）。税金・設備費・広告費などは含みません。目安としてご利用ください。売上を保証するものではありません。</p>
+</section>
+
+<section class="card">
+<h2 style="margin-top:0;font-size:20px">価格だけじゃなく、商品名・説明文も見直したい方へ</h2>
+<p>「出品のしたくAI」では、作品写真1枚と基本情報から、商品名・説明文の改善案、価格診断、タグ候補、SNS投稿文案の下書きをレポートでお送りする<strong>1作品無料診断（先着30件）</strong>を受付中です。</p>
+<a class="cta" href="https://tally.so/r/jeB8P6">1作品無料診断に申し込む（先着30件）</a>
+<a class="cta2" href="https://www.instagram.com/shuppin.shitaku.ai/">Instagram @shuppin.shitaku.ai を見る</a>
+</section>
+<footer>出品のしたくAI｜ハンドメイド作家の出品準備を手伝うサービス</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const yen=n=>Math.round(n).toLocaleString('ja-JP')+'円';
+function calc(){
+  const price=+$('price').value||0, material=+$('material').value||0, pack=+$('pack').value||0,
+        ship=+$('ship').value||0, rate=Math.min(Math.max(+$('feeRate').value||0,0),99)/100,
+        minutes=+$('minutes').value||0, target=+$('targetHourly').value||0;
+  const fee=price*rate, remain=price-material-pack-ship-fee;
+  const hourly=minutes>0?remain/(minutes/60):null;
+  const needed=rate<1?(material+pack+ship+target*(minutes/60))/(1-rate):null;
+  $('remain').textContent=Math.round(remain).toLocaleString('ja-JP');
+  $('fee').textContent=yen(fee);
+  $('hourly').textContent=hourly===null?'制作時間を入力してください':yen(hourly)+' / 時間';
+  $('needed').textContent=needed===null?'-':yen(Math.ceil(needed/10)*10)+' 以上';
+  const v=$('verdict');
+  if(remain<0){v.innerHTML='<span class="warn">この価格では赤字です。</span>材料費・送料・手数料を見直すか、価格を上げましょう。';}
+  else if(hourly!==null&&hourly<target){v.innerHTML='目標時給には届いていません。価格を上げる、制作時間を短くする、材料費を下げる、のどれかが必要です。';}
+  else if(hourly!==null){v.innerHTML='<span class="ok">目標時給を上回っています。</span>次は商品名・説明文・写真で「見つけてもらえる」工夫をしましょう。';}
+  else v.textContent='';
+}
+document.querySelectorAll('input').forEach(el=>el.addEventListener('input',calc));
+calc();
+</script>
+</body>
+</html>
