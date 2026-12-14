@@ -1,9 +1,11 @@
-# ハンドメイド価格計算ツール
+# ハンドメイド作家向け無料ツール（出品のしたくAI）
 
-材料費・梱包費・送料負担・販売手数料・制作時間から、手元に残る額と時給換算、目標時給に必要な価格を計算する無料Webツールです。
-
-- 公開ページ: GitHub Pages（有効化後にURLをここへ追記）
+- 価格計算ツール: https://shin-be.github.io/handmade-price-calculator/
+  材料費・梱包費・送料負担・販売手数料・制作時間から、手元に残る額・時給換算・目標時給に必要な価格を計算します。
+- 商品名チェック: https://shin-be.github.io/handmade-price-calculator/title-checker/
+  商品名の検索語・素材・用途・贈り物場面・サイズ情報の有無をスコア表示します。
 - 運営: 出品のしたくAI（Instagram: https://www.instagram.com/shuppin.shitaku.ai/ ）
 - 1作品無料診断（先着30件）: https://tally.so/r/jeB8P6
+- note: https://note.com/shuppinshitakuai
 
-計算はブラウザ内だけで行われ、入力値が送信されることはありません。結果は目安であり、売上を保証するものではありません。
+計算・判定はブラウザ内だけで行われ、入力値が送信されることはありません。結果は目安であり、売上や検索順位を保証するものではありません。
