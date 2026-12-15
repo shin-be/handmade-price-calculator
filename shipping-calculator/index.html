@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>発送・送料かんたん計算 | 出品のしたくAI</title>
+<meta name="description" content="ハンドメイド作品の梱包サイズと重さから、使える発送方法と送料の目安を比較できる無料ツール。">
+<style>
+body{font-family:sans-serif;background:#fff8ef;color:#333;margin:0;padding:20px;line-height:1.6}
+main{max-width:640px;margin:auto;background:#fff;border-radius:16px;padding:24px;box-shadow:0 2px 12px #0001}
+h1{font-size:1.4rem} label{display:block;margin:14px 0 4px;font-weight:bold}
+input,select{width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+button{width:100%;margin-top:20px;padding:14px;border:0;border-radius:10px;background:#e8833a;color:#fff;font-size:1rem;font-weight:bold}
+.card{border:1px solid #f0d9c4;border-radius:12px;padding:14px;margin-top:12px}
+.best{border-color:#e8833a;background:#fff3e6}
+small{color:#777}.cta{display:block;text-align:center;margin-top:24px;padding:14px;background:#333;color:#fff;border-radius:10px;text-decoration:none;font-weight:bold}
+</style></head><body><main>
+<h1>発送・送料かんたん計算</h1>
+<p>梱包後のサイズと重さから、使える発送方法と送料の目安を比較します。</p>
+<label>縦（cm）</label><input id="l" type="number" min="0" step="0.1" placeholder="例: 25">
+<label>横（cm）</label><input id="w" type="number" min="0" step="0.1" placeholder="例: 18">
+<label>高さ・厚さ（cm）</label><input id="h" type="number" min="0" step="0.1" placeholder="例: 2.5">
+<label>重さ（g）</label><input id="g" type="number" min="0" step="1" placeholder="例: 300">
+<label>発送先</label><select id="area"><option value="0">同じ地域・近県</option><option value="1">遠方（本州内など）</option><option value="2">北海道・沖縄・離島</option></select>
+<button onclick="calc()">送料の目安を見る</button>
+<div id="out"></div>
+<p><small>※料金は目安です。発送方法の条件・料金は変更される場合があります。発送前に各社の公式サイトで最新情報をご確認ください。入力値はブラウザ内だけで計算され、送信されません。</small></p>
+<a class="cta" href="https://tally.so/r/jeB8P6">1作品無料診断を受ける（先着30件）</a>
+<p><small>運営: 出品のしたくAI</small></p>
+</main><script>
+function calc(){
+ const l=+document.getElementById('l').value,w=+document.getElementById('w').value,
+ h=+document.getElementById('h').value,g=+document.getElementById('g').value,
+ area=+document.getElementById('area').value,out=document.getElementById('out');
+ if(!l||!w||!h||!g){out.innerHTML='<p>すべての項目を入力してください。</p>';return;}
+ const sum=l+w+h, long=Math.max(l,w), short=Math.min(l,w), methods=[];
+ if(long<=34&&short<=25&&h<=3&&g<=1000)methods.push(['クリックポスト',185,'厚さ3cm以内・1kg以内。追跡あり、ポスト投函。']);
+ if(long<=34&&short<=24.8&&h<=3&&g<=4000)methods.push(['レターパックライト',430,'厚さ3cm以内・4kg以内。ポスト投函。']);
+ if(long<=34&&short<=24.8&&g<=4000)methods.push(['レターパックプラス',600,'厚さ制限なし（封筒に入る範囲）・4kg以内。対面受取。']);
+ if(long<=31.2&&short<=22.8&&h<=2.5&&g<=1000)methods.push(['ネコポス',385,'厚さ2.5cm以内・1kg以内。料金は契約・持込方法で変動。']);
+ if(sum<=60&&g<=2000)methods.push(['宅急便コンパクト',[690,810,940][area]+'円前後','60サイズ相当・2kg以内。専用BOX代が別途必要な場合あり。']);
+ const size=sum<=60?60:sum<=80?80:sum<=100?100:sum<=120?120:0;
+ if(size)methods.push(['ゆうパック／宅急便（'+size+'サイズ）',[800,950,1400][area]+'円前後〜','サイズと地域で変動。持込割引等で下がる場合あり。']);
+ if(!methods.length){out.innerHTML='<div class="card">このサイズは定型の発送方法に収まりません。梱包を小さくするか、宅急便・ゆうパックの大型サイズをご確認ください。</div>';return;}
+ methods.sort((a,b)=>parseInt(a[1])-parseInt(b[1]));
+ out.innerHTML=methods.map((m,i)=>'<div class="card'+(i==0?' best':'')+'"><strong>'+m[0]+'</strong>：'+(typeof m[1]==='number'?m[1]+'円':m[1])+(i==0?'（最安の目安）':'')+'<br><small>'+m[2]+'</small></div>').join('')
+ +'<p><small>送料を価格に含めるか別にするかで手元に残る額が変わります。価格計算ツールとあわせてご確認ください。</small></p>';
+}
+</script></body></html>
