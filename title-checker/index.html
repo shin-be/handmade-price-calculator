@@ -11,27 +11,13 @@
 <meta property="og:description" content="商品名を入れるだけ。足りない情報と改善ポイントを無料でチェック。">
 <meta property="og:url" content="https://shin-be.github.io/handmade-price-calculator/title-checker/">
 <meta name="twitter:card" content="summary">
-<style>
-:root{--bg:#fff8f1;--card:#fff;--ink:#2b2118;--muted:#7a6a5c;--accent:#e86a4a;--line:#f0ddd0;--ok:#2e7d5b;--warn:#c0392b}
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
-.wrap{max-width:720px;margin:0 auto;padding:20px 16px 48px}
-header{text-align:center;padding:24px 0 8px}h1{font-size:26px;margin:0 0 8px;line-height:1.35}.sub{color:var(--muted);margin:0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:20px;box-shadow:0 4px 20px rgba(180,110,60,.08)}
-label{display:block;font-weight:700}input{width:100%;padding:12px;font-size:17px;border:1px solid var(--line);border-radius:10px;margin-top:6px;background:#fffdfb}
-.result{background:linear-gradient(135deg,#fff3e8,#ffe9dc);border-radius:14px;padding:18px;margin-top:20px}
-.big{font-size:38px;font-weight:800}.big small{font-size:16px}
-li{margin:6px 0}.ok{color:var(--ok);font-weight:700}.warn{color:var(--warn);font-weight:700}
-.note{font-size:13px;color:var(--muted)}
-.cta{display:block;text-align:center;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;padding:16px;border-radius:999px;margin-top:20px;font-size:17px}
-.cta2{display:block;text-align:center;color:var(--accent);font-weight:700;margin-top:12px;text-decoration:none}
-footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
-</style>
+<link rel="stylesheet" href="../style.css">
 </head>
-<body>
+<body><div class="site-head"><a class="logo" href="../">出品のしたく<span>AI</span></a><nav class="head-links"><a href="https://www.instagram.com/shuppin.shitaku.ai/">Instagram</a><a href="https://note.com/shuppinshitakuai">note</a></nav></div>
 <div class="wrap">
 <header>
-<h1>ハンドメイド商品名チェック</h1>
-<p class="sub">その商品名、探している人に届きますか？<br>入力するだけで30秒診断（無料・登録不要・送信なし）</p>
+<div style="text-align:center"><span class="eyebrow">ハンドメイド作家さんへ</span></div><h1 style="text-align:center">ハンドメイド商品名チェック</h1>
+<p class="sub">その商品名、探している人に届きますか？<br>入力するだけで30秒診断（無料・登録不要・送信なし）</p><div class="badges"><span>無料・登録不要</span><span>入力は送信されません</span><span>スマホで30秒</span></div>
 </header>
 
 <section class="card" aria-label="商品名チェック">
@@ -89,5 +75,8 @@ function check(){
 }
 $('title').addEventListener('input',check);check();
 </script>
-</body>
+<section class="tools"><h2>ほかの無料ツール</h2><div class="tool-grid"><a href="../"><b>価格計算</b><span>手元に残る額と時給換算</span></a><a href="../title-checker/"><b>商品名チェック</b><span>検索されやすい名前か30秒診断</span></a><a href="../shipping-calculator/"><b>発送・送料計算</b><span>使える発送方法と送料の目安</span></a><a href="../sale-simulator/"><b>セール利益シミュレーター</b><span>値引きしても利益が残るか</span></a></div>
+<div class="steps"><div><b>STEP 1</b>無料ツールで価格・商品名・送料をチェック</div><div><b>STEP 2</b>気になったら1作品無料診断へ（先着30件・入力3分）</div><div><b>STEP 3</b>3日以内に改善案レポートがメールで届きます</div></div></section>
+<footer>出品のしたくAI｜作品はそのまま。価格と伝え方を整えるお手伝い<br><a href="https://www.instagram.com/shuppin.shitaku.ai/">Instagram</a>／<a href="https://www.threads.com/@shuppin.shitaku.ai">Threads</a>／<a href="https://note.com/shuppinshitakuai">note</a><br>売上を保証するものではありません</footer>
+<a class="sticky-cta" href="https://tally.so/r/jeB8P6">1作品無料診断に申し込む<small>先着30件｜クレジットカード不要｜入力は3分ほど</small></a></body>
 </html>

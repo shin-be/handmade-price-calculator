@@ -3,19 +3,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>値引き・セール利益シミュレーター | 出品のしたくAI</title>
 <meta name="description" content="ハンドメイド作品の値引き率ごとに、手元に残る額と必要な販売個数の変化を計算できる無料ツール。">
-<style>
-body{font-family:sans-serif;background:#fff8ef;color:#333;margin:0;padding:20px;line-height:1.6}
-main{max-width:640px;margin:auto;background:#fff;border-radius:16px;padding:24px;box-shadow:0 2px 12px #0001}
-h1{font-size:1.4rem}label{display:block;margin:14px 0 4px;font-weight:bold}
-input{width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
-button{width:100%;margin-top:20px;padding:14px;border:0;border-radius:10px;background:#e8833a;color:#fff;font-size:1rem;font-weight:bold}
-table{width:100%;border-collapse:collapse;margin-top:16px;font-size:.92rem}
-th,td{border-bottom:1px solid #f0d9c4;padding:8px 4px;text-align:right}
-th:first-child,td:first-child{text-align:left}.warn{color:#c0392b;font-weight:bold}
-small{color:#777}.cta{display:block;text-align:center;margin-top:24px;padding:14px;background:#333;color:#fff;border-radius:10px;text-decoration:none;font-weight:bold}
-</style></head><body><main>
-<h1>値引き・セール利益シミュレーター</h1>
-<p>セールで何%まで値引きしても大丈夫か、手元に残る額と「同じ利益に必要な販売個数」で確認できます。</p>
+<link rel="stylesheet" href="../style.css"></head><body><div class="site-head"><a class="logo" href="../">出品のしたく<span>AI</span></a><nav class="head-links"><a href="https://www.instagram.com/shuppin.shitaku.ai/">Instagram</a><a href="https://note.com/shuppinshitakuai">note</a></nav></div><main>
+<div style="text-align:center"><span class="eyebrow">ハンドメイド作家さんへ</span></div><h1 style="text-align:center">値引き・セール利益シミュレーター</h1>
+<p>セールで何%まで値引きしても大丈夫か、手元に残る額と「同じ利益に必要な販売個数」で確認できます。</p><div class="badges"><span>無料・登録不要</span><span>入力は送信されません</span><span>スマホで30秒</span></div>
 <label>通常価格（円）</label><input id="price" type="number" min="0" placeholder="例: 3000">
 <label>原価合計（材料費+梱包費+送料負担、円）</label><input id="cost" type="number" min="0" placeholder="例: 1200">
 <label>販売手数料率（%）</label><input id="fee" type="number" min="0" step="0.1" value="10">
@@ -38,4 +28,7 @@ function calc(){
  out.innerHTML='<table><tr><th>値引き率</th><th>販売価格</th><th>1個の利益</th><th>同じ利益に必要な個数</th></tr>'+rows+'</table>'
  +'<p><small>「必要な個数」が2倍を超える値引きは、販売数が倍にならないと利益が減ります。セール前にご確認ください。</small></p>';
 }
-</script></body></html>
+</script><section class="tools"><h2>ほかの無料ツール</h2><div class="tool-grid"><a href="../"><b>価格計算</b><span>手元に残る額と時給換算</span></a><a href="../title-checker/"><b>商品名チェック</b><span>検索されやすい名前か30秒診断</span></a><a href="../shipping-calculator/"><b>発送・送料計算</b><span>使える発送方法と送料の目安</span></a><a href="../sale-simulator/"><b>セール利益シミュレーター</b><span>値引きしても利益が残るか</span></a></div>
+<div class="steps"><div><b>STEP 1</b>無料ツールで価格・商品名・送料をチェック</div><div><b>STEP 2</b>気になったら1作品無料診断へ（先着30件・入力3分）</div><div><b>STEP 3</b>3日以内に改善案レポートがメールで届きます</div></div></section>
+<footer>出品のしたくAI｜作品はそのまま。価格と伝え方を整えるお手伝い<br><a href="https://www.instagram.com/shuppin.shitaku.ai/">Instagram</a>／<a href="https://www.threads.com/@shuppin.shitaku.ai">Threads</a>／<a href="https://note.com/shuppinshitakuai">note</a><br>売上を保証するものではありません</footer>
+<a class="sticky-cta" href="https://tally.so/r/jeB8P6">1作品無料診断に申し込む<small>先着30件｜クレジットカード不要｜入力は3分ほど</small></a></body></html>
