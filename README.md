@@ -6,6 +6,12 @@
   商品名の検索語・素材・用途・贈り物場面・サイズ情報の有無をスコア表示します。
 - 発送・送料かんたん計算: https://shin-be.github.io/handmade-price-calculator/shipping-calculator/
   梱包サイズと重さから、使える発送方法と送料の目安を比較します。
+- 値引き・セール利益シミュレーター: https://shin-be.github.io/handmade-price-calculator/sale-simulator/
+  値引き率ごとに、手元に残る額と必要な販売個数の変化を計算します。
+- 商品説明文チェック: https://shin-be.github.io/handmade-price-calculator/description-checker/
+  商品説明文に足りない情報をチェックします。
+- イベント出店・委託販売 損益分岐計算: https://shin-be.github.io/handmade-price-calculator/event-profit-calculator/
+  出店料・固定費・委託手数料率から、損益分岐個数と目標利益に必要な個数を計算します。
 - 運営: 出品のしたくAI（Instagram: https://www.instagram.com/shuppin.shitaku.ai/ ）
 - 1作品無料診断（先着30件）: https://tally.so/r/jeB8P6
 - note: https://note.com/shuppinshitakuai
