@@ -246,3 +246,15 @@ footer a:hover{color:var(--terra-dark)}
   button:hover,.cta:hover,.tool-grid a:hover,.sticky-cta:hover{transform:none}
   .tool-grid a:hover::after{transform:translateY(-50%)}
 }
+
+/* ---------- Wix試作から学んだ強化要素（design-system.md 第10章） ---------- */
+.hero-visual{max-width:640px;margin:32px auto 0;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:linear-gradient(160deg,#FDF3E7,#F7E8D8)}
+.hero-visual svg{display:block;width:100%;height:auto}
+.problem{text-align:left}
+.problem-list{margin:0 0 16px;padding:0;list-style:none}
+.problem-list li{position:relative;margin:0;padding:12px 0 12px 32px;border-bottom:1px dashed var(--line)}
+.problem-list li:last-child{border-bottom:none}
+.problem-list li::before{content:"?";position:absolute;left:0;top:12px;width:22px;height:22px;border-radius:50%;background:#F3DCCB;color:var(--terra-dark);font-size:13px;font-weight:800;text-align:center;line-height:22px}
+.howto-label{margin-top:48px}
+.howto-title{margin-bottom:8px}
+.final-cta .note{margin:0 auto 16px;max-width:520px}
