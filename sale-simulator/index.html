@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>値引き・セール利益シミュレーター | 出品のしたくAI</title>
+<meta name="description" content="ハンドメイド作品の値引き率ごとに、手元に残る額と必要な販売個数の変化を計算できる無料ツール。">
+<style>
+body{font-family:sans-serif;background:#fff8ef;color:#333;margin:0;padding:20px;line-height:1.6}
+main{max-width:640px;margin:auto;background:#fff;border-radius:16px;padding:24px;box-shadow:0 2px 12px #0001}
+h1{font-size:1.4rem}label{display:block;margin:14px 0 4px;font-weight:bold}
+input{width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+button{width:100%;margin-top:20px;padding:14px;border:0;border-radius:10px;background:#e8833a;color:#fff;font-size:1rem;font-weight:bold}
+table{width:100%;border-collapse:collapse;margin-top:16px;font-size:.92rem}
+th,td{border-bottom:1px solid #f0d9c4;padding:8px 4px;text-align:right}
+th:first-child,td:first-child{text-align:left}.warn{color:#c0392b;font-weight:bold}
+small{color:#777}.cta{display:block;text-align:center;margin-top:24px;padding:14px;background:#333;color:#fff;border-radius:10px;text-decoration:none;font-weight:bold}
+</style></head><body><main>
+<h1>値引き・セール利益シミュレーター</h1>
+<p>セールで何%まで値引きしても大丈夫か、手元に残る額と「同じ利益に必要な販売個数」で確認できます。</p>
+<label>通常価格（円）</label><input id="price" type="number" min="0" placeholder="例: 3000">
+<label>原価合計（材料費+梱包費+送料負担、円）</label><input id="cost" type="number" min="0" placeholder="例: 1200">
+<label>販売手数料率（%）</label><input id="fee" type="number" min="0" step="0.1" value="10">
+<button onclick="calc()">シミュレーションする</button>
+<div id="out"></div>
+<p><small>※結果は目安です。手数料率は販売先・プランで変わります。入力値はブラウザ内だけで計算され、送信されません。売上を保証するものではありません。</small></p>
+<a class="cta" href="https://tally.so/r/jeB8P6">1作品無料診断を受ける（先着30件）</a>
+<p><small>運営: 出品のしたくAI</small></p>
+</main><script>
+function calc(){
+ const p=+document.getElementById('price').value,c=+document.getElementById('cost').value,
+ f=+document.getElementById('fee').value/100,out=document.getElementById('out');
+ if(!p){out.innerHTML='<p>通常価格を入力してください。</p>';return;}
+ const base=p*(1-f)-c; let rows='';
+ [0,5,10,15,20,30,40,50].forEach(d=>{
+   const sp=Math.round(p*(1-d/100)), profit=sp*(1-f)-c;
+   const need=profit>0&&base>0?(base/profit).toFixed(2)+'倍':'—';
+   rows+='<tr><td>'+d+'%OFF</td><td>'+sp.toLocaleString()+'円</td><td class="'+(profit<=0?'warn':'')+'">'+Math.round(profit).toLocaleString()+'円</td><td>'+need+'</td></tr>';
+ });
+ out.innerHTML='<table><tr><th>値引き率</th><th>販売価格</th><th>1個の利益</th><th>同じ利益に必要な個数</th></tr>'+rows+'</table>'
+ +'<p><small>「必要な個数」が2倍を超える値引きは、販売数が倍にならないと利益が減ります。セール前にご確認ください。</small></p>';
+}
+</script></body></html>
