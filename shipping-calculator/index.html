@@ -1,21 +1,23 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#FAF6EF">
 <title>発送・送料かんたん計算 | 出品のしたくAI</title>
 <meta name="description" content="ハンドメイド作品の梱包サイズと重さから、使える発送方法と送料の目安を比較できる無料ツール。">
-<link rel="stylesheet" href="../style.css"></head><body><div class="site-head"><a class="logo" href="../">出品のしたく<span>AI</span></a><nav class="head-links"><a href="https://www.instagram.com/shuppin.shitaku.ai/">Instagram</a><a href="https://note.com/shuppinshitakuai">note</a></nav></div><main>
-<div style="text-align:center"><span class="eyebrow">ハンドメイド作家さんへ</span></div><h1 style="text-align:center">発送・送料かんたん計算</h1>
-<p>梱包後のサイズと重さから、使える発送方法と送料の目安を比較します。</p><div class="badges"><span>無料・登録不要</span><span>入力は送信されません</span><span>スマホで30秒</span></div>
-<label>縦（cm）</label><input id="l" type="number" min="0" step="0.1" placeholder="例: 25">
-<label>横（cm）</label><input id="w" type="number" min="0" step="0.1" placeholder="例: 18">
-<label>高さ・厚さ（cm）</label><input id="h" type="number" min="0" step="0.1" placeholder="例: 2.5">
-<label>重さ（g）</label><input id="g" type="number" min="0" step="1" placeholder="例: 300">
-<label>発送先</label><select id="area"><option value="0">同じ地域・近県</option><option value="1">遠方（本州内など）</option><option value="2">北海道・沖縄・離島</option></select>
-<button onclick="calc()">送料の目安を見る</button>
+<link rel="stylesheet" href="../style.css"></head><body><div class="site-head"><a class="logo" href="../">出品のしたく<span>AI</span></a><nav class="head-links"><a href="https://www.instagram.com/shuppin.shitaku.ai/">Instagram</a><a href="https://note.com/shuppinshitakuai">note</a></nav></div><main><header><span class="eyebrow">Shipping Calculator</span><h1>発送・送料かんたん計算</h1>
+<p class="sub">梱包後のサイズと重さから、使える発送方法と送料の目安を比較します。</p><div class="badges"><span>無料・登録不要</span><span>入力は送信されません</span><span>スマホで30秒</span></div>
+<div class="cta-wrap"><a class="cta" href="https://tally.so/r/jeB8P6?utm_source=shipping_calculator&utm_medium=tool_site&utm_campaign=free_diagnosis">1作品無料診断に申し込む（先着30件）</a><span class="cta-note">無料｜クレジットカード不要｜入力は3分ほど｜24時間以内にメールでお届け</span></div>
+</header><section class="card" aria-label="発送・送料計算">
+<label for="l">縦（cm）</label><input id="l" type="number" inputmode="decimal" min="0" step="0.1" placeholder="例: 25">
+<label for="w">横（cm）</label><input id="w" type="number" inputmode="decimal" min="0" step="0.1" placeholder="例: 18">
+<label for="h">高さ・厚さ（cm）</label><input id="h" type="number" inputmode="decimal" min="0" step="0.1" placeholder="例: 2.5">
+<label for="g">重さ（g）</label><input id="g" type="number" inputmode="numeric" min="0" step="1" placeholder="例: 300">
+<label for="area">発送先</label><select id="area"><option value="0">同じ地域・近県</option><option value="1">遠方（本州内など）</option><option value="2">北海道・沖縄・離島</option></select>
+<button type="button" onclick="calc()">送料の目安を見る</button>
 <div id="out"></div>
 <p><small>※料金は目安です。発送方法の条件・料金は変更される場合があります。発送前に各社の公式サイトで最新情報をご確認ください。入力値はブラウザ内だけで計算され、送信されません。</small></p>
-<a class="cta" href="https://tally.so/r/jeB8P6?utm_source=shipping_calculator&utm_medium=tool_site&utm_campaign=free_diagnosis">1作品無料診断を受ける（先着30件）</a>
-<p><small>運営: 出品のしたくAI</small></p>
+<a class="cta" href="https://tally.so/r/jeB8P6?utm_source=shipping_calculator&utm_medium=tool_site&utm_campaign=free_diagnosis">1作品無料診断に申し込む（先着30件）</a><span class="cta-note">無料｜クレジットカード不要｜入力は3分ほど｜24時間以内にメールでお届け</span>
+<p><small>運営: 出品のしたくAI</small></p></section>
 </main><script>
 function calc(){
  const l=+document.getElementById('l').value,w=+document.getElementById('w').value,
@@ -35,14 +37,15 @@ function calc(){
  out.innerHTML=methods.map((m,i)=>'<div class="card'+(i==0?' best':'')+'"><strong>'+m[0]+'</strong>：'+(typeof m[1]==='number'?m[1]+'円':m[1])+(i==0?'（最安の目安）':'')+'<br><small>'+m[2]+'</small></div>').join('')
  +'<p><small>送料を価格に含めるか別にするかで手元に残る額が変わります。価格計算ツールとあわせてご確認ください。</small></p>';
 }
-</script><section class="card"><h2 style="margin-top:0;font-size:20px">安心の約束</h2>
+</script><section class="card"><h2>安心の約束</h2>
 <p>作品を直す診断ではありません。写真・商品名・説明文が、買う人にどう伝わっているかを確認します。</p>
 <p>・送る写真は今お使いの商品写真で大丈夫です。撮り直しは不要です。<br>
 ・写真は診断レポート作成にのみ使用し、SNSや事例紹介に掲載しません。二次利用もしません。<br>
 ・無料診断はここで完了です。有料プランへの申込がなくても、レポートはそのままお使いいただけます。<br>
 ・申込から24時間以内に、良い点・まず直す3点・そのまま使える文案・価格診断をお送りします。</p>
 <a class="cta2" href="../sample/">届くレポートのサンプルを見る（架空の作品例）</a></section>
-<section class="tools"><h2>ほかの無料ツール</h2><div class="tool-grid"><a href="../"><b>価格計算</b><span>手元に残る額と時給換算</span></a><a href="../title-checker/"><b>商品名チェック</b><span>検索されやすい名前か30秒診断</span></a><a href="../shipping-calculator/"><b>発送・送料計算</b><span>使える発送方法と送料の目安</span></a><a href="../sale-simulator/"><b>セール利益シミュレーター</b><span>値引きしても利益が残るか</span></a><a href="../description-checker/"><b>説明文チェック</b><span>足りない情報を30秒で確認</span></a><a href="../sample/"><b>無料診断サンプル</b><span>届くレポートの中身を見る</span></a></div>
+<section class="tools"><p class="section-label">Free Tools</p><h2>ほかの無料ツール</h2><div class="tool-grid"><a href="../"><b>価格計算</b><span>手元に残る額と時給換算</span></a><a href="../title-checker/"><b>商品名チェック</b><span>検索されやすい名前か30秒診断</span></a><a href="../shipping-calculator/"><b>発送・送料計算</b><span>使える発送方法と送料の目安</span></a><a href="../sale-simulator/"><b>セール利益シミュレーター</b><span>値引きしても利益が残るか</span></a><a href="../description-checker/"><b>説明文チェック</b><span>足りない情報を30秒で確認</span></a><a href="../sample/"><b>無料診断サンプル</b><span>届くレポートの中身を見る</span></a></div>
 <div class="steps"><div><b>STEP 1</b>無料ツールで価格・商品名・送料をチェック</div><div><b>STEP 2</b>気になったら1作品無料診断へ（先着30件・入力3分）</div><div><b>STEP 3</b>24時間以内に改善案レポートがメールで届きます</div></div></section>
+<section class="final-cta"><p class="section-label">Free Diagnosis</p><div class="cta-wrap"><a class="cta" href="https://tally.so/r/jeB8P6?utm_source=shipping_calculator&utm_medium=tool_site&utm_campaign=free_diagnosis">1作品無料診断に申し込む（先着30件）</a><span class="cta-note">無料｜クレジットカード不要｜入力は3分ほど｜24時間以内にメールでお届け</span></div></section>
 <footer>出品のしたくAI｜作品はそのまま。価格と伝え方を整えるお手伝い<br><a href="https://www.instagram.com/shuppin.shitaku.ai/">Instagram</a>／<a href="https://www.threads.com/@shuppin.shitaku.ai">Threads</a>／<a href="https://note.com/shuppinshitakuai">note</a><br>売上を保証するものではありません</footer>
 <a class="sticky-cta" href="https://tally.so/r/jeB8P6?utm_source=shipping_calculator_sticky&utm_medium=tool_site&utm_campaign=free_diagnosis">1作品無料診断に申し込む<small>先着30件｜クレジットカード不要｜入力は3分ほど</small></a></body></html>
