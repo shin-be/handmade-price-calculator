@@ -1,5 +1,14 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="ja"><head><meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-10P26259W8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-10P26259W8');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#FAF6EF">
 <title>商品説明文チェック｜足りない情報を30秒で確認 - 出品のしたくAI</title>
 <meta name="description" content="minne・Creemaの商品説明文を貼るだけで、素材・サイズ・重さ・発送・ギフト対応など、買う人が知りたい情報が揃っているか無料でチェックできます。入力は送信されません。">
@@ -64,4 +73,5 @@ document.getElementById('check').addEventListener('click',()=>{
  document.getElementById('score').textContent=Math.min(score,100);items.innerHTML=html;
  verdict.textContent=score>=80?'買う判断に必要な情報がよく揃っています。次は商品名や写真との一貫性を見直しましょう。':score>=50?'土台はできています。「足すと安心」の項目を1〜2個足すだけでも、買う人の迷いが減ります。':'情報がまだ少なめです。素材・サイズ・発送の3つから足してみてください。分からない項目は無理に書かず、確認してから足すのが安全です。';
 });
-</script><script src="../reveal.js" defer></script></body></html>
+</script><script src="../reveal.js" defer></script><p class="privacy-note" style="font-size:12px;color:var(--muted,#6E655C);text-align:center;padding:16px 20px;">アクセス解析にGoogle Analyticsを使用しています。ツールへの入力値は送信されません。</p>
+</body></html>
