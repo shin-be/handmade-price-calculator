@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://shin-be.github.io/handmade-price-calculator/</loc></url>
-  <url><loc>https://shin-be.github.io/handmade-price-calculator/title-checker/</loc></url>
-  <url><loc>https://shin-be.github.io/handmade-price-calculator/shipping-calculator/</loc></url>
-  <url><loc>https://shin-be.github.io/handmade-price-calculator/sale-simulator/</loc></url>
-  <url><loc>https://shin-be.github.io/handmade-price-calculator/description-checker/</loc></url>
-  <url><loc>https://shin-be.github.io/handmade-price-calculator/event-profit-calculator/</loc></url>
-  <url><loc>https://shin-be.github.io/handmade-price-calculator/sample/</loc></url>
+  <url><loc>https://shin-be.github.io/handmade-price-calculator/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://shin-be.github.io/handmade-price-calculator/description-checker/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://shin-be.github.io/handmade-price-calculator/event-profit-calculator/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://shin-be.github.io/handmade-price-calculator/sale-simulator/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://shin-be.github.io/handmade-price-calculator/sample/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://shin-be.github.io/handmade-price-calculator/shipping-calculator/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://shin-be.github.io/handmade-price-calculator/title-checker/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://shin-be.github.io/handmade-price-calculator/guide/pricing/</loc><lastmod>2026-12-16</lastmod></url>
 </urlset>
