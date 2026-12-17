@@ -14,6 +14,8 @@
   出店料・固定費・委託手数料率から、損益分岐個数と目標利益に必要な個数を計算します。
 - 発送予定日・リードタイム文ジェネレーター: https://shin-be.github.io/handmade-price-calculator/lead-time-generator/
   受注日・制作日数・発送準備日数から発送予定日とお届け目安日を試算し、案内文を作成します。
+- 梱包資材1個あたりコスト計算: https://shin-be.github.io/handmade-price-calculator/packaging-cost-calculator/
+  資材の購入価格・入数・1個あたり使用数から、作品1個あたりの梱包費と月額・年額の目安を試算します。
 - 運営: 出品のしたくAI（Instagram: https://www.instagram.com/shuppin.shitaku.ai/ ）
 - 1作品無料診断（先着30件）: https://tally.so/r/jeB8P6
 - note: https://note.com/shuppinshitakuai
