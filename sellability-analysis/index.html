@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-10P26259W8"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-10P26259W8');
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#FAF6EF">
+<title>売れやすさ分析｜商品と文面を無料で採点・改善案まで - 出品のしたくAI</title>
+<meta name="description" content="作品情報を入れるだけで、価格の利益残り・検索されやすさ・説明文の情報量・ギフト訴求・季節性・価格帯をスコア化。改善版の商品名案3つ・説明文案・タグ候補・SNS投稿案まで無料で作れます。入力は送信されません。">
+<link rel="canonical" href="https://shin-be.github.io/handmade-price-calculator/sellability-analysis/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="売れやすさ分析｜商品と文面を無料で採点・改善案まで">
+<meta property="og:description" content="どのような商品が売れやすいか、どのような文面なら伝わるか。6つの軸で採点し、コピペできる改善案まで出します。">
+<meta property="og:url" content="https://shin-be.github.io/handmade-price-calculator/sellability-analysis/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<style>
+textarea{width:100%;padding:13px 14px;font-size:16px;border:1.5px solid var(--line,#eadfce);border-radius:12px;margin-top:6px;background:#fff;color:var(--ink);font-family:inherit;line-height:1.7}
+textarea:focus{outline:2px solid var(--sage,#8a9b7e);border-color:var(--sage,#8a9b7e)}
+.score-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+@media(max-width:560px){.score-grid{grid-template-columns:1fr}}
+.score-box{background:#fff;border:1px solid var(--line,#eadfce);border-radius:16px;padding:16px}
+.score-box b{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:16px}
+.score-num{font-size:30px;font-weight:800;font-family:"Hiragino Mincho ProN","Yu Mincho",serif}
+.score-num small{font-size:14px;color:var(--muted)}
+.bar{height:10px;border-radius:999px;background:#f7ead9;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--terra,#c96f4a);border-radius:999px;transition:width.4s ease}
+.copy-box{background:#fff;border:1px dashed var(--brown,#8a5a3b);border-radius:14px;padding:16px;margin-top:10px;white-space:pre-wrap;word-break:break-word;font-size:15px;line-height:1.8}
+.copy-btn{width:auto;margin-top:10px;padding:10px 22px;font-size:14px;min-height:44px}
+.photo-preview{max-width:220px;border-radius:14px;margin-top:10px;display:none;border:1px solid var(--line,#eadfce)}
+ul.tight{margin:8px 0;padding-left:20px}
+</style></head>
+<body><div class="site-head"><a class="logo" href="../">出品のしたく<span>AI</span></a><nav class="head-links"><a href="https://www.instagram.com/shuppin.shitaku.ai/">Instagram</a><a href="https://note.com/shuppinshitakuai">note</a></nav></div>
+<main>
+<header><span class="eyebrow">Sellability Analysis</span><h1>売れやすさ分析</h1>
+<p class="sub">ハンドメイド作家さんへ。作品情報を入れるだけで、<br>「どのような商品が売れやすいか」「どのような文面なら伝わるか」を<br>6つの軸で採点し、コピペできる改善案まで出します。</p>
+<div class="badges"><span>無料・登録不要</span><span>入力は送信されません</span><span>架空例入りで即試せる</span></div>
+<div class="hero-visual" aria-hidden="true"><svg viewBox="0 0 720 180" role="presentation" focusable="false"><path d="M60 180V90a90 90 0 0 1 180 0v90Z" fill="#F3E3D3"/><path d="M270 180V70a70 70 0 0 1 140 0v110Z" fill="#EAD9C2"/><path d="M440 180V95a80 80 0 0 1 160 0v85Z" fill="#F7EAD9"/><circle cx="150" cy="86" r="34" fill="none" stroke="#C96F4A" stroke-width="3" stroke-dasharray="7 7"/><circle cx="340" cy="66" r="24" fill="none" stroke="#8A9B7E" stroke-width="3" stroke-dasharray="6 6"/><path d="M470 130l36-44 30 24 44-52" fill="none" stroke="#A85532" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="580" cy="58" r="7" fill="#C96F4A"/><path d="M40 158c120-34 220 22 340-6s220-20 300 4" fill="none" stroke="#A85532" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round"/></svg></div>
+<div class="cta-wrap"><a class="cta" href="https://tally.so/r/jeB8P6?utm_source=sellability_analysis&utm_medium=tool_site&utm_campaign=free_diagnosis">1作品無料診断に申し込む（先着30件）</a><span class="cta-note">無料｜クレジットカード不要｜入力は3分ほど｜24時間以内にメールでお届け</span></div>
+</header>
+
+<section class="card problem"><p class="section-label">Problem</p><h2>こんな悩み、ありませんか？</h2>
+<ul class="problem-list">
+<li>作品は作れるのに、商品名と説明文で止まって出品が遅れる</li>
+<li>価格を感覚で決めていて、手元にいくら残るのか分からない</li>
+<li>直す場所が多すぎて、まず何から手を付ければいいか分からない</li>
+</ul>
+<p class="note">下の分析で、強み・弱みと「まず直す3点」を数字で確認できます。作品そのものを否定する判定ではありません。</p></section>
+
+<section class="card" aria-label="売れやすさ分析フォーム">
+<p class="section-label">Analysis</p><h2>作品情報を入れて分析する</h2>
+<p class="note">最初から入っているのは架空の作品例です。ご自身の作品に書き換えてください。入力・写真はブラウザ内だけで処理し、外部へ送信・保存されません。分からない項目は空欄で大丈夫です（「要確認」と表示します）。</p>
+<div class="grid">
+<div><label for="genre">ジャンル</label>
+<select id="genre">
+<option value="アクセサリー" selected>アクセサリー</option>
+<option value="布小物・バッグ">布小物・バッグ</option>
+<option value="陶器・ガラス">陶器・ガラス</option>
+<option value="紙もの・文具">紙もの・文具</option>
+<option value="ベビー・キッズ用品">ベビー・キッズ用品</option>
+<option value="インテリア雑貨">インテリア雑貨</option>
+<option value="その他">その他</option>
+</select></div>
+<div><label for="channel">販売先</label>
+<select id="channel">
+<option value="minne" selected>minne</option><option value="Creema">Creema</option>
+<option value="BASE">BASE</option><option value="Etsy">Etsy</option>
+<option value="委託販売・イベント">委託販売・イベント</option><option value="まだ決めていない">まだ決めていない</option>
+</select></div>
+</div>
+<label for="title">現在の商品名</label>
+<input id="title" type="text" value="パールピアス">
+<label for="material">素材・サイズ・重さ<span class="hint"> 分かる範囲で</span></label>
+<input id="material" type="text" value="淡水パール・真鍮、全長約3.2cm、片耳約2.1g">
+<div class="grid">
+<div><label for="price">価格（円）</label><input id="price" type="number" inputmode="numeric" min="0" value="2400"></div>
+<div><label for="materialCost">材料費（円）</label><input id="materialCost" type="number" inputmode="numeric" min="0" value="650"></div>
+<div><label for="minutes">制作時間（分）</label><input id="minutes" type="number" inputmode="numeric" min="0" value="45"></div>
+<div><label for="pack">梱包費（円）</label><input id="pack" type="number" inputmode="numeric" min="0" value="180"></div>
+<div><label for="ship">送料負担（円）<span class="hint"> 自分が負担する分</span></label><input id="ship" type="number" inputmode="numeric" min="0" value="250"></div>
+<div><label for="feeRate">販売手数料（%）<span class="hint"> 販売先により異なります</span></label><input id="feeRate" type="number" inputmode="decimal" min="0" max="99" step="0.1" value="10"></div>
+<div><label for="gift">ギフト用途</label>
+<select id="gift">
+<option value="対応できる" selected>ギフト包装に対応できる</option>
+<option value="対応できない">ギフト包装には対応できない</option>
+<option value="未設定">まだ決めていない</option>
+</select></div>
+<div><label for="season">季節イベント</label>
+<select id="season">
+<option value="通年" selected>通年（季節を問わない）</option>
+<option value="クリスマス">クリスマス</option><option value="母の日">母の日</option>
+<option value="入学・新生活">入学・新生活</option><option value="夏">夏</option>
+<option value="バレンタイン">バレンタイン</option><option value="ハロウィン">ハロウィン</option>
+</select></div>
+</div>
+<label for="desc">現在の説明文</label>
+<textarea id="desc" rows="6">淡水パールを使ったピアスです。普段使いにもおすすめです。</textarea>
+<label for="photo">作品写真（任意・プレビュー表示のみ）<span class="hint"> 外部送信しません</span></label>
+<input id="photo" type="file" accept="image/*">
+<img id="photoPreview" class="photo-preview" alt="選択した作品写真のプレビュー">
+<button id="analyze" type="button">売れやすさを分析する</button>
+<p class="note">分析は入力された事実だけを使います。素材・効能などを推測で足すことはありません。結果は試算・目安で、売上を保証するものではありません。</p>
+</section>
+
+<section class="card" id="resultCard" aria-live="polite">
+<p class="section-label">Result</p><h2>分析結果</h2>
+<div class="result"><div>総合スコア（目安）</div>
+<div class="big"><span id="totalScore">-</span><small> / 100点</small></div>
+<p id="totalVerdict" class="note"></p></div>
+<div class="score-grid" id="scoreGrid"></div>
+<h2 style="margin-top:28px">強み</h2><ul class="tight" id="strengths"></ul>
+<h2>弱み・伸びしろ</h2><ul class="tight" id="weaknesses"></ul>
+<h2>まず直す3点</h2><ol class="tight" id="priorities"></ol>
+<p class="note">※スコアは入力内容とキーワードの有無による目安です。写真の質・在庫・レビュー数などは含みません。実際の状況とは異なる場合があります。</p>
+<div class="cta-wrap"><a class="cta" href="https://tally.so/r/jeB8P6?utm_source=sellability_analysis_result&utm_medium=tool_site&utm_campaign=free_diagnosis">1作品無料診断に申し込む（先着30件）</a><span class="cta-note">無料｜クレジットカード不要｜入力は3分ほど｜24時間以内にメールでお届け</span></div>
+</section>
+
+<section class="card" aria-live="polite">
+<p class="section-label">Copywriting</p><h2>文面の改善案（コピペできます）</h2>
+<p class="note">入力された事実だけから作った下書きです。事実と違う部分がないか、公開前に必ずご確認ください。不明な項目は「要確認」と表示しています。</p>
+<h2 style="font-size:18px">商品名案 3つ</h2>
+<div class="copy-box" id="titleIdeas"></div>
+<button class="copy-btn" type="button" data-copy="titleIdeas">商品名案をコピー</button>
+<h2 style="font-size:18px;margin-top:26px">説明文案</h2>
+<div class="copy-box" id="descIdea"></div>
+<button class="copy-btn" type="button" data-copy="descIdea">説明文案をコピー</button>
+<h2 style="font-size:18px;margin-top:26px">タグ候補</h2>
+<div class="copy-box" id="tagIdeas"></div>
+<button class="copy-btn" type="button" data-copy="tagIdeas">タグ候補をコピー</button>
+<h2 style="font-size:18px;margin-top:26px">SNS投稿案</h2>
+<div class="copy-box" id="snsIdea"></div>
+<button class="copy-btn" type="button" data-copy="snsIdea">SNS投稿案をコピー</button>
+<p class="note" id="copyMsg"></p>
+</section>
+
+<section class="card"><p class="section-label">Promise</p><h2>安心の約束</h2>
+<p>作品を直す診断ではありません。写真・商品名・説明文が、買う人にどう伝わっているかを確認します。</p>
+<p>・送る写真は今お使いの商品写真で大丈夫です。撮り直しは不要です。<br>
+・写真は診断レポート作成にのみ使用し、SNSや事例紹介に掲載しません。二次利用もしません。<br>
+・無料診断はここで完了です。有料プランへの申込がなくても、レポートはそのままお使いいただけます。<br>
+・申込から24時間以内に、良い点・まず直す3点・そのまま使える文案・価格診断をお送りします。</p>
+<a class="cta2" href="../sample/">届くレポートのサンプルを見る（架空の作品例）</a></section>
+
+<section class="tools"><p class="section-label">Free Tools</p><h2>ほかの無料ツール</h2>
+<div class="tool-grid">
+<a href="../"><b>価格計算</b><span>手元に残る額と時給換算</span></a>
+<a href="../title-checker/"><b>商品名チェック</b><span>検索されやすい名前か30秒診断</span></a>
+<a href="../description-checker/"><b>説明文チェック</b><span>足りない情報を30秒で確認</span></a>
+<a href="../shipping-calculator/"><b>発送・送料計算</b><span>使える発送方法と送料の目安</span></a>
+<a href="../sale-simulator/"><b>セール利益シミュレーター</b><span>値引きしても利益が残るか</span></a>
+<a href="../sample/"><b>無料診断サンプル</b><span>届くレポートの中身を見る</span></a>
+</div>
+<p class="section-label howto-label">How to Use</p><h2 class="howto-title">使い方</h2>
+<div class="steps"><div><b>STEP 1</b>作品情報を入れて、売れやすさと文面を分析</div><div><b>STEP 2</b>気になったら1作品無料診断へ（先着30件・入力3分）</div><div><b>STEP 3</b>24時間以内に改善案レポートがメールで届きます</div></div>
+</section>
+
+<section class="card"><p class="section-label">FAQ</p><h2>よくある質問</h2>
+<p><strong>スコアが高ければ売れますか？</strong><br>売上を保証するものではありません。価格・言葉・情報量の整い具合を見る目安です。写真や在庫、販売先での見せ方も大切です。</p>
+<p><strong>入力した内容や写真は送信されますか？</strong><br>いいえ。分析も写真プレビューもブラウザ内だけで行われ、入力内容は送信・保存されません。</p>
+<p><strong>改善案はそのまま使えますか？</strong><br>下書きとしてお使いください。素材・サイズ・発送条件など、事実と違う部分がないか公開前にご確認ください。不明な項目は「要確認」と表示しています。</p>
+<p><strong>もっと詳しく見てもらえますか？</strong><br>1作品無料診断（先着30件）では、作品写真と基本情報から、商品名・説明文の改善案、価格診断、タグ候補、SNS投稿文案を24時間以内にメールでお送りします。</p>
+</section>
+
+<section class="final-cta"><p class="note">※結果は試算・目安です。実際の状況とは異なる場合があります。売上を保証するものではありません。</p>
+<p class="section-label">Free Diagnosis</p>
+<div class="cta-wrap"><a class="cta" href="https://tally.so/r/jeB8P6?utm_source=sellability_analysis_footer&utm_medium=tool_site&utm_campaign=free_diagnosis">1作品無料診断に申し込む（先着30件）</a><span class="cta-note">無料｜クレジットカード不要｜入力は3分ほど｜24時間以内にメールでお届け</span></div></section>
+</main>
+<footer>出品のしたくAI｜作品はそのまま。価格と伝え方を整えるお手伝い<br><a href="https://www.instagram.com/shuppin.shitaku.ai/">Instagram</a>／<a href="https://www.threads.com/@shuppin.shitaku.ai">Threads</a>／<a href="https://note.com/shuppinshitakuai">note</a><br>売上を保証するものではありません</footer>
+<a class="sticky-cta" href="https://tally.so/r/jeB8P6?utm_source=sellability_analysis_sticky&utm_medium=tool_site&utm_campaign=free_diagnosis">1作品無料診断に申し込む<small>先着30件｜クレジットカード不要｜入力は3分ほど</small></a>
+<script src="../reveal.js" defer></script>
+<p class="privacy-note" style="font-size:12px;color:var(--muted,#6E655C);text-align:center;padding:16px 20px;">アクセス解析にGoogle Analyticsを使用しています。ツールへの入力値は送信されません。</p>
+<script>
+const $=id=>document.getElementById(id);
+const yen=n=>Math.round(n).toLocaleString('ja-JP')+'円';
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const genreWords={'アクセサリー':['ピアス','イヤリング','ネックレス','ブレスレット','リング','アクセサリー'],
+'布小物・バッグ':['ポーチ','バッグ','トート','巾着','布小物','ハンカチ'],
+'陶器・ガラス':['陶器','マグ','器','皿','ガラス','花瓶'],
+'紙もの・文具':['カード','ノート','シール','レター','紙','文具'],
+'ベビー・キッズ用品':['ベビー','キッズ','スタイ','入学','入園','子ども'],
+'インテリア雑貨':['インテリア','雑貨','リース','キャンドル','置物','壁飾り'],
+'その他':[]};
+const descChecks=[
+['素材',/(素材|材質|コットン|リネン|麻|綿|ウール|革|レザー|陶|磁器|ガラス|樹脂|レジン|真鍮|シルバー|ゴールド|パール|天然石|木材|和紙)/,'素材名を具体的に書く'],
+['サイズ',/(サイズ|cm|mm|㎝|縦|横|高さ|直径|長さ|幅)/,'サイズを数字で書く'],
+['重さ',/(重さ|重量|g\b|グラム|軽い|軽量)/,'重さや使い心地を書く'],
+['発送・送料',/(発送|送料|配送|郵送|宅配|クリックポスト|レターパック|定形外)/,'発送方法・送料・日数を書く'],
+['ギフト対応',/(ギフト|プレゼント|贈り物|ラッピング|包装|熨斗|のし)/,'ギフト包装の可否を書く'],
+['お手入れ・注意',/(お手入れ|保管|水濡れ|変色|個体差|色味|注意|アレルギー)/,'お手入れや個体差などの注意を書く'],
+['使う場面',/(普段使い|日常|お出かけ|仕事|通勤|入学|卒業|結婚式|誕生日|母の日|クリスマス|おすすめ)/,'誰のどんな場面におすすめか書く'],
+['こだわり',/(こだわり|手作り|ハンドメイド|一点もの|手描き|手編み|手縫い|丁寧)/,'作り手のこだわりを1つ書く']];
+function analyze(){
+const genre=$('genre').value, channel=$('channel').value, title=$('title').value.trim(),
+material=$('material').value.trim(), desc=$('desc').value.trim(),
+price=+$('price').value||0, matCost=+$('materialCost').value||0, minutes=+$('minutes').value||0,
+pack=+$('pack').value||0, ship=+$('ship').value||0,
+rate=Math.min(Math.max(+$('feeRate').value||0,0),99)/100,
+gift=$('gift').value, season=$('season').value;
+const fee=price*rate, remain=price-matCost-pack-ship-fee;
+const hourly=minutes>0?remain/(minutes/60):null;
+const margin=price>0?remain/price*100:0;
+// 1 利益
+let profitScore, profitNote;
+if(price<=0||minutes<=0){profitScore=30;profitNote='価格と制作時間を入れると、手元に残る額と時給換算が分かります（要確認）。';}
+else if(remain<0){profitScore=10;profitNote='この価格では赤字の試算です。手元 '+yen(remain)+'。価格・材料費・送料の見直しが必要です。';}
+else{
+profitScore=hourly>=2000?95:hourly>=1500?85:hourly>=1000?70:hourly>=700?55:hourly>=400?40:25;
+profitNote='手元に残る額 '+yen(remain)+'（利益率 約'+Math.round(margin)+'%）、時給換算 約'+yen(hourly)+'。'+(hourly>=1000?'作り続けられる水準の目安です。':'時給換算が低めです。価格を上げるか、制作時間を短くできないか検討しましょう。');
+}
+// 2 検索されやすさ
+const gw=genreWords[genre]||[];
+const hasGenreWord=gw.some(w=>title.includes(w))||title.includes(genre.split('・')[0]);
+const matWords=material.split(/[・、,\s]+/).filter(w=>w.length>=2&&!/\d/.test(w));
+const hasMatWord=matWords.some(w=>title.includes(w));
+const hasUseWord=/(ギフト|プレゼント|贈り物|普段使い|お出かけ|入学|卒業|誕生日|母の日|クリスマス|夏|冬|春|秋)/.test(title);
+const hasNum=/\d/.test(title);
+let searchScore=20+(hasGenreWord?25:0)+(hasMatWord?25:0)+(hasUseWord?15:0)+(hasNum?5:0)+((title.length>=15&&title.length<=45)?10:title.length>=8?5:0);
+searchScore=Math.min(searchScore,100);
+const searchNote='商品名「'+(title||'（未入力・要確認）')+'」'+(hasGenreWord?'にジャンル語あり。':'にジャンル語がありません。')+(hasMatWord?'素材語も入っています。':'素材語を入れると検索で見つけてもらいやすくなります。')+(hasUseWord?'用途・場面の言葉もあります。':'贈り先や使う場面の言葉があると、探している人に届きやすくなります。');
+// 3 説明文の情報量
+let got=0;const missing=[];
+descChecks.forEach(([name,re,hint])=>{if(re.test(desc+' '+material))got++;else missing.push(hint);});
+const lenBonus=desc.length>=200?20:desc.length>=100?12:desc.length>=50?6:0;
+const descScore=Math.min(Math.round(got/descChecks.length*80)+lenBonus,100);
+const descNote='買う判断に必要な情報 '+got+'/'+descChecks.length+' 項目が入っています。'+(missing.length?'足すと安心: '+missing.slice(0,3).join('／')+'。':'情報がよく揃っています。');
+// 4 ギフト訴求
+const giftWord=/(ギフト|プレゼント|贈り物|ラッピング|包装|誕生日|母の日|お祝い)/.test(title+' '+desc);
+let giftScore, giftNote;
+if(gift==='対応できる'){giftScore=giftWord?90:65;giftNote=giftWord?'ギフト対応と贈り物場面が伝わっています。':'ギフト包装に対応できるなら、商品名か説明文に「ギフト」「プレゼント」の言葉を入れましょう。';}
+else if(gift==='未設定'){giftScore=40;giftNote='ギフト包装の可否が未設定です。対応できるかどうかを決めて明記すると、贈り物を探す人の迷いが減ります（要確認）。';}
+else{giftScore=35;giftNote='ギフト包装に未対応でも、「自分へのご褒美」など買う場面を書くと伝わりやすくなります。';}
+// 5 季節性
+const seasonWord=season!=='通年'&&(title+' '+desc).includes(season.split('・')[0]);
+let seasonScore, seasonNote;
+if(season==='通年'){seasonScore=60;seasonNote='通年で売れる作品は安定しやすい一方、季節の入口があると見つけてもらう機会が増えます。贈り物の季節に合わせた言葉を足すのも手です。';}
+else if(seasonWord){seasonScore=90;seasonNote=season+'の言葉が文面に入っていて、季節の検索に乗りやすい状態です。';}
+else{seasonScore=45;seasonNote=season+'向けなら、商品名・説明文・タグに季節の言葉を入れましょう。販売時期から逆算して早めの出品も大切です。';}
+// 6 価格帯
+let bandScore, bandNote;
+if(price<=0){bandScore=30;bandNote='価格を入れると、価格帯の位置づけが分かります（要確認）。';}
+else if(price<1000){bandScore=55;bandNote=yen(price)+'は「まず試しやすい」価格帯です。手数料と送料で利益が薄くなりやすいので、まとめ買いやセットも検討しましょう。';}
+else if(price<3000){bandScore=85;bandNote=yen(price)+'は贈り物にも自分用にも選びやすい価格帯です。ギフト訴求と相性が良い帯です。';}
+else if(price<6000){bandScore=75;bandNote=yen(price)+'は比較して選ばれる価格帯です。素材・サイズ・こだわりの説明で納得感を作りましょう。';}
+else{bandScore=60;bandNote=yen(price)+'は高価格帯です。制作背景・素材の良さ・安心材料（発送・お手入れ）の説明が特に大切です。';}
+const axes=[
+['価格の利益残り',profitScore,profitNote],
+['検索されやすさ（商品名）',searchScore,searchNote],
+['説明文の情報量',descScore,descNote],
+['ギフト訴求',giftScore,giftNote],
+['季節性',seasonScore,seasonNote],
+['価格帯の位置づけ',bandScore,bandNote]];
+const total=Math.round(axes.reduce((s,a)=>s+a[1],0)/axes.length);
+$('totalScore').textContent=total;
+$('totalVerdict').textContent=total>=75?'土台がよく整っています。弱い軸を1つ磨くと、さらに伝わりやすくなります。':
+total>=55?'土台はできています。下の「まず直す3点」から手を付けると、見つけてもらいやすさと納得感が上がります。':
+'伸びしろが大きい状態です。作品そのものではなく、価格と言葉の整え方で変わる部分が多くあります。まず直す3点からどうぞ。';
+$('scoreGrid').innerHTML=axes.map(([name,score,note])=>
+'<div class="score-box"><b>'+esc(name)+'</b><div class="score-num">'+score+'<small> / 100点</small></div><div class="bar"><i style="width:'+score+'%"></i></div><p class="note" style="margin:0">'+esc(note)+'</p></div>').join('');
+const sorted=[...axes].sort((a,b)=>b[1]-a[1]);
+const strengths=sorted.filter(a=>a[1]>=70).map(a=>a[0]+'（'+a[1]+'点）');
+$('strengths').innerHTML=(strengths.length?strengths:['まだ数字に表れていない強みがあります。入力を増やすと見えてきます。']).map(s=>'<li>'+esc(s)+'</li>').join('');
+const weak=sorted.filter(a=>a[1]<55).reverse();
+$('weaknesses').innerHTML=(weak.length?weak.map(a=>a[0]+'（'+a[1]+'点）'):['大きな弱みは見当たりません。']).map(s=>'<li>'+esc(s)+'</li>').join('');
+const actions=[];
+if(profitScore<70&&price>0&&minutes>0){const needed=Math.ceil((matCost+pack+ship+1000*(minutes/60))/(1-rate)/10)*10;
+actions.push('価格を見直す: 時給換算1,000円の目安なら '+yen(needed)+' 以上が試算です。値上げが難しければ制作時間・材料費・送料負担のどれかを下げる方法もあります。');}
+if(searchScore<70)actions.push('商品名に「素材＋ジャンル語＋贈り先/場面」を入れる（下の商品名案を参考に）。検索する人の言葉で書くのがポイントです。');
+if(descScore<70)actions.push('説明文に足りない情報を足す: '+(missing.slice(0,3).join('／')||'素材・サイズ・発送の3点')+'。');
+if(giftScore<70)actions.push('ギフトの入口を作る: 包装対応の可否を決めて明記し、贈り物場面の言葉を商品名か説明文に入れる。');
+if(seasonScore<60&&season!=='通年')actions.push(season+'の言葉を商品名・タグに入れ、販売時期から逆算して早めに出品する。');
+if(bandScore<65&&price>=6000)actions.push('高価格帯の納得感を作る: 制作背景・素材・安心材料の説明を厚くする。');
+while(actions.length<3)actions.push('写真の1枚目で大きさと使う場面が伝わるか確認する（手に持った写真や着用・使用イメージがあると安心感が上がります）。');
+$('priorities').innerHTML=actions.slice(0,3).map(s=>'<li>'+esc(s)+'</li>').join('');
+// 文面生成（入力された事実だけ）
+const matMain=matWords[0]||'';
+const genreMain=gw.find(w=>title.includes(w))||gw[0]||genre;
+const giftPhrase=gift==='対応できる'?'ギフトにも':'自分へのご褒美にも';
+const seasonPhrase=season!=='通年'?season+'の贈り物に':'';
+const t1=[matMain,genreMain].filter(Boolean).join('の')+(material.match(/\d+(\.\d+)?(cm|mm|g)/)?'｜'+material.match(/[^、,]*\d+(\.\d+)?(cm|mm|g)[^、,]*/)[0].trim():'');
+const titles=[
+t1||'（素材・ジャンルを入れると商品名案が作れます。要確認）',
+[matMain,genreMain].filter(Boolean).join(' ')+' '+giftPhrase+(seasonPhrase?'・'+seasonPhrase:''),
+(title||genreMain)+'｜'+(material||'素材・サイズは要確認')];
+$('titleIdeas').textContent=titles.map((t,i)=>(i+1)+'. '+t).join('\n');
+const descLines=[];
+ if(desc)descLines.push(desc);else descLines.push((matMain?matMain+'を使った':'')+genreMain+'です。');
+
+descLines.push('■素材・サイズ: '+(material||'要確認'));
+descLines.push('■価格: '+(price>0?yen(price):'要確認'));
+descLines.push('■ギフト: '+(gift==='対応できる'?'ギフト包装に対応しています。贈り物にもどうぞ。':gift==='対応できない'?'ギフト包装には対応していません。':'ギフト包装の可否は要確認です。'));
+if(season!=='通年')descLines.push('■季節: '+season+'の贈り物・ご自分用におすすめです。');
+descLines.push('■発送: 発送方法・送料・発送までの日数は要確認です（販売ページに明記してください）。');
+descLines.push('■ご注意: ハンドメイドのため、色味や形に個体差があります。お手入れ方法は要確認です。');
+$('descIdea').textContent=descLines.join('\n');
+const tags=[genre,genreMain,matMain,'ハンドメイド',channel!=='まだ決めていない'?channel:'',
+gift==='対応できる'?'ギフト':'自分へのご褒美',season!=='通年'?season:'通年',
+'誕生日プレゼント','普段使い',matWords[1]||''].filter(Boolean);
+$('tagIdeas').textContent=[...new Set(tags)].map(t=>'#'+t.replace(/\s+/g,'')).join(' ');
+$('snsIdea').textContent='■新作のお知らせ\n'+(matMain?matMain+'の':'')+genreMain+'を作りました。\n'+(material?'素材・サイズ: '+material+'\n':'')+(price>0?'価格: '+yen(price)+'\n':'')+(gift==='対応できる'?'ギフト包装にも対応しています。\n':'')+'詳しくはプロフィールのリンクからご覧ください。\n'+[...new Set(tags)].slice(0,6).map(t=>'#'+t.replace(/\s+/g,'')).join(' ');
+}
+$('analyze').addEventListener('click',()=>{analyze();$('resultCard').scrollIntoView({behavior:'smooth',block:'start'});});
+document.querySelectorAll('input,select,textarea').forEach(el=>{if(el.id!=='photo')el.addEventListener('input',analyze);});
+$('photo').addEventListener('change',e=>{
+const f=e.target.files&&e.target.files[0];const img=$('photoPreview');
+if(!f){img.style.display='none';img.removeAttribute('src');return;}
+const url=URL.createObjectURL(f);img.src=url;img.style.display='block';
+});
+document.querySelectorAll('[data-copy]').forEach(btn=>btn.addEventListener('click',async()=>{
+const text=$(btn.dataset.copy).textContent;
+try{await navigator.clipboard.writeText(text);$('copyMsg').textContent='コピーしました。販売ページに貼って、事実と違う部分がないか確認してください。';}
+catch(e){$('copyMsg').textContent='コピーできませんでした。文字を選択して手動でコピーしてください。';}
+}));
+analyze();
+</script>
+</body></html>
