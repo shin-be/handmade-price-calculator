@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#FAF6EF">
+<meta name="robots" content="noindex,nofollow">
+<title>登録者ページ｜出品のしたくAI 有料プラン</title>
+<meta name="description" content="出品のしたくAI有料プラン登録作家向けの販売ページ改善度分析と文面生成のページです。アクセスコードが必要です。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.reveal{opacity:0;transform:translateY(68px);transition:opacity 1.1s ease,transform 1.1s ease}
+.reveal.in{opacity:1;transform:none}
+.hero.reveal{transform:translateY(88px)}.hero.reveal.in{transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+textarea{width:100%;padding:13px 14px;font-size:16px;border:1.5px solid var(--line);border-radius:12px;margin-top:6px;background:#fff;color:var(--ink);font-family:inherit}
+textarea:focus{outline:2px solid var(--sage);border-color:var(--sage)}
+.dash{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.dash{grid-template-columns:1fr}}
+.dash.box{background:#f4eee1;border-radius:16px;padding:16px}
+.dash b{font-family:"Hiragino Mincho ProN","Yu Mincho",serif}
+.axis{display:flex;justify-content:space-between;gap:10px;border-top:1px dashed var(--line);padding:10px 0}
+.axis small{display:block}
+.bar{height:8px;background:#eadfce;border-radius:99px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--sage)}
+.gen{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px;white-space:pre-wrap;word-break:break-word}
+.copy{width:auto;margin-top:8px;padding:9px 20px;font-size:13.5px;background:var(--brown)}
+.sub-btn{background:var(--sage)}
+.locked{display:none}
+.check{display:flex;gap:8px;align-items:flex-start;font-weight:400}
+.check input{width:auto;margin-top:5px}
+.hist div{border-top:1px dashed var(--line);padding:8px 0;font-size:14px}
+</style></head>
+<body>
+<div class="site-head"><a class="logo" href="../">出品のしたく<span>AI</span></a><nav class="head-links"><a href="../sellability-analysis/">有料プラン案内</a><a href="../">無料ツール</a></nav></div>
+<div class="wrap">
+<header class="hero">
+<div style="text-align:center"><span class="eyebrow reveal">MEMBERS</span></div>
+<h1 class="reveal" style="text-align:center">登録者ページ</h1>
+<p class="sub reveal" style="text-align:center">販売ページ改善度分析と、商品名・説明文・タグ・SNS投稿文の生成が使えます。<br>分析はルールベースの採点です。売上や検索順位を保証するものではありません。</p>
+<div class="badges reveal"><span>有料プラン登録者向け</span><span>ブラウザ内処理・外部送信なし</span><span>入力した事実だけを使用</span></div>
+</header>
+
+<section class="card reveal" id="gate">
+<h2 style="margin-top:0">アクセスコードでログイン</h2>
+<p>登録時にお渡しするアクセスコードを入力してください。コードが未入力の間、分析機能は使えません。</p>
+<label>アクセスコード<input id="code" type="password" autocomplete="off" placeholder="登録時にお渡ししたコード"></label>
+<button id="unlock" type="button">ログインする</button>
+<p class="note" id="gateMsg" aria-live="polite"></p>
+<p class="note">まだ登録していない方へ：有料プランは現在販売開始準備中です。まずは<a href="https://tally.so/r/jeB8P6?utm_source=members&utm_medium=tool_site&utm_campaign=free_diagnosis">1作品無料診断（先着30件・24時間以内）</a>をご利用ください。申込は任意です。</p>
+</section>
+
+<div id="app" class="locked">
+<section class="card reveal">
+<h2 style="margin-top:0">ダッシュボード</h2>
+<div class="dash">
+<div class="box"><b>ご利用プラン</b>
+<label class="hint">プラン表示（登録内容に合わせて選択）</label>
+<select id="plan"><option value="light">ライト（月10作品まで目安）</option><option value="standard" selected>スタンダード（月30作品まで目安）</option><option value="pro">プロ（上限緩和）</option></select>
+<p class="note" id="usage">今月の分析回数：0回</p></div>
+<div class="box"><b>分析をはじめる</b>
+<p class="note">STEP1の簡単診断だけでも結果が出ます。詳細は任意です。</p>
+<button type="button" onclick="document.getElementById('step1').scrollIntoView({behavior:'smooth'})">分析を開始する</button></div>
+<div class="box"><b>無料ツール</b>
+<p class="note"><a href="../">価格計算</a>／<a href="../title-checker/">商品名チェック</a>／<a href="../description-checker/">説明文チェック</a>／<a href="../shipping-calculator/">発送・送料</a>／<a href="../sale-simulator/">セール利益</a></p></div>
+<div class="box"><b>サポート・無料診断</b>
+<p class="note">自動分析で判断しにくい部分は<a href="https://tally.so/r/jeB8P6?utm_source=members&utm_medium=tool_site&utm_campaign=free_diagnosis">1作品無料診断（先着30件・24時間以内）</a>で確認できます。お問い合わせはInstagram <a href="https://www.instagram.com/shuppin.shitaku.ai/">@shuppin.shitaku.ai</a> へ。</p></div>
+</div>
+<h2>過去の分析履歴</h2>
+<p class="note">履歴はこの端末のブラウザ内にだけ保存されます（外部送信なし）。保存しない場合は下のチェックを外してください。</p>
+<div class="hist" id="history"><p class="note">まだ履歴はありません。</p></div>
+<button type="button" class="sub-btn" id="clearHist">履歴と一時保存をすべて消す</button>
+</section>
+
+<section class="card reveal" id="step1">
+<h2 style="margin-top:0">STEP1 簡単診断</h2>
+<p class="note">架空の例が入っています。ご自身の作品に書き換えてください。</p>
+<div class="grid">
+<div><label>作品ジャンル<select id="genre"><option>布小物</option><option>アクセサリー</option><option>編み物</option><option>インテリア</option><option>雑貨</option><option>イラスト</option><option>その他</option></select></label></div>
+<div><label>販売価格（円）<input id="price" type="number" inputmode="numeric" value="3500" min="0"></label></div>
+</div>
+<label>現在の商品名<input id="title" value="かわいいトートバッグ"></label>
+<label>現在の説明文<textarea id="desc" rows="4">帆布で作りました。丈夫です。よろしくお願いします。</textarea></label>
+<div class="grid">
+<div><label>材料費（円・任意）<input id="materialCost" type="number" inputmode="numeric" value="1100" min="0"></label></div>
+<div><label>主な素材（任意）<input id="material" value="帆布"></label></div>
+</div>
+<label>作品の特徴（任意）<span class="hint"> 例：内ポケット付き、A4ファイルが入る</span><input id="features" value="内ポケット付き、A4ファイルが入る"></label>
+<button type="button" id="analyze1">この内容で分析する</button>
+</section>
+
+<section class="card reveal">
+<h2 style="margin-top:0">STEP2 詳細診断（任意）</h2>
+<p class="note">分かる範囲で大丈夫です。未入力の項目は0点にせず「未評価」として扱います。</p>
+<div class="grid">
+<div><label>梱包費（円）<input id="pack" type="number" inputmode="numeric" value="150" min="0"></label></div>
+<div><label>送料負担（円）<span class="hint"> 自分が負担する分</span><input id="ship" type="number" inputmode="numeric" value="350" min="0"></label></div>
+<div><label>販売手数料（%）<span class="hint"> 販売先により異なります</span><input id="feeRate" type="number" inputmode="decimal" value="10" min="0" max="99" step="0.1"></label></div>
+<div><label>制作時間（分）<input id="minutes" type="number" inputmode="numeric" value="90" min="0"></label></div>
+<div><label>目標の時給（円）<input id="targetHourly" type="number" inputmode="numeric" value="1200" min="0"></label></div>
+<div><label>比較対象商品の価格（円）<span class="hint"> 未入力なら価格帯は未評価</span><input id="comparePrice" type="number" inputmode="numeric" placeholder="例：4200" min="0"></label></div>
+<div><label>サイズ（任意）<input id="size" value="縦35×横38cm"></label></div>
+<div><label>重さ（任意）<input id="weight" placeholder="例：約320g"></label></div>
+<div><label>贈る相手（任意）<input id="giftTarget" placeholder="例：母、友人、自分へのご褒美"></label></div>
+<div><label>贈るシーン（任意）<input id="giftScene" placeholder="例：誕生日、母の日"></label></div>
+<div><label>ギフト包装<select id="giftWrap"><option value="">未入力</option><option value="yes">対応できる</option><option value="no">対応していない</option></select></label></div>
+<div><label>季節・イベント<select id="season"><option value="">未入力</option><option value="all">通年型（季節を問わない）</option><option value="spring">春・新生活</option><option value="summer">夏</option><option value="autumn">秋</option><option value="winter">冬・クリスマス</option><option value="event">入学・卒業などのイベント</option></select></label></div>
+<div><label>発送目安（任意）<input id="shipDays" placeholder="例：ご注文から3日以内"></label></div>
+<div><label>販売先（任意）<input id="platform" placeholder="例：minne"></label></div>
+</div>
+<label>注意事項（任意）<textarea id="notes" rows="2" placeholder="例：洗濯はネット使用、色味は画面により異なります"></textarea></label>
+<label class="check"><input type="checkbox" id="saveOpt"> 入力と分析履歴をこの端末のブラウザ内に一時保存する（外部送信なし。共有端末では外してください）</label>
+<button type="button" id="analyze2">詳細も含めて分析する</button>
+<button type="button" class="sub-btn" id="clearInput">入力をクリアする</button>
+</section>
+
+<section class="card reveal" id="resultCard" style="display:none">
+<h2 style="margin-top:0">分析結果</h2>
+<div class="result" aria-live="polite">
+<div>販売ページ改善度</div>
+<div class="big"><span id="total">-</span><small id="totalMax"></small></div>
+<p class="note" id="verdict"></p>
+<div id="axes"></div>
+<p class="note" id="money"></p>
+</div>
+<h2>作品の強み</h2><ul id="strengths"></ul>
+<h2>伝わりきっていない点</h2><ul id="weaknesses"></ul>
+<h2>まず直す3点</h2><ol id="actions"></ol>
+<h2>改善前・改善後の例</h2>
+<p class="note">改善前：<span id="beforeTitle"></span><br>改善後：<span id="afterTitle"></span></p>
+<p class="note">作品自体の魅力ではなく、販売ページで伝えきれていない情報を見直すための目安です。点数は販売確率ではありません。</p>
+</section>
+
+<section class="card reveal" id="genCard" style="display:none">
+<h2 style="margin-top:0">改善文面（コピペできます）</h2>
+<p class="note">入力された事実だけを使っています。不明な項目は「要確認」と表示します。投稿前にご自身でご確認ください。</p>
+<div id="gens"></div>
+<button type="button" id="copyAll">すべてまとめてコピー</button>
+<p class="note" id="copyMsg" aria-live="polite"></p>
+</section>
+</div>
+
+<footer>出品のしたくAI｜分析は入力情報に基づく参考評価です。売上・検索順位・販売件数を保証しません。検索語との適合度は推定で、検索数や市場価格をリアルタイム取得していません。</footer>
+</div>
+<div class="sticky-cta" style="pointer-events:none">有料プラン登録者ページ<small>入力はブラウザ内処理・外部送信なし</small></div>
+
+<script id="engine">
+"use strict";
+function num(v){if(v===""||v===null||v===undefined)return null;var n=Number(v);return isNaN(n)?null:n;}
+function has(s,words){return words.some(function(w){return s.indexOf(w)>=0;});}
+var USE_WORDS=["通勤","通学","A4","ギフト","プレゼント","母の日","誕生日","入学","卒業","お出かけ","普段使い","仕事","学校","旅行","収納","贈り物","ご褒美"];
+var GENRE_WORDS={"布小物":["バッグ","ポーチ","トート","布","巾着","ケース"],"アクセサリー":["ピアス","イヤリング","ネックレス","ブレスレット","リング"],"編み物":["編み","ニット","毛糸","かぎ針"],"インテリア":["インテリア","飾り","置物","リース"],"雑貨":["雑貨","小物"],"イラスト":["イラスト","絵","ポスター"],"その他":[]};
+function analyze(d){
+var axes=[],strengths=[],weaknesses=[],actions=[];
+var price=num(d.price),mc=num(d.materialCost),pack=num(d.pack),ship=num(d.ship),fee=num(d.feeRate),min=num(d.minutes),target=num(d.targetHourly)||1200,comp=num(d.comparePrice);
+var title=d.title||"",desc=d.desc||"",all=title+" "+desc+" "+(d.features||"");
+// 利益・時給 20
+var money={};
+if(price===null||price<=0){axes.push({name:"利益・時給",score:null,max:20,reason:"価格が未入力または0円のため未評価です。"});weaknesses.push("販売価格が入力されていません");}
+else if(mc===null){axes.push({name:"利益・時給",score:null,max:20,reason:"材料費が未入力のため、利益は未評価です（0点にはしません）。"});actions.push("材料費を入力すると、手元に残る額と時給換算が分かります");}
+else{
+var feeAmt=fee===null?null:Math.round(price*fee/100);
+var remain=price-mc-(pack||0)-(ship||0)-(feeAmt||0);
+money.remain=remain;money.feeKnown=fee!==null;
+var rate=remain/price*100;money.rate=rate;
+var sAmt=remain>=2000?8:remain>=1200?6.5:remain>=700?5:remain>=300?3.5:remain>0?2:0.5;
+var sRate=rate>=45?6:rate>=35?5:rate>=25?4:rate>=15?2.5:rate>0?1:0;
+var hourly=min&&min>0?remain/(min/60):null;money.hourly=hourly;
+var sHour=hourly===null?null:(hourly>=target?6:hourly>=target*0.8?5:hourly>=target*0.6?3.5:hourly>=target*0.4?2:hourly>0?1:0);
+var got=sAmt+sRate+(sHour||0),den=14+(sHour===null?0:6);
+var score=Math.round(got/den*20*10)/10;
+var reason="手元に残る額は"+remain.toLocaleString()+"円"+(fee===null?"（手数料未入力のため手数料前の仮の額です）":"")+"、利益率は約"+Math.round(rate)+"％"+(hourly===null?"。制作時間が未入力のため時給換算は未評価です":"、時給換算は約"+Math.round(hourly).toLocaleString()+"円（目標"+target.toLocaleString()+"円）")+"。";
+axes.push({name:"利益・時給",score:score,max:20,reason:reason});
+if(rate>=35)strengths.push("価格に対して手元に残る割合が確保できています");
+if(hourly!==null&&hourly<target*0.8){weaknesses.push("時給換算が目標に届いていません");actions.push("価格・制作時間・材料費のいずれかを見直し、作り続けられる価格か確認しましょう");}
+if(fee===null)actions.push("販売手数料率を入力すると、手元に残る額が確定値で分かります");
+}
+// 商品名・検索語適合度 20
+(function(){
+var gw=GENRE_WORDS[d.genre]||[];var s=0,rs=[];
+if(has(title,gw)||title.length>=6){s+=5;rs.push("作品の種類が伝わります");}else rs.push("作品の種類が商品名から伝わりにくいです");
+if((d.material&&title.indexOf(d.material)>=0)||has(title,["帆布","革","木","陶","ガラス","パール","リネン","コットン","手編み","刺繍"])){s+=4;rs.push("素材・技法が具体的です");}else{rs.push("素材や技法が商品名にありません");actions.push("商品名に素材（例："+(d.material||"素材名")+"）を入れると、探している人に伝わりやすくなります");}
+if(has(title,USE_WORDS)){s+=5;rs.push("購入者が使う言葉が入っています");}else rs.push("用途の言葉（通勤・A4・ギフトなど）が商品名にありません");
+if(has(title,["用","向け","母","友人","自分","子ども","メンズ","レディース"])||has(title,USE_WORDS)){s+=3;}else rs.push("使う人・場面が商品名から分かりにくいです");
+if(title.length>=10&&title.length<=45){s+=3;}else if(title.length>=6){s+=2;rs.push("商品名の長さを見直す余地があります");}else{s+=1;rs.push("商品名が短く、情報が少なめです");}
+axes.push({name:"商品名・検索語との適合度（推定）",score:s,max:20,reason:rs.join("。")+"。"});
+if(s>=15)strengths.push("商品名に素材や用途が入り、探している人に伝わりやすい形です");
+if(s<12)weaknesses.push("商品名の情報が少なく、検索語との適合度（推定）が低めです");
+})();
+// 説明文 20
+(function(){
+var s=0,rs=[],missing=[];
+if((d.material&&desc.indexOf(d.material)>=0)||has(desc,["素材","帆布","革","木","陶","ガラス","パール","リネン","コットン","毛糸"])){s+=4;}else{missing.push("素材");rs.push("素材の記載が見当たりません");}
+if(has(desc,["cm","mm","サイズ","縦","横","高さ","幅"])||d.size){s+=4;if(!has(desc,["cm","サイズ"]))rs.push("サイズは入力されていますが説明文への記載がおすすめです");}else{missing.push("サイズ");rs.push("サイズの記載がありません");}
+if(has(desc,["色","生成り","白","黒","ベージュ","デザイン","柄","形"])){s+=3;}else{missing.push("色・デザイン");rs.push("色やデザインの特徴が伝わりにくいです");}
+if(has(desc,USE_WORDS)||has(desc,["入ります","使えます","おすすめ","シーン"])){s+=3;}else{missing.push("使用場面");rs.push("使う場面の記載がありません");}
+if(has(desc,["発送","納期","日以内","注意","洗濯","返品"])||d.shipDays||d.notes){s+=3;}else{missing.push("発送・注意事項");rs.push("発送目安や注意事項の記載がありません");}
+if(desc.length>=120){s+=3;}else if(desc.length>=60){s+=2;}else{s+=1;rs.push("説明文が短く、作品の魅力が伝わりきっていません");}
+axes.push({name:"商品説明文",score:s,max:20,reason:(rs.length?rs.join("。")+"。":"必要な情報がそろっています。")});
+if(s>=15)strengths.push("説明文に購入判断に必要な情報がそろっています");
+if(missing.length){weaknesses.push("説明文に「"+missing.join("・")+"」の情報が不足しています");actions.push("説明文に"+missing.slice(0,2).join("と")+"を書き足しましょう");}
+})();
+// ギフト 15
+(function(){
+var s=0,rs=[];
+if(d.giftTarget||has(all,["母","友人","彼女","妻","自分へのご褒美","贈る相手"])){s+=4;}else rs.push("贈る相手が具体的ではありません");
+if(d.giftScene||has(all,["誕生日","母の日","クリスマス","入学祝い","卒業祝い","記念日"])){s+=4;}else rs.push("贈るシーンの記載がありません");
+if(has(all,["ギフト","プレゼント","贈り物","ラッピング","特別"])){s+=4;}else rs.push("ギフトとしての魅力の言葉がありません");
+if(d.giftWrap==="yes"){s+=3;}else if(d.giftWrap==="no"){s+=1;rs.push("ギフト包装は対応なしと明記すると安心です");}else rs.push("ギフト包装の可否が不明です");
+axes.push({name:"ギフト訴求",score:s,max:15,reason:(rs.length?rs.join("。")+"。":"贈り物としての伝え方ができています。")});
+if(s>=11)strengths.push("贈り物として選ぶ理由が伝わります");
+if(s<7){weaknesses.push("ギフト訴求が弱く、贈り物需要を取りこぼしやすい状態です");actions.push("贈る相手とシーン（例：母の日の贈り物に）を1行添えましょう");}
+})();
+// 季節性 10
+(function(){
+var s,reason;
+if(d.season==="all"){s=7;reason="通年型として評価しています。季節性が低いことでは減点しません。";}
+else if(d.season){s=has(all,["春","夏","秋","冬","クリスマス","新生活","入学","卒業","母の日"])?10:8;reason="季節・イベントとの関連が設定されています。説明文にも季節の言葉を添えると伝わりやすくなります。";}
+else if(has(all,["春","夏","秋","冬","クリスマス","新生活","入学","卒業","母の日"])){s=8;reason="季節の言葉が文面に入っています。";}
+else{s=5;reason="季節・イベントとの関連は未設定です。通年型ならその旨を選ぶと適正に評価されます。";}
+axes.push({name:"季節性",score:s,max:10,reason:reason});
+})();
+// 価格帯 15
+if(comp===null||comp<=0){axes.push({name:"価格帯の位置づけ",score:null,max:15,reason:"比較対象商品の価格が未入力のため未評価です（0点にはしません）。"});}
+else{
+var ratio=price/comp;var sDiff=ratio<=0.9?5:ratio<=1.1?4.5:ratio<=1.3?3.5:ratio<=1.6?2:1;
+var sVal=desc.length>=120?5:desc.length>=60?3.5:desc.length>=30?2:1;
+var sFit=has(all,USE_WORDS)?5:has(all,["ギフト","プレゼント"])?4:2.5;
+axes.push({name:"価格帯の位置づけ",score:Math.round((sDiff+sVal+sFit)*10)/10,max:15,reason:"比較対象"+comp.toLocaleString()+"円に対して約"+Math.round(ratio*100)+"％の価格です。比較対象が同じ条件とは限らないため参考値です。価格に見合う価値の説明"+(sVal>=3.5?"があります":"を増やす余地があります")+"。"});
+}
+var got=0,max=0;axes.forEach(function(a){if(a.score!==null){got+=a.score;max+=a.max;}});
+var total=max?Math.round(got/max*100):0;
+return {axes:axes,got:Math.round(got*10)/10,max:max,total:total,money:money,
+strengths:strengths.slice(0,3),weaknesses:weaknesses.slice(0,3),actions:actions.slice(0,3)};
+}
+function generate(d){
+var mat=d.material||"（素材：要確認）",feat=d.features||"",size=d.size||"（サイズ：要確認）";
+var core=(d.title||"作品").replace(/^(かわいい|可愛い|おしゃれな|素敵な)/,"");
+ var base=(d.material&&core.indexOf(d.material)<0?d.material:"")+core;
+var use=feat.indexOf("A4")>=0?"A4ファイルが入る通勤・通学バッグ":(d.genre==="アクセサリー"?"普段使いからお出かけまで":"普段使いに");
+var t1=base+"｜"+use+(feat?" "+feat.split("、")[0]:"");
+var t2=(d.title||"作品")+"｜"+mat+"の手仕事、"+(feat||"日常に寄り添う一点");
+var t3=(d.giftScene||"贈り物")+"に｜"+base+(d.giftTarget?"（"+d.giftTarget+"へ）":"");
+var desc="\n"+mat+"で作った"+core+"です。"+(feat?feat+"。":"")+"\n\n\n素材："+mat+"\nサイズ："+size+(d.weight?"\n重さ："+d.weight:"\n重さ：（要確認）")+"\n\n\n"+use+"としてお使いいただけます。\n\n\n発送目安："+(d.shipDays||"（要確認）")+"\n"+(d.notes||"（注意事項：要確認）")+(d.giftWrap==="yes"?"\nギフト包装に対応しています。":d.giftWrap==="no"?"\nギフト包装には対応していません。":"\nギフト包装：（要確認）");
+var tags=[d.genre,mat,d.title,use.split("・")[0],"ハンドメイド","手作り",feat?feat.split("、")[0]:"一点もの",d.giftScene||"ギフト",d.season==="all"?"通年使える":"季節の贈り物","販売中"].filter(Boolean).slice(0,10);
+var sns1="新しい作品ができました。\n"+mat+"の"+(d.title||"作品")+"、"+(feat||"日常に寄り添う一点")+"です。\nサイズは"+size+"。気になる方はプロフィールのリンクからどうぞ。\n#ハンドメイド #"+d.genre+" #手作り";
+var sns2="制作の記録。\n"+mat+"と向き合って、"+(d.title||"作品")+"を仕上げました。\n"+(feat?feat+"ように工夫しています。":"")+"\n作り手のこだわりが、使う方の日常に届きますように。\n#ハンドメイド作家 #制作記録 #"+d.genre;
+return [{label:"商品名案1（検索語重視）",text:t1},{label:"商品名案2（魅力重視）",text:t2},{label:"商品名案3（ギフト・用途重視）",text:t3},
+{label:"説明文案",text:desc},{label:"タグ候補10個",text:tags.join("、")},
+{label:"SNS投稿文1（魅力訴求）",text:sns1},{label:"SNS投稿文2（制作背景）",text:sns2}];
+}
+if(typeof module!=="undefined"){module.exports={analyze:analyze,generate:generate};}
+</script>
+<script>
+var HASH="12a017075e42cf4a6399b64b2f31faa3151dd212135b0960b47d8ef1f36815a5";
+function $(id){return document.getElementById(id);}
+async function sha256(s){var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0");}).join("");}
+$("unlock").addEventListener("click",async function(){
+var v=$("code").value.trim();
+if(!v){$("gateMsg").textContent="アクセスコードを入力してください。";return;}
+if(await sha256(v)===HASH){$("gate").style.display="none";$("app").classList.remove("locked");renderHistory();updateUsage();}
+else{$("gateMsg").textContent="コードが確認できませんでした。登録時のコードをご確認ください。";}
+});
+var FIELDS=["genre","price","title","desc","materialCost","material","features","pack","ship","feeRate","minutes","targetHourly","comparePrice","size","weight","giftTarget","giftScene","giftWrap","season","shipDays","platform","notes"];
+function collect(){var d={};FIELDS.forEach(function(f){d[f]=$(f).value;});return d;}
+var lastGen=[];
+function run(){
+var d=collect(),r=analyze(d),g=generate(d);lastGen=g;
+$("resultCard").style.display="";$("genCard").style.display="";
+$("total").textContent=r.total;$("totalMax").textContent=" 点（評価対象"+r.max+"点満点中"+r.got+"点、100点換算の参考値）";
+$("verdict").textContent=r.total>=90?"非常に良好：大きな不足が少ない状態です。":r.total>=75?"良好：一部の改善で完成度が上がります。":r.total>=60?"改善余地あり：優先箇所から直しましょう。":r.total>=40?"要改善：基本情報の見直しから始めましょう。":"再設計推奨：商品ページ全体を整理しましょう。";
+$("axes").innerHTML=r.axes.map(function(a){
+var pct=a.score===null?0:Math.round(a.score/a.max*100);
+return '<div class="axis"><div style="flex:1"><strong>'+a.name+'</strong><small>'+a.reason+'</small><div class="bar"><i style="width:'+pct+'%"></i></div></div><strong>'+(a.score===null?"未評価":a.score+" / "+a.max)+'</strong></div>';
+}).join("");
+$("money").textContent=r.money.remain!==undefined?("手元に残る額："+r.money.remain.toLocaleString()+"円"+(r.money.feeKnown?"":"（手数料未入力のため仮の額）")+(r.money.hourly?"／時給換算：約"+Math.round(r.money.hourly).toLocaleString()+"円":"／時給換算：未評価（制作時間未入力）")):"";
+$("strengths").innerHTML=(r.strengths.length?r.strengths:["入力された情報から、作品の土台は伝わっています"]).map(function(s){return "<li>"+s+"</li>";}).join("");
+$("weaknesses").innerHTML=(r.weaknesses.length?r.weaknesses:["大きな不足は見当たりません"]).map(function(s){return "<li>"+s+"</li>";}).join("");
+$("actions").innerHTML=(r.actions.length?r.actions:["このまま出品し、反応を見ながら言葉を磨きましょう"]).map(function(s){return "<li>"+s+"</li>";}).join("");
+$("beforeTitle").textContent=d.title||"（未入力）";$("afterTitle").textContent=g[0].text;
+$("gens").innerHTML=g.map(function(x,i){return '<div class="gen"><strong>'+x.label+'</strong>\n'+x.text.replace(/</g,"&lt;")+'<br><button type="button" class="copy" data-i="'+i+'">コピー</button></div>';}).join("");
+document.querySelectorAll(".copy").forEach(function(b){b.addEventListener("click",function(){copyText(lastGen[Number(b.dataset.i)].text);});});
+if($("saveOpt").checked){
+localStorage.setItem("shitaku-input",JSON.stringify(d));
+var h=JSON.parse(localStorage.getItem("shitaku-history")||"[]");
+h.unshift({date:new Date().toISOString().slice(0,10),title:d.title,total:r.total});
+localStorage.setItem("shitaku-history",JSON.stringify(h.slice(0,50)));
+renderHistory();updateUsage();
+}
+$("resultCard").scrollIntoView({behavior:"smooth"});
+}
+function copyText(t){if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){$("copyMsg").textContent="コピーしました。";});}else{$("copyMsg").textContent="コピー機能が使えない環境です。長押しで選択してコピーしてください。";}}
+$("analyze1").addEventListener("click",run);
+$("analyze2").addEventListener("click",run);
+$("copyAll").addEventListener("click",function(){copyText(lastGen.map(function(x){return "\n"+x.text;}).join("\n\n"));});
+$("clearInput").addEventListener("click",function(){FIELDS.forEach(function(f){$(f).value="";});localStorage.removeItem("shitaku-input");});
+$("clearHist").addEventListener("click",function(){localStorage.removeItem("shitaku-history");localStorage.removeItem("shitaku-input");renderHistory();updateUsage();});
+function renderHistory(){
+var h=JSON.parse(localStorage.getItem("shitaku-history")||"[]");
+$("history").innerHTML=h.length?h.map(function(x){return "<div>"+x.date+"　"+String(x.title||"（無題）").replace(/</g,"&lt;")+"　改善度 "+x.total+"点</div>";}).join(""):'<p class="note">まだ履歴はありません。</p>';
+}
+function updateUsage(){
+var h=JSON.parse(localStorage.getItem("shitaku-history")||"[]"),ym=new Date().toISOString().slice(0,7);
+var n=h.filter(function(x){return x.date.slice(0,7)===ym;}).length;
+var limit={light:"月10作品まで目安",standard:"月30作品まで目安",pro:"上限緩和"}[$("plan").value];
+$("usage").textContent="今月の分析回数："+n+"回（"+limit+"。履歴保存がオンの場合の表示です）";
+}
+$("plan").addEventListener("change",updateUsage);
+var io=new IntersectionObserver(function(es){es.forEach(function(e,i){if(e.isIntersecting){setTimeout(function(){e.target.classList.add("in");},i*160);io.unobserve(e.target);}});},{threshold:.08});
+document.querySelectorAll(".reveal").forEach(function(el){io.observe(el);});
+</script>
+</body></html>
