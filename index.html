@@ -14,12 +14,12 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#FAF6EF">
-<title>ハンドメイド価格計算ツール｜手元に残る額と時給換算 - 出品のしたくAI</title>
-<meta name="description" content="材料費・梱包費・送料・販売手数料・制作時間から、ハンドメイド作品の手元に残る額と時給換算、目標時給に必要な価格を無料で計算できます。minne・Creema作家向け、登録不要。">
+<title>ハンドメイド価格計算ツール｜手元に残る額を無料計算 - 出品のしたくAI</title>
+<meta name="description" content="材料費・梱包費・送料・販売手数料から、ハンドメイド作品の手元に残る額を無料で計算できます。時給換算・必要価格の診断は有料プラン向け機能です。minne・Creema作家向け、登録不要。">
 <link rel="canonical" href="https://shin-be.github.io/handmade-price-calculator/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="ハンドメイド価格計算ツール｜手元に残る額と時給換算">
-<meta property="og:description" content="その価格で手元にいくら残る？材料費・手数料・制作時間から時給換算と必要な価格を無料計算。">
+<meta property="og:title" content="ハンドメイド価格計算ツール｜手元に残る額を無料計算">
+<meta property="og:description" content="その価格で手元にいくら残る？材料費・手数料から手元に残る額を無料計算。">
 <meta property="og:url" content="https://shin-be.github.io/handmade-price-calculator/">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ハンドメイドの価格はどう決めればいいですか？","acceptedAnswer":{"@type":"Answer","text":"材料費・梱包費・送料負担・販売手数料を差し引いて手元に残る額を出し、制作時間で割って時給換算を確認します。目標時給に届かない場合は価格・制作時間・材料費のいずれかを見直します。"}},{"@type":"Question","name":"販売手数料は何%で計算すればいいですか？","acceptedAnswer":{"@type":"Answer","text":"販売先やプランにより異なるため、利用中の販売先の最新料率を確認して入力してください。本ツールの初期値10%は目安です。"}}]}</script>
@@ -29,11 +29,11 @@
 <div class="wrap">
 <header>
 <span class="eyebrow">Price Calculator</span><h1>ハンドメイド価格計算ツール</h1>
-<p class="sub">その価格で、手元にいくら残る？ 時給換算はいくら？<br>入力するだけで自動計算します（無料・登録不要）</p><div class="badges"><span>無料・登録不要</span><span>入力は送信されません</span><span>スマホで30秒</span></div>
+<p class="sub">その価格で、手元にいくら残る？<br>入力するだけで自動計算します（無料・登録不要）</p><div class="badges"><span>無料・登録不要</span><span>入力は送信されません</span><span>スマホで30秒</span></div>
 <div class="hero-visual" aria-hidden="true"><svg viewBox="0 0 720 180" role="presentation" focusable="false"><path d="M60 180V90a90 90 0 0 1 180 0v90Z" fill="#F3E3D3"/><path d="M270 180V70a70 70 0 0 1 140 0v110Z" fill="#EAD9C2"/><path d="M440 180V95a80 80 0 0 1 160 0v85Z" fill="#F7EAD9"/><circle cx="150" cy="86" r="34" fill="none" stroke="#C96F4A" stroke-width="3" stroke-dasharray="7 7"/><circle cx="340" cy="66" r="24" fill="none" stroke="#8A9B7E" stroke-width="3" stroke-dasharray="6 6"/><circle cx="520" cy="92" r="28" fill="none" stroke="#C96F4A" stroke-width="3" stroke-dasharray="7 7"/><path d="M40 158c120-34 220 22 340-6s220-20 300 4" fill="none" stroke="#A85532" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round"/></svg></div>
 <div class="cta-wrap"><a class="cta" href="https://tally.so/r/jeB8P6?utm_source=handmade_price_calculator&amp;utm_medium=tool&amp;utm_campaign=price-calculator&amp;utm_content=free_diagnosis">1作品無料診断に申し込む（先着30件）</a><span class="cta-note">無料｜クレジットカード不要｜入力は3分ほど｜24時間以内にメールでお届け</span></div>
 </header>
-<section class="card problem"><p class="section-label">Problem</p><h2>価格の悩み、ありませんか？</h2><ul class="problem-list"><li>材料費は入れたけれど、制作時間の分は入っていない</li><li>手数料や送料を引くと、手元にいくら残るか分からない</li><li>値上げしたいけれど、根拠がないと不安になる</li></ul><p class="note">下の無料ツールで、数字と言葉を整えるところから始められます。</p></section>
+<section class="card problem"><p class="section-label">Problem</p><h2>価格の悩み、ありませんか？</h2><ul class="problem-list"><li>材料費は入れたけれど、制作時間の分は入っていない（時給換算は有料プランで診断）</li><li>手数料や送料を引くと、手元にいくら残るか分からない</li><li>値上げしたいけれど、根拠がないと不安になる</li></ul><p class="note">下の無料ツールで、数字と言葉を整えるところから始められます。</p></section>
 
 
 <section class="card" aria-label="価格計算">
@@ -41,23 +41,20 @@
 <input id="price" type="number" inputmode="numeric" value="3500" min="0">
 <div class="grid">
 <div><label for="material">材料費（円）</label><input id="material" type="number" inputmode="numeric" value="800" min="0"></div>
-<div><label for="minutes">制作時間（分）</label><input id="minutes" type="number" inputmode="numeric" value="120" min="0"></div>
 <div><label for="pack">梱包費（円）</label><input id="pack" type="number" inputmode="numeric" value="180" min="0"></div>
 <div><label for="ship">送料負担（円）<span class="hint"> 自分が負担する分</span></label><input id="ship" type="number" inputmode="numeric" value="250" min="0"></div>
 <div><label for="feeRate">販売手数料（%）<span class="hint"> 販売先により異なります</span></label><input id="feeRate" type="number" inputmode="decimal" value="10" min="0" max="99" step="0.1"></div>
-<div><label for="targetHourly">目標の時給（円）</label><input id="targetHourly" type="number" inputmode="numeric" value="1000" min="0"></div>
 </div>
 
 <div class="result" aria-live="polite">
 <div class="result-label">手元に残る額</div>
 <div class="big"><span id="remain">-</span><small> 円</small></div>
 <div class="row"><span>販売手数料</span><strong id="fee">-</strong></div>
-<div class="row"><span>時給換算</span><strong id="hourly">-</strong></div>
-<div class="row"><span>目標時給に必要な価格</span><strong id="needed">-</strong></div>
+<div class="row"><span>時給換算・必要価格の診断</span><strong>有料プラン向け</strong></div>
 <p id="verdict" class="note"></p>
 </div>
 <div class="cta-wrap"><a class="cta" href="https://tally.so/r/jeB8P6?utm_source=handmade_price_calculator&amp;utm_medium=tool&amp;utm_campaign=price-calculator&amp;utm_content=free_diagnosis">1作品無料診断に申し込む（先着30件）</a><span class="cta-note">無料｜クレジットカード不要｜入力は3分ほど｜24時間以内にメールでお届け</span></div>
-<p class="note">計算式：手元に残る額 ＝ 価格 − 材料費 − 梱包費 − 送料負担 − 手数料（価格×手数料率）。時給換算 ＝ 手元に残る額 ÷（制作時間÷60）。税金・設備費・広告費などは含みません。目安としてご利用ください。売上を保証するものではありません。</p>
+<p class="note">計算式：手元に残る額 ＝ 価格 − 材料費 − 梱包費 − 送料負担 − 手数料（価格×手数料率）。制作時間から見た時給換算や、目標時給に必要な価格の診断は有料プラン向け機能です。税金・設備費・広告費などは含みません。目安としてご利用ください。売上を保証するものではありません。</p>
 </section>
 
 <section class="card">
@@ -70,7 +67,7 @@
 
 <section class="card">
 <p class="section-label">FAQ</p><h2>よくある質問</h2>
-<p><strong>価格を上げると売れなくなりませんか？</strong><br>安さだけが買う理由ではありません。用途・贈り物場面・素材や大きさが伝わると、価格の納得感は上がります。まず時給換算で「作り続けられる価格か」を確認しましょう。</p>
+<p><strong>価格を上げると売れなくなりませんか？</strong><br>安さだけが買う理由ではありません。用途・贈り物場面・素材や大きさが伝わると、価格の納得感は上がります。まず手元に残る額を確認し、制作時間まで含めた時給換算は有料プランや無料診断で確認しましょう。</p>
 <p><strong>手数料の初期値10%は正確ですか？</strong><br>販売先・プランで異なるため目安です。利用中の販売先の最新料率を確認して入力してください。</p>
 <p><strong>入力した内容は送信されますか？</strong><br>いいえ。計算はブラウザ内だけで行われ、入力内容は送信・保存されません。</p>
 <p class="note">役に立ったら、作家仲間にシェアしてください：
@@ -85,20 +82,13 @@ const $=id=>document.getElementById(id);
 const yen=n=>Math.round(n).toLocaleString('ja-JP')+'円';
 function calc(){
   const price=+$('price').value||0, material=+$('material').value||0, pack=+$('pack').value||0,
-        ship=+$('ship').value||0, rate=Math.min(Math.max(+$('feeRate').value||0,0),99)/100,
-        minutes=+$('minutes').value||0, target=+$('targetHourly').value||0;
+        ship=+$('ship').value||0, rate=Math.min(Math.max(+$('feeRate').value||0,0),99)/100;
   const fee=price*rate, remain=price-material-pack-ship-fee;
-  const hourly=minutes>0?remain/(minutes/60):null;
-  const needed=rate<1?(material+pack+ship+target*(minutes/60))/(1-rate):null;
   $('remain').textContent=Math.round(remain).toLocaleString('ja-JP');
   $('fee').textContent=yen(fee);
-  $('hourly').textContent=hourly===null?'制作時間を入力してください':yen(hourly)+' / 時間';
-  $('needed').textContent=needed===null?'-':yen(Math.ceil(needed/10)*10)+' 以上';
   const v=$('verdict');
-  if(remain<0){v.innerHTML='<span class="warn">この価格では赤字です。</span>材料費・送料・手数料を見直すか、価格を上げましょう。';}
-  else if(hourly!==null&&hourly<target){v.innerHTML='目標時給には届いていません。価格を上げる、制作時間を短くする、材料費を下げる、のどれかが必要です。';}
-  else if(hourly!==null){v.innerHTML='<span class="ok">目標時給を上回っています。</span>次は商品名・説明文・写真で「見つけてもらえる」工夫をしましょう。';}
-  else v.textContent='';
+  if(remain<0){v.innerHTML='<span class="warn">この価格では赤字です。</span>材料費・送料・手数料を見直すか、価格を上げましょう。制作時間まで含めた時給換算と必要価格の診断は、有料プランで確認できます。';}
+  else{v.innerHTML='手元に残る額は確認できました。制作時間から見た時給換算や、作り続けられる価格かどうかの診断は、有料プランで確認できます。まずは1作品無料診断でも価格診断を受け取れます。';}
 }
 document.querySelectorAll('input').forEach(el=>el.addEventListener('input',calc));
 calc();
@@ -110,8 +100,14 @@ calc();
 ・無料診断はここで完了です。有料プランへの申込がなくても、レポートはそのままお使いいただけます。<br>
 ・申込から24時間以内に、良い点・まず直す3点・そのまま使える文案・価格診断をお送りします。</p>
 <a class="cta2" href="sample/">届くレポートのサンプルを見る（架空の作品例）</a></section>
-<section class="tools"><p class="section-label">Free Tools</p><h2>ほかの無料ツール</h2><div class="tool-grid"><a href=""><b>価格計算</b><span>手元に残る額と時給換算</span></a><a href="title-checker/"><b>商品名チェック</b><span>検索されやすい名前か30秒診断</span></a><a href="shipping-calculator/"><b>発送・送料計算</b><span>使える発送方法と送料の目安</span></a><a href="sale-simulator/"><b>セール利益シミュレーター</b><span>値引きしても利益が残るか</span></a><a href="description-checker/"><b>説明文チェック</b><span>足りない情報を30秒で確認</span></a><a href="event-profit-calculator/"><b>出店・委託 損益分岐計算</b><span>何個売れば赤字にならないか</span></a><a href="lead-time-generator/"><b>発送予定日・リードタイム文</b><span>発送日と案内文を自動作成</span></a><a href="packaging-cost-calculator/"><b>梱包資材コスト計算</b><span>1個あたりの梱包費を試算</span></a><a href="fee-comparison/"><b>販売先別 手取り比較</b><span>販売先ごとの手元額を比較</span></a><a href="free-shipping-line/"><b>送料無料ライン・あと何円</b><span>いくらから送料無料にできるか試算</span></a><a href="sellability-analysis/"><b>売れやすさ分析</b><span>商品と文面を6軸で採点・改善案まで</span></a><a href="sample/"><b>無料診断サンプル</b><span>届くレポートの中身を見る</span></a><a href="guide/pricing/"><b>価格設定の考え方</b><span>計算例で見る「材料費×3倍」の落とし穴</span></a></div>
-<p class="section-label howto-label">How to Use</p><h2 class="howto-title">使い方</h2><div class="steps"><div><b>STEP 1</b>無料ツールで価格・商品名・送料をチェック</div><div><b>STEP 2</b>気になったら1作品無料診断へ（先着30件・入力3分）</div><div><b>STEP 3</b>24時間以内に改善案レポートがメールで届きます</div></div></section>
+<section class="tools"><p class="section-label">Free Tools</p><h2>無料ツールと有料プラン機能</h2><div class="tool-grid"><a href=""><b>価格計算（無料）</b><span>手元に残る額まで無料で計算</span></a><a href="title-checker/"><b>商品名チェック（無料）</b><span>簡易スコアまで無料で確認</span></a><a href="shipping-calculator/"><b>発送・送料計算</b><span>有料プラン向け（販売開始準備中）</span></a><a href="sale-simulator/"><b>セール利益シミュレーター</b><span>有料プラン向け（販売開始準備中）</span></a><a href="description-checker/"><b>説明文チェック</b><span>有料プラン向け（販売開始準備中）</span></a><a href="event-profit-calculator/"><b>出店・委託 損益分岐計算</b><span>有料プラン向け（販売開始準備中）</span></a><a href="lead-time-generator/"><b>発送予定日・リードタイム文</b><span>有料プラン向け（販売開始準備中）</span></a><a href="packaging-cost-calculator/"><b>梱包資材コスト計算</b><span>有料プラン向け（販売開始準備中）</span></a><a href="fee-comparison/"><b>販売先別 手取り比較</b><span>有料プラン向け（販売開始準備中）</span></a><a href="free-shipping-line/"><b>送料無料ライン・あと何円</b><span>有料プラン向け（販売開始準備中）</span></a><a href="sellability-analysis/"><b>販売ページ改善度分析</b><span>有料プラン向け（販売開始準備中）・改善文面生成つき</span></a><a href="sample/"><b>無料診断サンプル</b><span>届くレポートの中身を見る</span></a><a href="guide/pricing/"><b>価格設定の考え方</b><span>計算例で見る「材料費×3倍」の落とし穴</span></a></div>
+<p class="section-label howto-label">How to Use</p><h2 class="howto-title">使い方</h2><div class="steps"><div><b>STEP 1</b>無料ツールで手元に残る額と商品名の簡易スコアをチェック</div><div><b>STEP 2</b>気になったら1作品無料診断へ（先着30件・入力3分）</div><div><b>STEP 3</b>24時間以内に改善案レポートがメールで届きます</div></div></section>
+<section class="card"><p class="section-label">Paid Plan</p><h2>続きは有料プランで</h2>
+<p>無料ツールで分かるのは入口までです。時給換算・必要価格の診断、説明文チェック、送料・セール利益・出店損益の計算、商品名・説明文・タグ・SNS投稿文の改善案生成は、<strong>有料プラン登録後に使える機能</strong>です（現在は販売開始準備中です。料金は販売開始時にご案内します）。</p>
+<p>販売開始前でも、<strong>1作品無料診断（先着30件・24時間以内にメールでお届け）</strong>で、作品に合わせた改善案を先に受け取れます。申込は任意で、売上を保証するものではありません。</p>
+<div class="cta-wrap"><a class="cta" href="https://tally.so/r/jeB8P6?utm_source=price_calculator_paid&amp;utm_medium=tool_site&amp;utm_campaign=free_diagnosis">まずは1作品無料診断に申し込む（先着30件）</a><span class="cta-note">無料｜クレジットカード不要｜入力は3分ほど｜24時間以内にメールでお届け</span></div>
+<a class="cta2" href="sellability-analysis/">有料プランでできることを見る（販売開始準備中）</a>
+<a class="cta2" href="members/">登録者ログイン（アクセスコードをお持ちの方）</a></section>
 <section class="final-cta"><p class="note">※結果は試算です。実際の状況とは異なる場合があります。売上を保証するものではありません。</p><p class="section-label">Free Diagnosis</p><div class="cta-wrap"><a class="cta" href="https://tally.so/r/jeB8P6?utm_source=handmade_price_calculator&amp;utm_medium=tool&amp;utm_campaign=price-calculator&amp;utm_content=free_diagnosis">1作品無料診断に申し込む（先着30件）</a><span class="cta-note">無料｜クレジットカード不要｜入力は3分ほど｜24時間以内にメールでお届け</span></div></section>
 <footer>出品のしたくAI｜作品はそのまま。価格と伝え方を整えるお手伝い<br><a href="https://www.instagram.com/shuppin.shitaku.ai/?utm_source=handmade_price_calculator&amp;utm_medium=tool&amp;utm_campaign=price-calculator&amp;utm_content=instagram_profile">Instagram</a>／<a href="https://www.threads.com/@shuppin.shitaku.ai?utm_source=handmade_price_calculator&amp;utm_medium=tool&amp;utm_campaign=price-calculator&amp;utm_content=threads_profile">Threads</a>／<a href="https://note.com/shuppinshitakuai?utm_source=handmade_price_calculator&amp;utm_medium=tool&amp;utm_campaign=price-calculator&amp;utm_content=note_profile">note</a><br>売上を保証するものではありません</footer>
 <a class="sticky-cta" href="https://tally.so/r/jeB8P6?utm_source=handmade_price_calculator&amp;utm_medium=tool&amp;utm_campaign=price-calculator&amp;utm_content=free_diagnosis_sticky">1作品無料診断に申し込む<small>先着30件｜クレジットカード不要｜入力は3分ほど</small></a><script src="reveal.js" defer></script><p class="privacy-note" style="font-size:12px;color:var(--muted,#6E655C);text-align:center;padding:16px 20px;">アクセス解析にGoogle Analyticsを使用しています。ツールへの入力値は送信されません。</p>

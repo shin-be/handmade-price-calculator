@@ -1,243 +1,51 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja"><head><meta charset="utf-8">
-<!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-10P26259W8"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-10P26259W8');
-</script>
-
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-10P26259W8');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#FAF6EF">
-<title>販売先別 手取り比較シミュレーター | 出品のしたくAI</title>
-<meta name="description" content="作品価格・送料・材料費と、販売先ごとの手数料率・固定費・振込手数料から、販売先別の手元額・利益率・目標手元額に必要な作品価格を試算する無料ツール。最大4つの販売先を比べられます。">
+<title>販売先別 手取り比較シミュレーター（有料プラン向け）｜出品のしたくAI</title>
+<meta name="description" content="販売先ごとの手数料率・固定費・振込手数料を入れて、手元に残る額と目標手元額に必要な価格を比較します。有料プラン登録後に使える機能です。現在は販売開始準備中。まずは1作品無料診断（先着30件・24時間以内）をご利用ください。">
 <link rel="canonical" href="https://shin-be.github.io/handmade-price-calculator/fee-comparison/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="販売先別 手取り比較シミュレーター | 出品のしたくAI">
-<meta property="og:description" content="同じ作品でも販売先で手元額は変わります。手数料率と固定費を入れて、販売先ごとの手元額を無料で試算。">
+<meta property="og:type" content="website"><meta property="og:title" content="販売先別 手取り比較シミュレーター（有料プラン向け）｜出品のしたくAI">
+<meta property="og:description" content="販売先ごとの手数料率・固定費・振込手数料を入れて、手元に残る額と目標手元額に必要な価格を比較します。有料プラン向け機能です。">
 <meta property="og:url" content="https://shin-be.github.io/handmade-price-calculator/fee-comparison/">
 <meta name="twitter:card" content="summary">
-<link rel="stylesheet" href="../style.css">
-<style>
-.channel-row{border:1px solid var(--border,#E7DCCB);border-radius:14px;padding:14px;margin-top:14px}
-.channel-row .channel-name{width:100%;box-sizing:border-box;min-height:44px}
-.channel-nums{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.channel-nums label{font-size:12px;font-weight:700;line-height:1.5;display:block}
-.channel-nums input{width:100%;box-sizing:border-box;min-height:44px;margin-top:4px}
-.add-row-btn{min-height:44px}
-.result .big{font-size:clamp(24px,7vw,40px)}
-.channel-result{border:1px solid var(--border,#E7DCCB);border-radius:14px;padding:14px;margin-top:14px}
-.channel-result.best{border:2px solid #C96F4A;background:#FDF3E7}
-.channel-result h3{margin:0 0 8px;font-size:17px;overflow-wrap:anywhere}
-.best-badge{display:inline-block;background:#C96F4A;color:#fff;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;margin-left:8px;vertical-align:middle}
-</style></head><body><div class="site-head"><a class="logo" href="../">出品のしたく<span>AI</span></a><nav class="head-links"><a href="https://www.instagram.com/shuppin.shitaku.ai/">Instagram</a><a href="https://note.com/shuppinshitakuai">note</a></nav></div><main><header><span class="eyebrow">Fee Comparison Simulator</span><h1>販売先別 手取り比較シミュレーター</h1>
-<p class="sub">ハンドメイド作家さん向けに、同じ作品を販売先ごとに売った場合の手元額を試算します。手数料率だけでなく、1件あたり固定費や振込手数料まで入れて比べられます。</p><div class="badges"><span>無料・登録不要</span><span>入力は送信されません</span><span>スマホで30秒</span></div>
-<div class="hero-visual" aria-hidden="true"><svg viewBox="0 0 720 180" role="presentation" focusable="false"><path d="M60 180V90a90 90 0 0 1 180 0v90Z" fill="#F3E3D3"/><path d="M270 180V70a70 70 0 0 1 140 0v110Z" fill="#EAD9C2"/><path d="M440 180V95a80 80 0 0 1 160 0v85Z" fill="#F7EAD9"/><rect x="108" y="96" width="22" height="52" rx="4" fill="#C96F4A"/><rect x="142" y="76" width="22" height="72" rx="4" fill="#8A9B7E"/><rect x="176" y="112" width="22" height="36" rx="4" fill="#E0B48C"/><circle cx="340" cy="66" r="24" fill="none" stroke="#8A9B7E" stroke-width="3" stroke-dasharray="6 6"/><circle cx="520" cy="92" r="28" fill="none" stroke="#C96F4A" stroke-width="3" stroke-dasharray="7 7"/><path d="M40 158c120-34 220 22 340-6s220-20 300 4" fill="none" stroke="#A85532" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round"/></svg></div>
-<div class="cta-wrap"><a class="cta" href="https://tally.so/r/jeB8P6?utm_source=fee_comparison&utm_medium=tool_site&utm_campaign=free_diagnosis">1作品無料診断に申し込む（先着30件）</a><span class="cta-note">無料｜クレジットカード不要｜入力は3分ほど｜24時間以内にメールでお届け</span></div>
-</header>
-<section class="card problem"><p class="section-label">Problem</p><h2>販売先選びの悩み、ありませんか？</h2><ul class="problem-list"><li>手数料率だけ見て販売先を選んでいて、固定費や振込手数料まで含めた手元額が分からない</li><li>同じ価格でも、販売先によって手元に残る額がどれくらい違うか比べたことがない</li><li>目標の手元額を残すには、販売先ごとにいくらの価格にすればよいか分からない</li></ul><p class="note">下の無料ツールで、販売先ごとの手元額を数字にするところから始められます。</p></section>
-<section class="card" aria-label="販売先別 手取り比較シミュレーター">
-<p class="section-label">Calculator</p><h2>販売先ごとの手元額を比較する</h2>
-<p class="note">最初から入っている数字と販売先名は例です。特定サービスの料率ではありません。ご利用の販売先の最新の公式条件を確認して、実際の手数料率・固定費・振込手数料に書き換えてください。</p>
-<div class="grid">
-<div><label for="price">作品価格（円）</label><input id="price" type="number" inputmode="decimal" min="0" step="any" value="3000"></div>
-<div><label for="buyerShipping">購入者負担送料（円）</label><input id="buyerShipping" type="number" inputmode="decimal" min="0" step="any" value="300"><p class="note">購入者が支払う送料です。手数料の対象額に含まれます。</p></div>
-<div><label for="actualShipping">実際の送料（円）</label><input id="actualShipping" type="number" inputmode="decimal" min="0" step="any" value="300"><p class="note">発送時に実際に支払う送料です。</p></div>
-<div><label for="materialPacking">材料費＋梱包費（円）</label><input id="materialPacking" type="number" inputmode="decimal" min="0" step="any" value="1000"></div>
-<div><label for="target">目標手元額（円）</label><input id="target" type="number" inputmode="decimal" min="0" step="any" value="1500"><p class="note">1件あたり手元に残したい額です。必要作品価格の計算に使います。</p></div>
+<link rel="stylesheet" href="../style.css"></head>
+<body><div class="site-head"><a class="logo" href="../">出品のしたく<span>AI</span></a><nav class="head-links"><a href="https://www.instagram.com/shuppin.shitaku.ai/">Instagram</a><a href="https://note.com/shuppinshitakuai">note</a></nav></div>
+<div class="wrap"><header><span class="eyebrow">Fee Comparison Simulator</span><h1>販売先別 手取り比較シミュレーター</h1>
+<p class="sub">販売先ごとの手数料率・固定費・振込手数料を入れて、手元に残る額と目標手元額に必要な価格を比較します。</p>
+<div class="badges"><span>有料プラン登録後に利用可能</span><span>現在は販売開始準備中</span><span>売上を保証するものではありません</span></div></header>
+
+<section class="card problem"><p class="section-label">Problem</p><h2>こんな悩み、ありませんか？</h2>
+<ul class="problem-list"><li>minne・Creema・BASEなど、どこで売るのが得か分からない</li><li>手数料の違いで手元額がどれだけ変わるか見えていない</li></ul>
+<p class="note">この機能は、有料プランに登録した作家さんが登録者ページで使える計算・生成ツールの一つです。以前このURLで無料公開していた機能は、有料プランへ移行しました。ご不便をおかけしますが、無料でできることと有料の違いは下に明記しています。</p></section>
+
+<section class="card"><p class="section-label">Free / Paid</p><h2>無料でできること・有料プランでできること</h2>
+<div class="row"><span>無料：価格計算（手元に残る額まで）</span><strong>どなたでも</strong></div>
+<div class="row"><span>無料：商品名チェック（簡易スコアまで）</span><strong>どなたでも</strong></div>
+<div class="row"><span>無料：1作品無料診断（先着30件・24時間以内）</span><strong>申込制</strong></div>
+<div class="row"><span>有料：販売先別 手取り比較シミュレーター</span><strong>登録後</strong></div>
+<div class="row"><span>有料：販売ページ改善度分析と改善文面生成</span><strong>登録後</strong></div>
+<p class="note">有料プランは現在販売開始準備中です。料金は未確定のため、販売開始時にこのページとInstagram・noteでご案内します。登録者ページはアクセスコードをお持ちの方だけが使えます。</p>
+<a class="cta2" href="../">無料の価格計算を使う</a>
+<a class="cta2" href="../title-checker/">無料の商品名チェック（簡易スコア）を使う</a>
+<a class="cta2" href="../members/">登録者ログイン（アクセスコードをお持ちの方）</a></section>
+
+<section class="card"><p class="section-label">Free Diagnosis</p><h2>まずは1作品無料診断から</h2>
+<p>販売開始前でも、1作品無料診断は受付中です。作品写真と基本情報から、商品名・説明文の改善案、価格診断、タグ候補、SNS投稿文案をまとめたレポートをお送りします。申込は任意です。</p>
+<p>・先着30件、申込から24時間以内にメールでお届けします<br>
+・無料、クレジットカード不要、入力は3分ほどです<br>
+・写真は診断レポート作成にのみ使用し、二次利用しません<br>
+・売上を保証するものではありません</p>
+<div class="cta-wrap"><a class="cta" href="https://tally.so/r/jeB8P6?utm_source=fee-comparison_paid&amp;utm_medium=tool_site&amp;utm_campaign=free_diagnosis">1作品無料診断に申し込む（先着30件）</a><span class="cta-note">無料｜クレジットカード不要｜入力は3分ほど｜24時間以内にメールでお届け</span></div>
+<a class="cta2" href="../sample/">届くレポートのサンプルを見る（架空の作品例）</a>
+<a class="cta2" href="../sellability-analysis/">有料プランでできることを見る</a></section>
 </div>
-<div id="channelRows"></div>
-<button type="button" id="addRow" class="add-row-btn">＋ 販売先を追加する（最大4件）</button>
-<p class="note">空欄の販売先行は計算に含まれません。1件あたり固定費・振込手数料の空欄は0円、まとめる注文数の空欄は1件として計算します。振込手数料は、まとめる注文数で割って1件あたりに按分します。</p>
-<div id="out" aria-live="polite"></div>
-<p><small>※結果は試算の目安です。手数料は「（作品価格＋購入者負担送料）×手数料率＋1件あたり固定費＋振込手数料÷まとめる注文数」、手元額は「作品価格＋購入者負担送料－手数料－実際の送料－（材料費＋梱包費）」で計算し、円単位に四捨五入して表示しています。販売先によって手数料の対象額や端数処理、税の扱いが異なる場合があります。実際の条件は各販売先の公式情報をご確認ください。入力値はブラウザ内だけで計算され、送信されません。利益や売上を保証するものではありません。</small></p>
-<a class="cta" href="https://tally.so/r/jeB8P6?utm_source=fee_comparison&utm_medium=tool_site&utm_campaign=free_diagnosis">1作品無料診断に申し込む（先着30件）</a><span class="cta-note">無料｜クレジットカード不要｜入力は3分ほど｜24時間以内にメールでお届け</span>
-<p><small>運営: 出品のしたくAI</small></p></section>
-<section class="card"><p class="section-label">Promise</p><h2>安心の約束</h2>
-<p>作品を直す診断ではありません。写真・商品名・説明文が、買う人にどう伝わっているかを確認します。</p>
-<p>・送る写真は今お使いの商品写真で大丈夫です。撮り直しは不要です。<br>
-・写真は診断レポート作成にのみ使用し、SNSや事例紹介に掲載しません。二次利用もしません。<br>
-・無料診断はここで完了です。有料プランへの申込がなくても、レポートはそのままお使いいただけます。<br>
-・申込から24時間以内に、良い点・まず直す3点・そのまま使える文案・価格診断をお送りします。</p>
-<a class="cta2" href="../sample/">届くレポートのサンプルを見る（架空の作品例）</a></section>
-<section class="card"><p class="section-label">How to Use</p><h2>使い方</h2><div class="steps"><div><b>STEP 1</b>作品価格・送料・材料費＋梱包費・目標手元額を入力</div><div><b>STEP 2</b>販売先ごとに手数料率・固定費・振込手数料を公式条件で確認して入力し、手元額と必要作品価格を比べる</div><div><b>STEP 3</b>気になったら1作品無料診断へ（先着30件・入力3分）</div></div></section>
-<section class="card"><p class="section-label">FAQ</p><h2>よくある質問</h2>
-<p><strong>手数料率はどこで確認すればよいですか？</strong><br>ご利用の販売先の公式ヘルプや利用規約で最新の条件をご確認ください。初期値の販売先A・B・Cと料率は例であり、特定サービスの最新料率ではありません。</p>
-<p><strong>振込手数料の「まとめる注文数」とは何ですか？</strong><br>売上をまとめて振り込む場合に、振込手数料を何件の注文で分担するかの目安です。例えば振込手数料220円を5件分まとめるなら、1件あたり44円として計算します。</p>
-<p><strong>必要作品価格とは何ですか？</strong><br>目標手元額を残すために必要な作品価格の試算です。購入者負担送料は今の入力のままとして計算しています。実際の価格設定では、買う人の負担感や競合価格もあわせてご検討ください。</p>
-<p><strong>入力した内容は送信されますか？</strong><br>いいえ。計算はブラウザ内だけで行われ、入力内容は送信・保存されません。</p>
-<p><strong>無料診断では何が届きますか？</strong><br>作品写真1枚と基本情報から、良い点・まず直す3点・そのまま使える文案・価格診断を、申込から24時間以内にメールでお送りします。売上を保証するものではありません。</p></section>
-</main><script>
-var MAX_ROWS=4;
-var DEFAULT_ROWS=[
-{name:'販売先A（例）',rate:10,fixed:0,transfer:220,orders:5},
-{name:'販売先B（例）',rate:8,fixed:50,transfer:220,orders:5},
-{name:'販売先C（例）',rate:5,fixed:100,transfer:0,orders:1}
-];
-function fmtYen(v){
-return Math.round(v).toLocaleString('ja-JP')+'円';
-}
-function computeChannel(common,ch){
-var base=common.price+common.buyerShipping;
-var rate=ch.rate/100;
-var transferPerOrder=ch.transfer/ch.orders;
-var fee=base*rate+ch.fixed+transferPerOrder;
-var takeHome=base-fee-common.actualShipping-common.materialPacking;
-var profitRate=base>0?(takeHome/base*100):NaN;
-var requiredBase=(common.target+ch.fixed+transferPerOrder+common.actualShipping+common.materialPacking)/(1-rate);
-var requiredPrice=requiredBase-common.buyerShipping;
-return {base:base,fee:fee,rateFee:base*rate,fixed:ch.fixed,transferPerOrder:transferPerOrder,takeHome:takeHome,profitRate:profitRate,requiredPrice:requiredPrice};
-}
-function addRow(data){
-var container=document.getElementById('channelRows');
-if(container.children.length>=MAX_ROWS)return;
-var row=document.createElement('div');
-row.className='channel-row';
-var n=container.children.length+1;
-row.innerHTML='<label>販売先名<input class="channel-name" type="text" placeholder="例: 販売先A" autocomplete="off"></label>'
-+'<div class="channel-nums">'
-+'<div><label>手数料率（%）<input class="channel-rate" type="number" inputmode="decimal" min="0" max="99.99" step="any" placeholder="10"></label></div>'
-+'<div><label>1件あたり固定費（円）<input class="channel-fixed" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></label></div>'
-+'<div><label>振込手数料（円）<input class="channel-transfer" type="number" inputmode="decimal" min="0" step="any" placeholder="220"></label></div>'
-+'<div><label>まとめる注文数（件）<input class="channel-orders" type="number" inputmode="numeric" min="1" step="1" placeholder="5"></label></div>'
-+'</div>';
-if(data){
-row.querySelector('.channel-name').value=data.name;
-row.querySelector('.channel-rate').value=data.rate;
-row.querySelector('.channel-fixed').value=data.fixed;
-row.querySelector('.channel-transfer').value=data.transfer;
-row.querySelector('.channel-orders').value=data.orders;
-}
-row.querySelector('.channel-name').setAttribute('aria-label','販売先'+n+'の名前');
-container.appendChild(row);
-updateAddButton();
-}
-function updateAddButton(){
-var btn=document.getElementById('addRow');
-var count=document.getElementById('channelRows').children.length;
-btn.disabled=count>=MAX_ROWS;
-btn.textContent=count>=MAX_ROWS?'販売先は最大4件までです':'＋ 販売先を追加する（最大4件）';
-}
-function parseField(el){
-var raw=String(el.value).trim();
-if(raw==='')return null;
-var v=Number(raw);
-return isFinite(v)?v:NaN;
-}
-function showError(out,message){
-out.textContent='';
-var p=document.createElement('p');
-p.className='warn';
-p.textContent=message;
-out.appendChild(p);
-}
-function addResultRow(parent,label,value){
-var row=document.createElement('div');
-row.className='row';
-var span=document.createElement('span');
-span.textContent=label;
-var strong=document.createElement('strong');
-strong.textContent=value;
-row.appendChild(span);
-row.appendChild(strong);
-parent.appendChild(row);
-}
-function calc(){
-var out=document.getElementById('out');
-var commonIds=['price','buyerShipping','actualShipping','materialPacking','target'];
-var commonLabels={price:'作品価格',buyerShipping:'購入者負担送料',actualShipping:'実際の送料',materialPacking:'材料費＋梱包費',target:'目標手元額'};
-var common={};
-for(var k=0;k<commonIds.length;k++){
-var id=commonIds[k];
-var v=parseField(document.getElementById(id));
-if(v===null||isNaN(v)){showError(out,commonLabels[id]+'に数字を入力してください。');return;}
-if(v<0){showError(out,commonLabels[id]+'に負の数は入力できません。0以上の数字を入力してください。');return;}
-common[id]=v;
-}
-if(common.price+common.buyerShipping<=0){showError(out,'作品価格と購入者負担送料の合計が0円のため計算できません。どちらかに1円以上の数字を入力してください。');return;}
-var rows=document.getElementById('channelRows').children;
-var channels=[];
-for(var i=0;i<rows.length;i++){
-var name=String(rows[i].querySelector('.channel-name').value).trim();
-var rate=parseField(rows[i].querySelector('.channel-rate'));
-var fixed=parseField(rows[i].querySelector('.channel-fixed'));
-var transfer=parseField(rows[i].querySelector('.channel-transfer'));
-var orders=parseField(rows[i].querySelector('.channel-orders'));
-if(name===''&&rate===null&&fixed===null&&transfer===null&&orders===null)continue;
-var label=name||('販売先'+(i+1));
-if([rate,fixed,transfer,orders].some(function(x){return typeof x==='number'&&isNaN(x);})){showError(out,label+'の数字を確認してください。');return;}
-if(rate===null){showError(out,label+'の手数料率を入力してください（使わない行はすべて空欄にしてください）。');return;}
-if(rate<0){showError(out,label+'の手数料率に負の数は入力できません。');return;}
-if(rate>=100){showError(out,label+'の手数料率が100%以上では計算できません。100%未満の数字を入力してください。');return;}
-if(fixed!==null&&fixed<0){showError(out,label+'の1件あたり固定費に負の数は入力できません。');return;}
-if(transfer!==null&&transfer<0){showError(out,label+'の振込手数料に負の数は入力できません。');return;}
-if(orders!==null&&(orders<1||Math.floor(orders)!==orders)){showError(out,label+'のまとめる注文数は1以上の整数で入力してください。');return;}
-channels.push({name:label,rate:rate,fixed:(fixed===null?0:fixed),transfer:(transfer===null?0:transfer),orders:(orders===null?1:orders)});
-}
-if(channels.length===0){showError(out,'販売先を1件以上入力してください（販売先名と手数料率）。');return;}
-var results=channels.map(function(ch){
-var r=computeChannel(common,ch);
-r.name=ch.name;
-r.rate=ch.rate;
-return r;
-});
-var best=results[0];
-results.forEach(function(r){if(r.takeHome>best.takeHome)best=r;});
-out.textContent='';
-var summary=document.createElement('div');
-summary.className='result';
-var summaryLabel=document.createElement('div');
-summaryLabel.className='result-label';
-summaryLabel.textContent='最も手元額が多い販売先（試算）';
-summary.appendChild(summaryLabel);
-var big=document.createElement('div');
-big.className='big';
-big.textContent=best.name+'：'+fmtYen(best.takeHome);
-summary.appendChild(big);
-var note=document.createElement('p');
-note.className='note';
-note.textContent='手数料の対象額は作品価格＋購入者負担送料の'+fmtYen(best.base)+'です。金額は円単位に四捨五入して表示しています（試算であり、利益を保証するものではありません）。';
-summary.appendChild(note);
-out.appendChild(summary);
-results.forEach(function(r){
-var card=document.createElement('div');
-card.className='channel-result'+(r===best?' best':'');
-var h=document.createElement('h3');
-h.textContent=r.name;
-if(r===best){
-var badge=document.createElement('span');
-badge.className='best-badge';
-badge.textContent='手元額が最多';
-h.appendChild(badge);
-}
-card.appendChild(h);
-addResultRow(card,'手数料（合計）',fmtYen(r.fee));
-addResultRow(card,'　うち手数料率分（'+r.rate+'%）',fmtYen(r.rateFee));
-addResultRow(card,'　うち1件あたり固定費',fmtYen(r.fixed));
-addResultRow(card,'　うち振込手数料（1件あたり按分）',fmtYen(r.transferPerOrder));
-addResultRow(card,'手元額',fmtYen(r.takeHome));
-addResultRow(card,'利益率（手元額÷対象額）',r.profitRate.toFixed(1)+'%');
-addResultRow(card,'目標手元額'+fmtYen(common.target)+'に必要な作品価格',r.requiredPrice<=0?'0円以下（試算）':fmtYen(r.requiredPrice));
-if(r!==best)addResultRow(card,'最多の販売先との手元額の差','-'+fmtYen(best.takeHome-r.takeHome));
-out.appendChild(card);
-});
-}
-function init(){
-DEFAULT_ROWS.forEach(addRow);
-document.getElementById('addRow').addEventListener('click',function(){addRow(null);calc();});
-document.getElementById('channelRows').addEventListener('input',calc);
-['price','buyerShipping','actualShipping','materialPacking','target'].forEach(function(id){
-var el=document.getElementById(id);
-el.addEventListener('input',calc);
-el.addEventListener('change',calc);
-});
-calc();
-}
-if(typeof document!=='undefined')init();
-</script>
-<section class="tools"><p class="section-label">Free Tools</p><h2>ほかの無料ツール</h2><div class="tool-grid"><a href="../"><b>価格計算</b><span>手元に残る額と時給換算</span></a><a href="../title-checker/"><b>商品名チェック</b><span>検索されやすい名前か30秒診断</span></a><a href="../shipping-calculator/"><b>発送・送料計算</b><span>使える発送方法と送料の目安</span></a><a href="../sale-simulator/"><b>セール利益シミュレーター</b><span>値引きしても利益が残るか</span></a><a href="../description-checker/"><b>説明文チェック</b><span>足りない情報を30秒で確認</span></a><a href="../event-profit-calculator/"><b>出店・委託 損益分岐計算</b><span>何個売れば赤字にならないか</span></a><a href="../lead-time-generator/"><b>発送予定日・リードタイム文</b><span>発送日と案内文を自動作成</span></a><a href="../packaging-cost-calculator/"><b>梱包資材コスト計算</b><span>1個あたりの梱包費を試算</span></a><a href="../fee-comparison/"><b>販売先別 手取り比較</b><span>販売先ごとの手元額を比較</span></a><a href="../free-shipping-line/"><b>送料無料ライン・あと何円</b><span>いくらから送料無料にできるか試算</span></a><a href="../sample/"><b>無料診断サンプル</b><span>届くレポートの中身を見る</span></a></div></section>
-<section class="final-cta"><p class="note">※結果は試算の目安です。販売先の手数料条件や端数処理により実際の金額は異なります。売上を保証するものではありません。</p><p class="section-label">Free Diagnosis</p><div class="cta-wrap"><a class="cta" href="https://tally.so/r/jeB8P6?utm_source=fee_comparison&utm_medium=tool_site&utm_campaign=free_diagnosis">1作品無料診断に申し込む（先着30件）</a><span class="cta-note">無料｜クレジットカード不要｜入力は3分ほど｜24時間以内にメールでお届け</span></div></section>
-<footer>出品のしたくAI｜作品はそのまま。価格と伝え方を整えるお手伝い<br><a href="https://www.instagram.com/shuppin.shitaku.ai/">Instagram</a>／<a href="https://www.threads.com/@shuppin.shitaku.ai">Threads</a>／<a href="https://note.com/shuppinshitakuai">note</a><br>売上を保証するものではありません<br>アクセス解析にGoogle Analyticsを使用しています。ツールへの入力値は送信されません。</footer>
-<a class="sticky-cta" href="https://tally.so/r/jeB8P6?utm_source=fee_comparison_sticky&utm_medium=tool_site&utm_campaign=free_diagnosis">1作品無料診断に申し込む<small>先着30件｜クレジットカード不要｜入力は3分ほど</small></a><script src="../reveal.js" defer></script></body></html>
+<section class="tools"><p class="section-label">Tools</p><h2>無料ツールと有料プラン機能</h2><div class="tool-grid"><a href="../"><b>価格計算（無料）</b><span>手元に残る額まで無料で計算</span></a><a href="../title-checker/"><b>商品名チェック（無料）</b><span>簡易スコアまで無料で確認</span></a><a href="../sample/"><b>無料診断サンプル</b><span>届くレポートの中身を見る</span></a><a href="../sellability-analysis/"><b>販売ページ改善度分析</b><span>有料プラン向け（販売開始準備中）・改善文面生成つき</span></a></div>
+<p class="section-label howto-label">How to Use</p><h2 class="howto-title">使い方</h2><div class="steps"><div><b>STEP 1</b>無料ツールで手元に残る額と商品名の簡易スコアをチェック</div><div><b>STEP 2</b>気になったら1作品無料診断へ（先着30件・入力3分）</div><div><b>STEP 3</b>有料プラン販売開始後、登録して詳しい計算・生成を使う</div></div></section>
+<footer>出品のしたくAI｜作品はそのまま。価格と伝え方を整えるお手伝い<br><a href="https://www.instagram.com/shuppin.shitaku.ai/">Instagram</a>／<a href="https://www.threads.com/@shuppin.shitaku.ai">Threads</a>／<a href="https://note.com/shuppinshitakuai">note</a><br>売上を保証するものではありません</footer>
+<a class="sticky-cta" href="https://tally.so/r/jeB8P6?utm_source=fee-comparison_paid_sticky&amp;utm_medium=tool_site&amp;utm_campaign=free_diagnosis">1作品無料診断に申し込む<small>先着30件｜クレジットカード不要｜入力は3分ほど</small></a>
+<script src="../reveal.js" defer></script>
+<p class="privacy-note" style="font-size:12px;color:var(--muted,#6E655C);text-align:center;padding:16px 20px;">アクセス解析にGoogle Analyticsを使用しています。</p>
+</body></html>

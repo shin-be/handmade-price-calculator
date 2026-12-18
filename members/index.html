@@ -34,7 +34,7 @@ textarea:focus{outline:2px solid var(--sage);border-color:var(--sage)}
 <header class="hero">
 <div style="text-align:center"><span class="eyebrow reveal">MEMBERS</span></div>
 <h1 class="reveal" style="text-align:center">登録者ページ</h1>
-<p class="sub reveal" style="text-align:center">販売ページ改善度分析と、商品名・説明文・タグ・SNS投稿文の生成が使えます。<br>分析はルールベースの採点です。売上や検索順位を保証するものではありません。</p>
+<p class="sub reveal" style="text-align:center">販売ページ改善度分析、商品名・説明文・タグ・SNS投稿文の生成、説明文チェック・送料計算・セール利益・出店損益などの登録者ツールが使えます。<br>分析はルールベースの採点です。売上や検索順位を保証するものではありません。</p>
 <div class="badges reveal"><span>有料プラン登録者向け</span><span>ブラウザ内処理・外部送信なし</span><span>入力した事実だけを使用</span></div>
 </header>
 
@@ -59,7 +59,8 @@ textarea:focus{outline:2px solid var(--sage);border-color:var(--sage)}
 <p class="note">STEP1の簡単診断だけでも結果が出ます。詳細は任意です。</p>
 <button type="button" onclick="document.getElementById('step1').scrollIntoView({behavior:'smooth'})">分析を開始する</button></div>
 <div class="box"><b>無料ツール</b>
-<p class="note"><a href="../">価格計算</a>／<a href="../title-checker/">商品名チェック</a>／<a href="../description-checker/">説明文チェック</a>／<a href="../shipping-calculator/">発送・送料</a>／<a href="../sale-simulator/">セール利益</a></p></div>
+<p class="note"><a href="../">価格計算（無料・手元に残る額まで）</a>／<a href="../title-checker/">商品名チェック（無料・簡易スコアまで）</a><br>説明文チェック・送料計算・セール利益・出店損益・時給換算などは、下の「登録者ツール」で使えます。</p></div>
+<div class="box"><b>登録者ツール</b><p class="note"><a href="#tool-hourly">時給換算・必要価格の診断</a>／<a href="#tool-desc">商品説明文チェック</a>／<a href="#tool-ship">発送・送料かんたん計算</a>／<a href="#tool-sale">値引き・セール利益シミュレーター</a>／<a href="#tool-event">イベント出店・委託販売 損益分岐計算</a>／<a href="#tool-fee">販売先別 手取り比較</a>／<a href="#tool-shipline">送料無料ライン・あと何円</a>／<a href="#tool-lead">発送予定日・リードタイム文</a>／<a href="#tool-pack">梱包資材1個あたりコスト計算</a></p></div>
 <div class="box"><b>サポート・無料診断</b>
 <p class="note">自動分析で判断しにくい部分は<a href="https://tally.so/r/jeB8P6?utm_source=members&utm_medium=tool_site&utm_campaign=free_diagnosis">1作品無料診断（先着30件・24時間以内）</a>で確認できます。お問い合わせはInstagram <a href="https://www.instagram.com/shuppin.shitaku.ai/">@shuppin.shitaku.ai</a> へ。</p></div>
 </div>
@@ -134,6 +135,104 @@ textarea:focus{outline:2px solid var(--sage);border-color:var(--sage)}
 <div id="gens"></div>
 <button type="button" id="copyAll">すべてまとめてコピー</button>
 <p class="note" id="copyMsg" aria-live="polite"></p>
+</section>
+<section class="card reveal" id="paidTools">
+<h2 style="margin-top:0">登録者ツール（有料プラン機能）</h2>
+<p class="note">無料ツールから移行した計算・生成機能です。すべてブラウザ内処理で、入力は外部送信されません。結果は試算・目安で、売上を保証するものではありません。</p>
+
+<h2 id="tool-hourly">時給換算・必要価格の診断</h2>
+<div class="grid">
+<div><label>販売価格（円）<input id="tPrice" type="number" inputmode="numeric" value="3500" min="0"></label></div>
+<div><label>材料費＋梱包費＋送料負担（円）<input id="tCost" type="number" inputmode="numeric" value="1600" min="0"></label></div>
+<div><label>販売手数料（%）<input id="tFee" type="number" inputmode="decimal" value="10" min="0" max="99" step="0.1"></label></div>
+<div><label>制作時間（分）<input id="tMinutes" type="number" inputmode="numeric" value="90" min="0"></label></div>
+<div><label>目標の時給（円）<input id="tTarget" type="number" inputmode="numeric" value="1200" min="0"></label></div>
+</div>
+<button type="button" onclick="toolHourly()">時給換算と必要価格を診断する</button>
+<div class="result" id="tHourlyOut" aria-live="polite"></div>
+
+<h2 id="tool-desc">商品説明文チェック</h2>
+<label>いまの商品説明文<textarea id="tDesc" rows="5" placeholder="例：淡水パールを使った一粒ピアスです。"></textarea></label>
+<button type="button" onclick="toolDesc()">足りない情報をチェックする</button>
+<div class="result" id="tDescOut" aria-live="polite"></div>
+
+<h2 id="tool-ship">発送・送料かんたん計算</h2>
+<div class="grid">
+<div><label>縦（cm）<input id="tL" type="number" min="0" step="0.1" placeholder="例：25"></label></div>
+<div><label>横（cm）<input id="tW" type="number" min="0" step="0.1" placeholder="例：18"></label></div>
+<div><label>高さ・厚さ（cm）<input id="tH" type="number" min="0" step="0.1" placeholder="例：2.5"></label></div>
+<div><label>重さ（g）<input id="tG" type="number" min="0" step="1" placeholder="例：300"></label></div>
+<div><label>発送先<select id="tArea"><option value="0">同じ地域・近県</option><option value="1">遠方（本州内など）</option><option value="2">北海道・沖縄・離島</option></select></label></div>
+</div>
+<button type="button" onclick="toolShip()">送料の目安を見る</button>
+<div class="result" id="tShipOut" aria-live="polite"></div>
+<p class="note">料金は目安です。発送前に各社の公式サイトで最新情報をご確認ください。</p>
+
+<h2 id="tool-sale">値引き・セール利益シミュレーター</h2>
+<div class="grid">
+<div><label>通常価格（円）<input id="tSalePrice" type="number" min="0" placeholder="例：3000"></label></div>
+<div><label>原価合計（材料費＋梱包費＋送料負担、円）<input id="tSaleCost" type="number" min="0" placeholder="例：1200"></label></div>
+<div><label>販売手数料率（%）<input id="tSaleFee" type="number" min="0" step="0.1" value="10"></label></div>
+</div>
+<button type="button" onclick="toolSale()">シミュレーションする</button>
+<div class="result" id="tSaleOut" aria-live="polite"></div>
+
+<h2 id="tool-event">イベント出店・委託販売 損益分岐計算</h2>
+<div class="grid">
+<div><label>出店料（円）<input id="tBooth" type="number" min="0" placeholder="例：5000"></label></div>
+<div><label>交通費・什器など固定費（円）<input id="tFixed" type="number" min="0" placeholder="例：3000"></label></div>
+<div><label>委託・販売手数料率（%）<input id="tEventFee" type="number" min="0" step="0.1" value="0"></label></div>
+<div><label>平均販売価格（円）<input id="tEventPrice" type="number" min="0" placeholder="例：2500"></label></div>
+<div><label>1個あたり原価（材料費＋梱包費、円）<input id="tEventCost" type="number" min="0" placeholder="例：900"></label></div>
+<div><label>目標利益（円、任意）<input id="tEventTarget" type="number" min="0" placeholder="例：20000"></label></div>
+</div>
+<button type="button" onclick="toolEvent()">損益分岐を計算する</button>
+<div class="result" id="tEventOut" aria-live="polite"></div>
+
+<h2 id="tool-fee">販売先別 手取り比較</h2>
+<div class="grid">
+<div><label>作品価格（円）<input id="tFeePrice" type="number" min="0" value="3500"></label></div>
+<div><label>材料費＋梱包費＋実際の送料（円）<input id="tFeeCost" type="number" min="0" value="1600"></label></div>
+<div><label>販売先A 手数料率（%）<input id="tFeeA" type="number" min="0" step="0.1" value="10"></label></div>
+<div><label>販売先B 手数料率（%）<input id="tFeeB" type="number" min="0" step="0.1" value="6"></label></div>
+<div><label>販売先C 手数料率（%）<input id="tFeeC" type="number" min="0" step="0.1" value="0"></label></div>
+</div>
+<button type="button" onclick="toolFee()">手取りを比較する</button>
+<div class="result" id="tFeeOut" aria-live="polite"></div>
+<p class="note">手数料率は販売先・プランで異なります。利用中の販売先の最新料率を入力してください（初期値は目安です）。</p>
+
+<h2 id="tool-shipline">送料無料ライン・あと何円</h2>
+<div class="grid">
+<div><label>現在のカート合計（円）<input id="tShipLineCart" type="number" min="0" placeholder="例：2800"></label></div>
+<div><label>実際の送料（円）<input id="tShipLineShip" type="number" min="0" placeholder="例：550"></label></div>
+<div><label>原価率（%）<span class="hint"> 価格に対する原価の割合</span><input id="tShipLineCost" type="number" min="0" step="0.1" value="40"></label></div>
+<div><label>販売手数料率（%）<input id="tShipLineFee" type="number" min="0" step="0.1" value="10"></label></div>
+<div><label>目標利益（円）<input id="tShipLineTarget" type="number" min="0" value="1000"></label></div>
+</div>
+<button type="button" onclick="toolShipLine()">送料無料ラインを試算する</button>
+<div class="result" id="tShipLineOut" aria-live="polite"></div>
+
+<h2 id="tool-lead">発送予定日・リードタイム文</h2>
+<div class="grid">
+<div><label>受注日<input id="tOrderDate" type="date"></label></div>
+<div><label>制作日数（日）<input id="tProdDays" type="number" min="0" value="3"></label></div>
+<div><label>発送準備日数（日）<input id="tPrepDays" type="number" min="0" value="1"></label></div>
+<div><label>配送日数の目安（日）<input id="tDelivDays" type="number" min="0" value="2"></label></div>
+</div>
+<label class="check"><input type="checkbox" id="tExcludeWeekends" checked> 土日を除いて計算する</label>
+<button type="button" onclick="toolLead()">発送予定日と案内文を作る</button>
+<div class="result" id="tLeadOut" aria-live="polite"></div>
+
+<h2 id="tool-pack">梱包資材1個あたりコスト計算</h2>
+<div class="grid">
+<div><label>資材の購入価格（円）<input id="tPackPrice" type="number" min="0" placeholder="例：1200"></label></div>
+<div><label>入数（個）<input id="tPackCount" type="number" min="0" placeholder="例：100"></label></div>
+<div><label>1発送あたり使用数<input id="tPackUse" type="number" min="0" step="0.1" value="1"></label></div>
+<div><label>ロス率（%）<input id="tPackLoss" type="number" min="0" step="0.1" value="5"></label></div>
+<div><label>月間発送数（個）<input id="tPackMonthly" type="number" min="0" placeholder="例：30"></label></div>
+</div>
+<button type="button" onclick="toolPack()">1個あたりコストを計算する</button>
+<div class="result" id="tPackOut" aria-live="polite"></div>
 </section>
 </div>
 
@@ -305,5 +404,117 @@ $("usage").textContent="今月の分析回数："+n+"回（"+limit+"。履歴保
 $("plan").addEventListener("change",updateUsage);
 var io=new IntersectionObserver(function(es){es.forEach(function(e,i){if(e.isIntersecting){setTimeout(function(){e.target.classList.add("in");},i*160);io.unobserve(e.target);}});},{threshold:.08});
 document.querySelectorAll(".reveal").forEach(function(el){io.observe(el);});
+</script>
+<script>
+function tv(id){var v=document.getElementById(id).value;return v===""?null:Number(v);}
+function tyen(n){return Math.round(n).toLocaleString("ja-JP")+"円";}
+function toolHourly(){
+ var p=tv("tPrice"),c=tv("tCost"),f=tv("tFee"),m=tv("tMinutes"),t=tv("tTarget")||0,out=document.getElementById("tHourlyOut");
+ if(p===null||c===null||f===null){out.innerHTML="<p>価格・原価・手数料率を入力してください。</p>";return;}
+ var remain=p-c-p*f/100,html="<div>手元に残る額</div><div class='big'>"+Math.round(remain).toLocaleString()+"<small> 円</small></div>";
+ if(m&&m>0){var h=remain/(m/60);html+="<div class='row'><span>時給換算</span><strong>"+tyen(h)+" / 時間</strong></div>";
+  var need=f<100?(c+t*(m/60))/(1-f/100):null;
+  if(need!==null)html+="<div class='row'><span>目標時給"+t.toLocaleString()+"円に必要な価格</span><strong>"+tyen(Math.ceil(need/10)*10)+" 以上</strong></div>";
+  html+="<p class='note'>"+(h>=t?"目標時給を上回っています。":"目標時給には届いていません。価格を上げる、制作時間を短くする、原価を下げる、のどれかが必要です。")+"</p>";
+ }else html+="<p class='note'>制作時間を入力すると時給換算と必要価格が出ます。</p>";
+ out.innerHTML=html;
+}
+function toolDesc(){
+ var t=document.getElementById("tDesc").value.trim(),out=document.getElementById("tDescOut");
+ var checks=[["素材",/(素材|材質|コットン|リネン|麻|綿|ウール|革|レザー|陶|磁器|ガラス|樹脂|レジン|真鍮|シルバー|ゴールド|パール|天然石|木材|和紙|帆布)/,"素材名を具体的に（例：淡水パール、金具は真鍮）"],
+ ["サイズ",/(サイズ|cm|mm|縦|横|高さ|直径|長さ|幅)/,"サイズを数字で（例：直径約8mm）"],
+ ["重さ",/(重さ|重量|グラム|軽い|軽量|\d+\s*g)/,"重さや着け心地（例：片耳約2g）"],
+ ["発送・送料",/(発送|送料|配送|郵送|宅配|クリックポスト|レターパック|定形外)/,"発送方法・送料・発送までの日数"],
+ ["ギフト対応",/(ギフト|プレゼント|贈り物|ラッピング|包装|熨斗|のし)/,"ギフト包装の可否と贈り物場面"],
+ ["お手入れ・注意",/(お手入れ|保管|水濡れ|変色|個体差|色味|注意|アレルギー|洗濯)/,"お手入れ方法や個体差などの注意点"],
+ ["使う場面",/(普段使い|日常|お出かけ|仕事|通勤|通学|入学|卒業|結婚式|誕生日|母の日|クリスマス|おすすめ)/,"誰のどんな場面におすすめか"],
+ ["こだわり",/(こだわり|手作り|ハンドメイド|一点もの|手描き|手編み|手縫い|丁寧)/,"作り手のこだわりを1つ具体的に"]];
+ if(t.length<10){out.innerHTML="<p>説明文が短すぎます。いまの説明文をそのまま貼ってみてください。</p>";return;}
+ var got=0,html="";
+ checks.forEach(function(x){var ok=x[1].test(t);if(ok)got++;
+  html+="<div class='row'><span>"+(ok?"✔︎ ":"○ ")+x[0]+"</span><strong>"+(ok?"入っています":"足すと安心")+"</strong></div>"+(ok?"":"<p class='note'>例："+x[2]+"</p>");});
+ var len=t.length>=200?20:t.length>=100?12:t.length>=50?6:0;
+ var score=Math.min(100,Math.round(got/checks.length*80)+len);
+ out.innerHTML="<div>情報の揃い具合</div><div class='big'>"+score+"<small> / 100点</small></div>"+html+"<p class='note'>判定はキーワードの有無による目安です。事実でない情報は足さないでください。</p>";
+}
+function toolShip(){
+ var l=tv("tL"),w=tv("tW"),h=tv("tH"),g=tv("tG"),area=Number(document.getElementById("tArea").value),out=document.getElementById("tShipOut");
+ if(!l||!w||!h||!g){out.innerHTML="<p>すべての項目を入力してください。</p>";return;}
+ var sum=l+w+h,long=Math.max(l,w),short=Math.min(l,w),ms=[];
+ if(long<=34&&short<=25&&h<=3&&g<=1000)ms.push(["クリックポスト",185,"厚さ3cm以内・1kg以内。追跡あり、ポスト投函。"]);
+ if(long<=34&&short<=24.8&&h<=3&&g<=4000)ms.push(["レターパックライト",430,"厚さ3cm以内・4kg以内。ポスト投函。"]);
+ if(long<=34&&short<=24.8&&g<=4000)ms.push(["レターパックプラス",600,"厚さ制限なし（封筒に入る範囲）・4kg以内。対面受取。"]);
+ if(long<=31.2&&short<=22.8&&h<=2.5&&g<=1000)ms.push(["ネコポス",385,"厚さ2.5cm以内・1kg以内。料金は契約・持込方法で変動。"]);
+ if(sum<=60&&g<=2000)ms.push(["宅急便コンパクト",[690,810,940][area],"60サイズ相当・2kg以内。専用BOX代が別途必要な場合あり。"]);
+ var size=sum<=60?60:sum<=80?80:sum<=100?100:sum<=120?120:0;
+ if(size)ms.push(["ゆうパック／宅急便（"+size+"サイズ）",[800,950,1400][area],"サイズと地域で変動。持込割引等で下がる場合あり。"]);
+ if(!ms.length){out.innerHTML="<p>このサイズは定型の発送方法に収まりません。梱包を小さくするか、宅急便・ゆうパックの大型サイズをご確認ください。</p>";return;}
+ ms.sort(function(a,b){return a[1]-b[1];});
+ out.innerHTML=ms.map(function(m,i){return "<div class='row'><span>"+m[0]+(i===0?"（最安の目安）":"")+"<br><small>"+m[2]+"</small></span><strong>"+m[1].toLocaleString()+"円前後</strong></div>";}).join("");
+}
+function toolSale(){
+ var p=tv("tSalePrice"),c=tv("tSaleCost")||0,f=(tv("tSaleFee")||0)/100,out=document.getElementById("tSaleOut");
+ if(!p){out.innerHTML="<p>通常価格を入力してください。</p>";return;}
+ var base=p*(1-f)-c,rows="";
+ [0,5,10,15,20,30,40,50].forEach(function(d){
+  var sp=Math.round(p*(1-d/100)),profit=sp*(1-f)-c;
+  var need=profit>0&&base>0?(base/profit).toFixed(2)+"倍":"—";
+  rows+="<tr><td>"+d+"%OFF</td><td>"+sp.toLocaleString()+"円</td><td class='"+(profit<=0?"warn":"")+"'>"+Math.round(profit).toLocaleString()+"円</td><td>"+need+"</td></tr>";});
+ out.innerHTML="<table><tr><th>値引き率</th><th>販売価格</th><th>1個の利益</th><th>同じ利益に必要な個数</th></tr>"+rows+"</table><p class='note'>「必要な個数」が2倍を超える値引きは、販売数が倍にならないと利益が減ります。</p>";
+}
+function toolEvent(){
+ var booth=tv("tBooth")||0,fixed=tv("tFixed")||0,f=(tv("tEventFee")||0)/100,p=tv("tEventPrice"),c=tv("tEventCost")||0,target=tv("tEventTarget"),out=document.getElementById("tEventOut");
+ if(!p){out.innerHTML="<p>平均販売価格を入力してください。</p>";return;}
+ var margin=p*(1-f)-c,fixedTotal=booth+fixed;
+ if(margin<=0){out.innerHTML="<p class='warn'>1個売るごとに赤字です。価格・原価・手数料率を見直してください。</p>";return;}
+ var be=Math.ceil(fixedTotal/margin);
+ var html="<div>損益分岐（赤字にならない販売個数）</div><div class='big'>"+be+"<small> 個</small></div>"
+ +"<div class='row'><span>1個あたりの利益</span><strong>"+tyen(margin)+"</strong></div>"
+ +"<div class='row'><span>固定費合計（出店料＋交通費など）</span><strong>"+tyen(fixedTotal)+"</strong></div>"
+ +"<div class='row'><span>損益分岐の売上高</span><strong>"+tyen(be*p)+"</strong></div>";
+ if(target!==null&&target>0)html+="<div class='row'><span>目標利益"+target.toLocaleString()+"円に必要な個数</span><strong>"+Math.ceil((fixedTotal+target)/margin)+"個</strong></div>";
+ out.innerHTML=html+"<p class='note'>制作時間の人件費は含みません。目安としてご利用ください。</p>";
+}
+function toolFee(){
+ var p=tv("tFeePrice"),c=tv("tFeeCost")||0,out=document.getElementById("tFeeOut");
+ if(!p){out.innerHTML="<p>作品価格を入力してください。</p>";return;}
+ var rows=[["販売先A",tv("tFeeA")],["販売先B",tv("tFeeB")],["販売先C",tv("tFeeC")]].filter(function(x){return x[1]!==null;});
+ out.innerHTML=rows.map(function(x){var remain=p-c-p*x[1]/100;
+  return "<div class='row'><span>"+x[0]+"（手数料"+x[1]+"%）</span><strong>手元 "+tyen(remain)+"</strong></div>";}).join("")
+  +"<p class='note'>送料負担・振込手数料などは含みません。実際の料率は各販売先でご確認ください。</p>";
+}
+function toolShipLine(){
+ var cart=tv("tShipLineCart"),ship=tv("tShipLineShip"),cost=(tv("tShipLineCost")||0)/100,fee=(tv("tShipLineFee")||0)/100,target=tv("tShipLineTarget")||0,out=document.getElementById("tShipLineOut");
+ if(cart===null||ship===null){out.innerHTML="<p>カート合計と実際の送料を入力してください。</p>";return;}
+ var marginRate=1-cost-fee;
+ if(marginRate<=0){out.innerHTML="<p class='warn'>原価率と手数料率の合計が100%を超えています。入力をご確認ください。</p>";return;}
+ var line=Math.ceil((ship+target)/marginRate/100)*100;
+ var remainNow=cart*marginRate-ship;
+ out.innerHTML="<div>送料無料にできるライン（目標利益"+target.toLocaleString()+"円を守る目安）</div><div class='big'>"+line.toLocaleString()+"<small> 円以上</small></div>"
+ +"<div class='row'><span>現在のカート合計</span><strong>"+cart.toLocaleString()+"円</strong></div>"
+ +"<div class='row'><span>ラインまであと</span><strong>"+Math.max(0,line-cart).toLocaleString()+"円</strong></div>"
+ +"<div class='row'><span>いま送料無料にした場合の利益目安</span><strong>"+tyen(remainNow)+"</strong></div>"
+ +"<p class='note'>原価率・手数料率は目安です。梱包費は原価率に含めてください。</p>";
+}
+function toolLead(){
+ var d=document.getElementById("tOrderDate").value,prod=tv("tProdDays")||0,prep=tv("tPrepDays")||0,deliv=tv("tDelivDays")||0,ex=document.getElementById("tExcludeWeekends").checked,out=document.getElementById("tLeadOut");
+ if(!d){out.innerHTML="<p>受注日を入力してください。</p>";return;}
+ var date=new Date(d+"T00:00:00"),remain=prod+prep;
+ while(remain>0){date.setDate(date.getDate()+1);var day=date.getDay();if(ex&&(day===0||day===6))continue;remain--;}
+ var arrive=new Date(date);arrive.setDate(arrive.getDate()+deliv);
+ function fmt(x){return x.getFullYear()+"年"+(x.getMonth()+1)+"月"+x.getDate()+"日（"+"日月火水木金土"[x.getDay()]+"）";}
+ out.innerHTML="<div>発送予定日</div><div class='big' style='font-size:26px'>"+fmt(date)+"</div>"
+ +"<div class='row'><span>お届け目安</span><strong>"+fmt(arrive)+"ごろ</strong></div>"
+ +"<p class='note'>商品ページ用：ご注文から制作・発送準備を含め、"+fmt(date)+"ごろ発送予定です。配送状況により前後する場合があります。</p>"
+ +"<p class='note'>購入者連絡用：ご注文ありがとうございます。"+fmt(date)+"ごろ発送し、"+fmt(arrive)+"ごろのお届けを予定しています。発送後に改めてご連絡します。</p>";
+}
+function toolPack(){
+ var price=tv("tPackPrice"),count=tv("tPackCount"),use=tv("tPackUse")||1,loss=(tv("tPackLoss")||0)/100,monthly=tv("tPackMonthly"),out=document.getElementById("tPackOut");
+ if(!price||!count){out.innerHTML="<p>購入価格と入数を入力してください。</p>";return;}
+ var per=price/count*use*(1+loss);
+ var html="<div>1発送あたりの梱包資材コスト</div><div class='big'>"+(Math.round(per*10)/10).toLocaleString()+"<small> 円</small></div>";
+ if(monthly)html+="<div class='row'><span>月間コスト目安（"+monthly+"個発送）</span><strong>"+tyen(per*monthly)+"</strong></div>";
+ out.innerHTML=html+"<p class='note'>複数資材を使う場合は、資材ごとに計算して合計してください。</p>";
+}
 </script>
 </body></html>

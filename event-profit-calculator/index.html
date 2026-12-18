@@ -1,93 +1,51 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja"><head><meta charset="utf-8">
-<!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-10P26259W8"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-10P26259W8');
-</script>
-
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-10P26259W8');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#FAF6EF">
-<title>イベント出店・委託販売 損益分岐計算 | 出品のしたくAI</title>
-<meta name="description" content="イベント出店料・交通費・委託手数料から、赤字にならないために何個売ればよいか（損益分岐個数）と目標利益に必要な個数を計算できる無料ツール。">
+<title>イベント出店・委託販売 損益分岐計算（有料プラン向け）｜出品のしたくAI</title>
+<meta name="description" content="出店料・固定費・手数料・平均価格・原価から、何個売れば赤字にならないか、目標利益に必要な個数を計算します。有料プラン登録後に使える機能です。現在は販売開始準備中。まずは1作品無料診断（先着30件・24時間以内）をご利用ください。">
 <link rel="canonical" href="https://shin-be.github.io/handmade-price-calculator/event-profit-calculator/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="イベント出店・委託販売 損益分岐計算 | 出品のしたくAI">
-<meta property="og:description" content="イベント出店料・交通費・委託手数料から、赤字にならないために何個売ればよいか（損益分岐個数）と目標利益に必要な個数を計算できる無料ツール。">
+<meta property="og:type" content="website"><meta property="og:title" content="イベント出店・委託販売 損益分岐計算（有料プラン向け）｜出品のしたくAI">
+<meta property="og:description" content="出店料・固定費・手数料・平均価格・原価から、何個売れば赤字にならないか、目標利益に必要な個数を計算します。有料プラン向け機能です。">
 <meta property="og:url" content="https://shin-be.github.io/handmade-price-calculator/event-profit-calculator/">
 <meta name="twitter:card" content="summary">
-<link rel="stylesheet" href="../style.css"></head><body><div class="site-head"><a class="logo" href="../">出品のしたく<span>AI</span></a><nav class="head-links"><a href="https://www.instagram.com/shuppin.shitaku.ai/?utm_source=handmade_price_calculator&amp;utm_medium=tool&amp;utm_campaign=event-profit-calculator&amp;utm_content=instagram_profile">Instagram</a><a href="https://note.com/shuppinshitakuai?utm_source=handmade_price_calculator&amp;utm_medium=tool&amp;utm_campaign=event-profit-calculator&amp;utm_content=note_profile">note</a></nav></div><main><header><span class="eyebrow">Event Profit Calculator</span><h1>イベント出店・委託販売 損益分岐計算</h1>
-<p class="sub">出店料や交通費を回収するには何個売ればよいか、赤字にならないライン（損益分岐個数）と目標利益に必要な個数を確認できます。</p><div class="badges"><span>無料・登録不要</span><span>入力は送信されません</span><span>スマホで30秒</span></div>
-<div class="hero-visual" aria-hidden="true"><svg viewBox="0 0 720 180" role="presentation" focusable="false"><path d="M60 180V90a90 90 0 0 1 180 0v90Z" fill="#F3E3D3"/><path d="M270 180V70a70 70 0 0 1 140 0v110Z" fill="#EAD9C2"/><path d="M440 180V95a80 80 0 0 1 160 0v85Z" fill="#F7EAD9"/><circle cx="150" cy="86" r="34" fill="none" stroke="#C96F4A" stroke-width="3" stroke-dasharray="7 7"/><circle cx="340" cy="66" r="24" fill="none" stroke="#8A9B7E" stroke-width="3" stroke-dasharray="6 6"/><circle cx="520" cy="92" r="28" fill="none" stroke="#C96F4A" stroke-width="3" stroke-dasharray="7 7"/><path d="M40 158c120-34 220 22 340-6s220-20 300 4" fill="none" stroke="#A85532" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round"/></svg></div>
-<div class="cta-wrap"><a class="cta" href="https://tally.so/r/jeB8P6?utm_source=handmade_price_calculator&amp;utm_medium=tool&amp;utm_campaign=event-profit-calculator&amp;utm_content=free_diagnosis">1作品無料診断に申し込む（先着30件）</a><span class="cta-note">無料｜クレジットカード不要｜入力は3分ほど｜24時間以内にメールでお届け</span></div>
-</header>
-<section class="card problem"><p class="section-label">Problem</p><h2>出店・委託の悩み、ありませんか？</h2><ul class="problem-list"><li>出店料を回収できるか、出店前に見当がつかない</li><li>委託手数料を引いた後、手元にいくら残るか分からない</li><li>何個売れれば赤字にならないか、感覚で判断している</li></ul><p class="note">下の無料ツールで、数字を整えるところから始められます。</p></section>
-<section class="card" aria-label="イベント出店・委託販売 損益分岐計算">
-<p class="section-label">Calculator</p><h2>損益分岐個数を計算する</h2>
-<label for="booth">出店料（円）</label><input id="booth" type="number" inputmode="numeric" min="0" placeholder="例: 5000">
-<label for="fixed">交通費・什器など固定費（円）</label><input id="fixed" type="number" inputmode="numeric" min="0" placeholder="例: 2000">
-<label for="fee">委託・販売手数料率（%）</label><input id="fee" type="number" inputmode="decimal" min="0" step="0.1" value="0">
-<label for="price">平均販売価格（円）</label><input id="price" type="number" inputmode="numeric" min="0" placeholder="例: 3000">
-<label for="cost">1個あたり原価（材料費+梱包費、円）</label><input id="cost" type="number" inputmode="numeric" min="0" placeholder="例: 1200">
-<label for="target">目標利益（円、任意）</label><input id="target" type="number" inputmode="numeric" min="0" value="10000">
-<button type="button" onclick="calc()">計算する</button>
-<div id="out"></div>
-<p><small>※結果は試算です。実際の状況とは異なる場合があります。手数料率は委託先・販売先で変わります。入力値はブラウザ内だけで計算され、送信されません。売上を保証するものではありません。</small></p>
-<a class="cta" href="https://tally.so/r/jeB8P6?utm_source=handmade_price_calculator&amp;utm_medium=tool&amp;utm_campaign=event-profit-calculator&amp;utm_content=free_diagnosis">1作品無料診断に申し込む（先着30件）</a><span class="cta-note">無料｜クレジットカード不要｜入力は3分ほど｜24時間以内にメールでお届け</span>
-<p><small>運営: 出品のしたくAI</small></p></section>
-<section class="card"><p class="section-label">Promise</p><h2>安心の約束</h2>
-<p>作品を直す診断ではありません。写真・商品名・説明文が、買う人にどう伝わっているかを確認します。</p>
-<p>・送る写真は今お使いの商品写真で大丈夫です。撮り直しは不要です。<br>
-・写真は診断レポート作成にのみ使用し、SNSや事例紹介に掲載しません。二次利用もしません。<br>
-・無料診断はここで完了です。有料プランへの申込がなくても、レポートはそのままお使いいただけます。<br>
-・申込から24時間以内に、良い点・まず直す3点・そのまま使える文案・価格診断をお送りします。</p>
-<a class="cta2" href="../sample/">届くレポートのサンプルを見る（架空の作品例）</a></section>
-<section class="card"><p class="section-label">How to Use</p><h2>使い方</h2><div class="steps"><div><b>STEP 1</b>出店料・固定費・手数料率・平均販売価格・原価を入力して計算</div><div><b>STEP 2</b>損益分岐個数と目標利益に必要な個数を確認</div><div><b>STEP 3</b>気になったら1作品無料診断へ（先着30件・入力3分）</div></div></section>
-<section class="card"><p class="section-label">FAQ</p><h2>よくある質問</h2>
-<p><strong>入力した内容は送信されますか？</strong><br>いいえ。計算はブラウザ内だけで行われ、入力内容は送信・保存されません。</p>
-<p><strong>委託販売でも使えますか？</strong><br>はい。出店料を0円にして、委託手数料率と交通費などの固定費を入力すると、委託販売の損益分岐個数の目安を計算できます。</p>
-<p><strong>結果は正確ですか？</strong><br>※結果は試算です。実際の状況とは異なる場合があります。手数料率などは委託先・販売先で変わるため、最新の条件を確認して入力してください。</p>
-<p><strong>無料診断では何が届きますか？</strong><br>作品写真1枚と基本情報から、良い点・まず直す3点・そのまま使える文案・価格診断を、申込から24時間以内にメールでお送りします。売上を保証するものではありません。</p></section>
-</main><script>
-function calc(){
- const booth=+document.getElementById('booth').value||0,
- fixed=+document.getElementById('fixed').value||0,
- fee=(+document.getElementById('fee').value||0)/100,
- price=+document.getElementById('price').value||0,
- cost=+document.getElementById('cost').value||0,
- target=+document.getElementById('target').value||0,
- out=document.getElementById('out');
- if(!price){out.innerHTML='<p>平均販売価格を入力してください。</p>';return;}
- const margin=price*(1-fee)-cost, fixedTotal=booth+fixed;
- if(margin<=0){
-  out.innerHTML='<div class="result"><div class="result-label">計算結果（試算）</div>'
-  +'<p class="warn">この条件では、1個売るごとに手元が減るため、売るほど赤字になります。</p>'
-  +'<div class="row"><span>1個あたり手残り</span><strong class="warn">'+Math.round(margin).toLocaleString()+'円</strong></div>'
-  +'<p class="note">平均販売価格を上げる、手数料率の低い販売先を選ぶ、原価を見直すなど、条件を変えてお試しください。</p></div>';
-  return;
- }
- const breakEven=fixedTotal>0?Math.ceil(fixedTotal/margin):0,
- breakEvenSales=breakEven*price,
- targetCount=Math.ceil((fixedTotal+target)/margin),
- targetSales=targetCount*price;
- out.innerHTML='<div class="result"><div class="result-label">損益分岐個数（試算）</div>'
- +'<div class="big">'+breakEven.toLocaleString()+'<small>個</small></div>'
- +'<p class="note">'+(fixedTotal>0
-   ?'固定費合計'+fixedTotal.toLocaleString()+'円を回収するには、'+breakEven.toLocaleString()+'個（売上'+breakEvenSales.toLocaleString()+'円）以上の販売が目安です。'
-   :'固定費が0円のため、1個目から手残りが利益になります。')
- +'</p>'
- +'<div class="row"><span>1個あたり手残り</span><strong>'+Math.round(margin).toLocaleString()+'円</strong></div>'
- +'<div class="row"><span>固定費合計（出店料+その他）</span><strong>'+fixedTotal.toLocaleString()+'円</strong></div>'
- +'<div class="row"><span>損益分岐の売上額</span><strong>'+breakEvenSales.toLocaleString()+'円</strong></div>'
- +'<div class="row"><span>目標利益'+target.toLocaleString()+'円に必要な個数</span><strong>'+targetCount.toLocaleString()+'個（売上'+targetSales.toLocaleString()+'円）</strong></div>'
- +'</div>';
-}
-</script>
-<section class="tools"><p class="section-label">Free Tools</p><h2>ほかの無料ツール</h2><div class="tool-grid"><a href="../"><b>価格計算</b><span>手元に残る額と時給換算</span></a><a href="../title-checker/"><b>商品名チェック</b><span>検索されやすい名前か30秒診断</span></a><a href="../shipping-calculator/"><b>発送・送料計算</b><span>使える発送方法と送料の目安</span></a><a href="../sale-simulator/"><b>セール利益シミュレーター</b><span>値引きしても利益が残るか</span></a><a href="../description-checker/"><b>説明文チェック</b><span>足りない情報を30秒で確認</span></a><a href="../event-profit-calculator/"><b>出店・委託 損益分岐計算</b><span>何個売れば赤字にならないか</span></a><a href="../lead-time-generator/"><b>発送予定日・リードタイム文</b><span>発送日と案内文を自動作成</span></a><a href="../packaging-cost-calculator/"><b>梱包資材コスト計算</b><span>1個あたりの梱包費を試算</span></a><a href="../fee-comparison/"><b>販売先別 手取り比較</b><span>販売先ごとの手元額を比較</span></a><a href="../free-shipping-line/"><b>送料無料ライン・あと何円</b><span>いくらから送料無料にできるか試算</span></a><a href="../sample/"><b>無料診断サンプル</b><span>届くレポートの中身を見る</span></a></div></section>
-<section class="final-cta"><p class="note">※結果は試算です。実際の状況とは異なる場合があります。売上を保証するものではありません。</p><p class="section-label">Free Diagnosis</p><div class="cta-wrap"><a class="cta" href="https://tally.so/r/jeB8P6?utm_source=handmade_price_calculator&amp;utm_medium=tool&amp;utm_campaign=event-profit-calculator&amp;utm_content=free_diagnosis">1作品無料診断に申し込む（先着30件）</a><span class="cta-note">無料｜クレジットカード不要｜入力は3分ほど｜24時間以内にメールでお届け</span></div></section>
-<footer>出品のしたくAI｜作品はそのまま。価格と伝え方を整えるお手伝い<br><a href="https://www.instagram.com/shuppin.shitaku.ai/?utm_source=handmade_price_calculator&amp;utm_medium=tool&amp;utm_campaign=event-profit-calculator&amp;utm_content=instagram_profile">Instagram</a>／<a href="https://www.threads.com/@shuppin.shitaku.ai?utm_source=handmade_price_calculator&amp;utm_medium=tool&amp;utm_campaign=event-profit-calculator&amp;utm_content=threads_profile">Threads</a>／<a href="https://note.com/shuppinshitakuai?utm_source=handmade_price_calculator&amp;utm_medium=tool&amp;utm_campaign=event-profit-calculator&amp;utm_content=note_profile">note</a><br>売上を保証するものではありません</footer>
-<a class="sticky-cta" href="https://tally.so/r/jeB8P6?utm_source=handmade_price_calculator&amp;utm_medium=tool&amp;utm_campaign=event-profit-calculator&amp;utm_content=free_diagnosis_sticky">1作品無料診断に申し込む<small>先着30件｜クレジットカード不要｜入力は3分ほど</small></a><script src="../reveal.js" defer></script><p class="privacy-note" style="font-size:12px;color:var(--muted,#6E655C);text-align:center;padding:16px 20px;">アクセス解析にGoogle Analyticsを使用しています。ツールへの入力値は送信されません。</p>
+<link rel="stylesheet" href="../style.css"></head>
+<body><div class="site-head"><a class="logo" href="../">出品のしたく<span>AI</span></a><nav class="head-links"><a href="https://www.instagram.com/shuppin.shitaku.ai/">Instagram</a><a href="https://note.com/shuppinshitakuai">note</a></nav></div>
+<div class="wrap"><header><span class="eyebrow">Event Profit Calculator</span><h1>イベント出店・委託販売 損益分岐計算</h1>
+<p class="sub">出店料・固定費・手数料・平均価格・原価から、何個売れば赤字にならないか、目標利益に必要な個数を計算します。</p>
+<div class="badges"><span>有料プラン登録後に利用可能</span><span>現在は販売開始準備中</span><span>売上を保証するものではありません</span></div></header>
+
+<section class="card problem"><p class="section-label">Problem</p><h2>こんな悩み、ありませんか？</h2>
+<ul class="problem-list"><li>出店料を回収できるか出てみないと分からない</li><li>委託手数料を引いたあとの手元額が見えていない</li></ul>
+<p class="note">この機能は、有料プランに登録した作家さんが登録者ページで使える計算・生成ツールの一つです。以前このURLで無料公開していた機能は、有料プランへ移行しました。ご不便をおかけしますが、無料でできることと有料の違いは下に明記しています。</p></section>
+
+<section class="card"><p class="section-label">Free / Paid</p><h2>無料でできること・有料プランでできること</h2>
+<div class="row"><span>無料：価格計算（手元に残る額まで）</span><strong>どなたでも</strong></div>
+<div class="row"><span>無料：商品名チェック（簡易スコアまで）</span><strong>どなたでも</strong></div>
+<div class="row"><span>無料：1作品無料診断（先着30件・24時間以内）</span><strong>申込制</strong></div>
+<div class="row"><span>有料：イベント出店・委託販売 損益分岐計算</span><strong>登録後</strong></div>
+<div class="row"><span>有料：販売ページ改善度分析と改善文面生成</span><strong>登録後</strong></div>
+<p class="note">有料プランは現在販売開始準備中です。料金は未確定のため、販売開始時にこのページとInstagram・noteでご案内します。登録者ページはアクセスコードをお持ちの方だけが使えます。</p>
+<a class="cta2" href="../">無料の価格計算を使う</a>
+<a class="cta2" href="../title-checker/">無料の商品名チェック（簡易スコア）を使う</a>
+<a class="cta2" href="../members/">登録者ログイン（アクセスコードをお持ちの方）</a></section>
+
+<section class="card"><p class="section-label">Free Diagnosis</p><h2>まずは1作品無料診断から</h2>
+<p>販売開始前でも、1作品無料診断は受付中です。作品写真と基本情報から、商品名・説明文の改善案、価格診断、タグ候補、SNS投稿文案をまとめたレポートをお送りします。申込は任意です。</p>
+<p>・先着30件、申込から24時間以内にメールでお届けします<br>
+・無料、クレジットカード不要、入力は3分ほどです<br>
+・写真は診断レポート作成にのみ使用し、二次利用しません<br>
+・売上を保証するものではありません</p>
+<div class="cta-wrap"><a class="cta" href="https://tally.so/r/jeB8P6?utm_source=event-profit-calculator_paid&amp;utm_medium=tool_site&amp;utm_campaign=free_diagnosis">1作品無料診断に申し込む（先着30件）</a><span class="cta-note">無料｜クレジットカード不要｜入力は3分ほど｜24時間以内にメールでお届け</span></div>
+<a class="cta2" href="../sample/">届くレポートのサンプルを見る（架空の作品例）</a>
+<a class="cta2" href="../sellability-analysis/">有料プランでできることを見る</a></section>
+</div>
+<section class="tools"><p class="section-label">Tools</p><h2>無料ツールと有料プラン機能</h2><div class="tool-grid"><a href="../"><b>価格計算（無料）</b><span>手元に残る額まで無料で計算</span></a><a href="../title-checker/"><b>商品名チェック（無料）</b><span>簡易スコアまで無料で確認</span></a><a href="../sample/"><b>無料診断サンプル</b><span>届くレポートの中身を見る</span></a><a href="../sellability-analysis/"><b>販売ページ改善度分析</b><span>有料プラン向け（販売開始準備中）・改善文面生成つき</span></a></div>
+<p class="section-label howto-label">How to Use</p><h2 class="howto-title">使い方</h2><div class="steps"><div><b>STEP 1</b>無料ツールで手元に残る額と商品名の簡易スコアをチェック</div><div><b>STEP 2</b>気になったら1作品無料診断へ（先着30件・入力3分）</div><div><b>STEP 3</b>有料プラン販売開始後、登録して詳しい計算・生成を使う</div></div></section>
+<footer>出品のしたくAI｜作品はそのまま。価格と伝え方を整えるお手伝い<br><a href="https://www.instagram.com/shuppin.shitaku.ai/">Instagram</a>／<a href="https://www.threads.com/@shuppin.shitaku.ai">Threads</a>／<a href="https://note.com/shuppinshitakuai">note</a><br>売上を保証するものではありません</footer>
+<a class="sticky-cta" href="https://tally.so/r/jeB8P6?utm_source=event-profit-calculator_paid_sticky&amp;utm_medium=tool_site&amp;utm_campaign=free_diagnosis">1作品無料診断に申し込む<small>先着30件｜クレジットカード不要｜入力は3分ほど</small></a>
+<script src="../reveal.js" defer></script>
+<p class="privacy-note" style="font-size:12px;color:var(--muted,#6E655C);text-align:center;padding:16px 20px;">アクセス解析にGoogle Analyticsを使用しています。</p>
 </body></html>
