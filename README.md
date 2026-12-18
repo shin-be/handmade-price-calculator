@@ -18,6 +18,7 @@
   資材の購入価格・入数・1個あたり使用数から、作品1個あたりの梱包費と月額・年額の目安を試算します。
 - 販売先別 手取り比較シミュレーター: https://shin-be.github.io/handmade-price-calculator/fee-comparison/
   販売先ごとの手数料率・固定費・振込手数料から、手元額・利益率・目標手元額に必要な作品価格を試算します。
+- 送料無料ライン・あと何円シミュレーター: https://shin-be.github.io/handmade-price-calculator/free-shipping-line/ （送料・梱包費・原価率・手数料率・目標利益から損益分岐ラインと「あと何円」を試算します）
 - 運営: 出品のしたくAI（Instagram: https://www.instagram.com/shuppin.shitaku.ai/ ）
 - 1作品無料診断（先着30件）: https://tally.so/r/jeB8P6
 - note: https://note.com/shuppinshitakuai
