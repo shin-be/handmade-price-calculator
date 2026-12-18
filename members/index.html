@@ -60,7 +60,7 @@ textarea:focus{outline:2px solid var(--sage);border-color:var(--sage)}
 <button type="button" onclick="document.getElementById('step1').scrollIntoView({behavior:'smooth'})">分析を開始する</button></div>
 <div class="box"><b>無料ツール</b>
 <p class="note"><a href="../">価格計算（無料・手元に残る額まで）</a>／<a href="../title-checker/">商品名チェック（無料・簡易スコアまで）</a><br>説明文チェック・送料計算・セール利益・出店損益・時給換算などは、下の「登録者ツール」で使えます。</p></div>
-<div class="box"><b>登録者ツール</b><p class="note"><a href="#tool-hourly">時給換算・必要価格の診断</a>／<a href="#tool-desc">商品説明文チェック</a>／<a href="#tool-ship">発送・送料かんたん計算</a>／<a href="#tool-sale">値引き・セール利益シミュレーター</a>／<a href="#tool-event">イベント出店・委託販売 損益分岐計算</a>／<a href="#tool-fee">販売先別 手取り比較</a>／<a href="#tool-shipline">送料無料ライン・あと何円</a>／<a href="#tool-lead">発送予定日・リードタイム文</a>／<a href="#tool-pack">梱包資材1個あたりコスト計算</a></p></div>
+<div class="box"><b>登録者ツール</b><p class="note"><a href="#tool-hourly">時給換算・必要価格の診断</a>／<a href="#tool-desc">商品説明文チェック</a>／<a href="#tool-ship">発送・送料かんたん計算</a>／<a href="#tool-sale">値引き・セール利益シミュレーター</a>／<a href="#tool-event">イベント出店・委託販売 損益分岐計算</a>／<a href="#tool-fee">販売先別 手取り比較</a>／<a href="#tool-shipline">送料無料ライン・あと何円</a>／<a href="#tool-lead">発送予定日・リードタイム文</a>／<a href="#tool-pack">梱包資材1個あたりコスト計算</a>／<a href="#tool-photo">写真撮影チェックリスト生成</a></p></div>
 <div class="box"><b>サポート・無料診断</b>
 <p class="note">自動分析で判断しにくい部分は<a href="https://tally.so/r/jeB8P6?utm_source=members&utm_medium=tool_site&utm_campaign=free_diagnosis">1作品無料診断（先着30件・24時間以内）</a>で確認できます。お問い合わせはInstagram <a href="https://www.instagram.com/shuppin.shitaku.ai/">@shuppin.shitaku.ai</a> へ。</p></div>
 </div>
@@ -233,6 +233,21 @@ textarea:focus{outline:2px solid var(--sage);border-color:var(--sage)}
 </div>
 <button type="button" onclick="toolPack()">1個あたりコストを計算する</button>
 <div class="result" id="tPackOut" aria-live="polite"></div>
+
+<h2 id="tool-photo">写真撮影チェックリスト生成</h2>
+<p class="note">作品に合わせて、撮るべきカットと撮影前後の確認項目を一覧にします。チェック状態はこのブラウザ内に保存できます。</p>
+<div class="grid">
+<div><label>作品ジャンル<select id="tPhotoGenre"><option>布小物</option><option>アクセサリー</option><option>編み物</option><option>インテリア</option><option>雑貨</option><option>イラスト</option><option>その他</option></select></label></div>
+<div><label>主な販売先<select id="tPhotoPlatform"><option>minne</option><option>Creema</option><option>BASE</option><option>Etsy</option><option>その他</option></select></label></div>
+<div><label>作品名（任意）<input id="tPhotoName" type="text" placeholder="例：帆布トートバッグ"></label></div>
+</div>
+<label class="check"><input type="checkbox" id="tPhotoWear"> 着用・使用シーンを見せられる</label>
+<label class="check"><input type="checkbox" id="tPhotoSize" checked> サイズ感を伝える必要がある</label>
+<label class="check"><input type="checkbox" id="tPhotoColor"> 色・柄のバリエーションがある</label>
+<label class="check"><input type="checkbox" id="tPhotoGift"> ギフト包装に対応している</label>
+<label class="check"><input type="checkbox" id="tPhotoOrder"> 受注制作・名入れなど注文後の工程がある</label>
+<button type="button" onclick="toolPhoto()">撮影チェックリストを作る</button>
+<div class="result" id="tPhotoOut" aria-live="polite"></div>
 </section>
 </div>
 
@@ -346,6 +361,45 @@ return [{label:"商品名案1（検索語重視）",text:t1},{label:"商品名�
 {label:"SNS投稿文1（魅力訴求）",text:sns1},{label:"SNS投稿文2（制作背景）",text:sns2}];
 }
 if(typeof module!=="undefined"){module.exports={analyze:analyze,generate:generate};}
+
+function photoChecklist(d){
+ var genre=d.genre||"その他",platform=d.platform||"その他";
+ var groups=[];
+ groups.push(["まず撮る必須カット",[
+  "正面から全体が入る1枚目（背景は無地で、作品が画面の主役になる構図）",
+  "斜め45度から立体感が分かるカット",
+  "素材・質感が分かる接写（ピントを作品に合わせる）",
+  "裏側・底・留め具など、購入前に気になる部分",
+  "自然光で色が実物に近いカット（加工しすぎない）"]]);
+ var gmap={
+ "布小物":["内側・ポケット・ファスナーの開閉","中身を入れた状態（入る量が分かる）","肩掛け・手持ちの長さが分かるカット"],
+ "アクセサリー":["金具・留め具の接写","着用時の大きさが分かるカット","左右・表裏の両方"],
+ "編み物":["編み目の接写","裏側と端の始末","伸縮・厚みが分かるカット"],
+ "インテリア":["設置した状態（置き場所のイメージ）","壁掛け・自立など設置方法","細部の仕上げの接写"],
+ "雑貨":["手に持った大きさ感","使う場面のカット","細部の仕上げの接写"],
+ "イラスト":["額装・設置イメージ","紙質・描線の接写","原画と印刷物の区別が分かるカット"],
+ "その他":["使う場面のカット","細部の仕上げの接写"]};
+ groups.push([genre+"で足すカット",gmap[genre]||gmap["その他"]]);
+ var extra=[];
+ if(d.wear)extra.push("着用・使用シーン（顔が写る場合は公開範囲を確認）");
+ if(d.size)extra.push("定規・硬貨・手など比較物と並べたサイズ比較カット");
+ if(d.color)extra.push("色・柄バリエーションを並べた一覧カット（各色の単体も）");
+ if(d.gift)extra.push("ギフト包装の完成形（中身と包装の両方）");
+ if(d.order)extra.push("制作工程・名入れ例など、注文後のイメージが分かるカット");
+ if(extra.length)groups.push(["あなたの作品に合わせた追加カット",extra]);
+ groups.push(["撮影前の準備",[
+  "レンズを拭き、作品のほこり・糸くずを取る",
+  "背景と小物は作品より目立たせない",
+  "昼間の窓際など、色が安定する光を選ぶ",
+  "他人の作品・ロゴ・キャラクターが写り込まないか確認する"]]);
+ groups.push(["投稿前の確認（"+platform+"）",[
+  "1枚目だけで何の作品か伝わるか",
+  "説明文のサイズ・素材と写真が食い違っていないか",
+  "色味が実物と大きく違わないか（違う場合は説明文に一言）",
+  "写真の位置情報（EXIF）を削除してから投稿する",
+  "販売先の画像枚数・サイズ仕様を公式案内で確認する"]]);
+ return groups;
+}
 </script>
 <script>
 var HASH="12a017075e42cf4a6399b64b2f31faa3151dd212135b0960b47d8ef1f36815a5";
@@ -516,5 +570,31 @@ function toolPack(){
  if(monthly)html+="<div class='row'><span>月間コスト目安（"+monthly+"個発送）</span><strong>"+tyen(per*monthly)+"</strong></div>";
  out.innerHTML=html+"<p class='note'>複数資材を使う場合は、資材ごとに計算して合計してください。</p>";
 }
+
+function toolPhoto(){
+ var d={genre:document.getElementById("tPhotoGenre").value,platform:document.getElementById("tPhotoPlatform").value,
+  wear:document.getElementById("tPhotoWear").checked,size:document.getElementById("tPhotoSize").checked,
+  color:document.getElementById("tPhotoColor").checked,gift:document.getElementById("tPhotoGift").checked,
+  order:document.getElementById("tPhotoOrder").checked};
+ var name=document.getElementById("tPhotoName").value.trim();
+ var groups=photoChecklist(d),total=0;
+ var html="<p><strong>"+(name?name+" の":"")+"撮影チェックリスト</strong>（"+d.genre+"／"+d.platform+"）</p>";
+ var text=(name?name+" ":"")+"撮影チェックリスト（"+d.genre+"／"+d.platform+"）\n";
+ groups.forEach(function(g,gi){
+  html+="<h3>"+g[0]+"</h3>";text+="\n■ "+g[0]+"\n";
+  g[1].forEach(function(item,ii){total++;
+   var key="photo-"+gi+"-"+ii;
+   html+="<label class='check'><input type='checkbox' data-photo-key='"+key+"' onchange='savePhotoCheck(this)'> "+item+"</label>";
+   text+="□ "+item+"\n";});
+ });
+ html+="<p class='note'>全"+total+"項目。撮れたものからチェックしてください。写真の見せ方で伝わり方は変わりますが、売上を保証するものではありません。</p>"
+  +"<button type='button' onclick='copyPhotoList()'>チェックリストをコピー</button>";
+ window._photoText=text;
+ document.getElementById("tPhotoOut").innerHTML=html;
+ document.querySelectorAll("[data-photo-key]").forEach(function(c){
+  try{c.checked=localStorage.getItem(c.getAttribute("data-photo-key"))==="1";}catch(e){}});
+}
+function savePhotoCheck(c){try{localStorage.setItem(c.getAttribute("data-photo-key"),c.checked?"1":"0");}catch(e){}}
+function copyPhotoList(){if(navigator.clipboard&&window._photoText){navigator.clipboard.writeText(window._photoText);}}
 </script>
 </body></html>
