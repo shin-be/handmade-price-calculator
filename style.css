@@ -266,3 +266,9 @@ html.js-reveal [data-reveal].is-visible{opacity:1;transform:none}
 @media (prefers-reduced-motion: reduce){
   html.js-reveal [data-reveal],html.js-reveal header[data-reveal]{opacity:1;transform:none;transition:none}
 }
+
+/* 有料機能の一部ぼかし表示（Gemini/Grok相談反映） */
+.blur-lock{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:16px;overflow:hidden}
+.blur-lock .blurred{filter:blur(5px);user-select:none;pointer-events:none}
+.blur-lock .lock-msg{position:absolute;inset:auto 12px 12px 12px;background:rgba(61,43,31,.92);color:#fff;border-radius:12px;padding:12px 16px;font-size:13.5px;text-align:center}
+.blur-lock .lock-msg b{color:#F3DCCB}
