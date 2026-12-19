@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FAF6EF">
+<title>ハンドメイド タグチェック｜重複・個数・長さを無料で確認</title>
+<meta name="description" content="ハンドメイド販売のタグを貼るだけで、重複・個数・長さ・記号や空白・似すぎを無料でチェック。登録不要、入力は送信されません。">
+<link rel="canonical" href="https://shin-be.github.io/handmade-price-calculator/tag-checker/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ハンドメイド タグチェック｜重複・個数・長さを無料で確認">
+<meta property="og:description" content="タグを貼るだけで重複・個数・長さ・似すぎをチェック。無料・登録不要、入力は送信されません。">
+<meta property="og:url" content="https://shin-be.github.io/handmade-price-calculator/tag-checker/">
+<link rel="stylesheet" href="../style.css">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-10P26259W8"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-10P26259W8');
+</script>
+<style>
+textarea,input[type="text"]{width:100%;box-sizing:border-box;max-width:100%;}
+textarea{min-height:132px;}
+button{min-height:44px;box-sizing:border-box;max-width:100%;}
+label{display:block;margin:14px 0 6px;}
+.tag-output{white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;}
+</style>
+</head>
+<body>
+<header class="site-head">
+  <a class="logo" href="../">出品のしたく<span>AI</span></a>
+  <nav class="head-links" aria-label="関連リンク">
+    <a href="../">価格計算</a>
+    <a href="../title-checker/">商品名チェック</a>
+    <a href="https://www.instagram.com/shuppin.shitaku.ai/?utm_source=handmade_price_calculator&amp;utm_medium=tool&amp;utm_campaign=tag-checker">Instagram</a>
+    <a href="https://note.com/shuppinshitakuai?utm_source=handmade_price_calculator&amp;utm_medium=tool&amp;utm_campaign=tag-checker">note</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <p class="eyebrow">FREE TAG CHECKER</p>
+  <h1>ハンドメイド タグチェック</h1>
+  <p class="sub">出品前にタグを貼るだけ。重複・個数・長さ・記号や空白・似すぎ（部分一致）を、その場で目安として確認できます。</p>
+
+  <div class="hero-visual" aria-hidden="true">
+    <svg viewBox="0 0 640 220" role="presentation" focusable="false" style="width:100%;height:auto;display:block">
+      <rect x="0" y="0" width="640" height="220" rx="24" fill="#F3E8D8"></rect>
+      <circle cx="520" cy="48" r="72" fill="#E8C9A8" opacity="0.65"></circle>
+      <circle cx="96" cy="188" r="64" fill="#D9C7E7" opacity="0.55"></circle>
+      <g fill="#FFFDF8" stroke="#C9A87C" stroke-width="2">
+        <path d="M70 62 h150 l34 34 -34 34 H70 z"></path>
+        <path d="M230 108 h150 l34 34 -34 34 H230 z"></path>
+        <path d="M390 46 h140 l30 30 -30 30 H390 z"></path>
+      </g>
+      <g fill="#8A6D4B">
+        <circle cx="92" cy="96" r="7"></circle>
+        <circle cx="252" cy="142" r="7"></circle>
+        <circle cx="410" cy="76" r="6"></circle>
+      </g>
+      <g stroke="#8A6D4B" stroke-width="5" stroke-linecap="round" opacity="0.55">
+        <line x1="116" y1="86" x2="196" y2="86"></line>
+        <line x1="116" y1="106" x2="176" y2="106"></line>
+        <line x1="276" y1="132" x2="356" y2="132"></line>
+        <line x1="276" y1="152" x2="336" y2="152"></line>
+        <line x1="432" y1="76" x2="500" y2="76"></line>
+      </g>
+    </svg>
+  </div>
+
+  <div class="badges" aria-label="安心材料"><span>無料・登録不要</span><span>入力は送信されません</span><span>スマホで30秒</span></div>
+
+  <section class="problem" aria-labelledby="problem-title">
+    <p class="section-label">PROBLEM</p>
+    <h2 id="problem-title">こんなお悩みはありませんか？</h2>
+    <ul class="problem-list">
+      <li>同じ意味のタグを、知らないうちに重ねて付けている</li>
+      <li>タグの数が少なすぎるのか、多すぎるのか判断しにくい</li>
+      <li>似たタグばかりで、探す人の言葉とずれている気がする</li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="tool-title">
+    <p class="section-label">TAG CHECK</p>
+    <h2 id="tool-title">タグを貼ってチェック</h2>
+    <p class="note">タグは1行に1個、またはカンマ・読点・空白区切りで入力してください。先頭の「#」は取り除いて判定します。</p>
+
+    <label for="tags">タグ（必須）</label>
+    <textarea id="tags" placeholder="例：&#10;ピアス&#10;ハンドメイドピアス&#10;大人可愛い&#10;プレゼント"></textarea>
+
+    <label for="product-name">商品名（任意・商品名とタグの重複語チェック用）</label>
+    <input type="text" id="product-name" placeholder="例：大人可愛い ハンドメイドピアス">
+
+    <p>
+      <button type="button" id="check-button">タグをチェックする</button>
+    </p>
+
+    <div class="result" id="result" aria-live="polite">
+      <p class="result-label">チェック結果（目安）</p>
+      <p class="note" id="result-placeholder">タグを入力して「タグをチェックする」を押してください。</p>
+      <div id="result-body"></div>
+    </div>
+
+    <div id="copy-area" hidden>
+      <h3>重複を除いたタグ一覧</h3>
+      <p class="tag-output" id="deduped-tags"></p>
+      <p><button type="button" id="copy-button">重複を除いたタグ一覧をコピー</button></p>
+      <p class="note" id="copy-status" aria-live="polite"></p>
+    </div>
+
+    <p class="note">※結果は目安です。実際の検索表示とは異なる場合があります。売上を保証するものではありません。</p>
+    <p class="privacy-note">入力内容はこのページ内だけで処理し、送信されません。</p>
+  </section>
+
+  <section class="cta-wrap" aria-labelledby="offer-title-1">
+    <h2 id="offer-title-1">タグだけでなく、作品全体を見直したい方へ</h2>
+    <p>1作品無料診断では、出品ページの見直しポイントをメールでお届けします。先着30件です。</p>
+    <p><a class="cta" href="https://tally.so/r/jeB8P6?utm_source=handmade_price_calculator&amp;utm_medium=tool&amp;utm_campaign=tag-checker&amp;utm_content=free_diagnosis">1作品無料診断に申し込む（先着30件）</a></p>
+    <p class="cta-note">無料｜クレジットカード不要｜入力は3分ほど｜24時間以内にメールでお届け</p>
+  </section>
+
+  <section class="card" aria-labelledby="paid-title">
+    <p class="section-label">PAID PLAN</p>
+    <h2 id="paid-title">タグ候補の生成は有料プラン向けです</h2>
+    <p>この無料ツールでは、重複・個数・長さ・記号／空白・似すぎのチェックと簡易スコア（目安）のみ行います。</p>
+    <p>タグ候補の生成、商品名・説明文の改善案は有料プラン向けの機能として、現在は販売開始準備中です。料金は販売開始時に案内します。</p>
+  </section>
+
+  <section aria-labelledby="how-title">
+    <p class="section-label">HOW TO USE</p>
+    <h2 id="how-title">使い方（3ステップ）</h2>
+    <div class="steps">
+      <div><b>STEP 1</b>貼る：出品予定のタグを入力欄に貼ります。商品名も入れると重なる語を確認できます。</div>
+      <div><b>STEP 2</b>見る：重複・個数・長さ・似すぎと、簡易スコアの減点理由を確認します。</div>
+      <div><b>STEP 3</b>整える：重複を除いたタグ一覧をコピーし、販売先の上限を確認しながら出品ページへ反映します。</div>
+    </div>
+  </section>
+
+  <section class="cta-wrap" aria-labelledby="offer-title-2">
+    <h2 id="offer-title-2">無料診断で、次の一手を具体化しませんか？</h2>
+    <p>タグの整え方に迷ったら、1作品無料診断（先着30件）をご利用ください。</p>
+    <p><a class="cta" href="https://tally.so/r/jeB8P6?utm_source=handmade_price_calculator&amp;utm_medium=tool&amp;utm_campaign=tag-checker&amp;utm_content=free_diagnosis">1作品無料診断に申し込む（先着30件）</a></p>
+    <p class="cta-note">無料｜クレジットカード不要｜入力は3分ほど｜24時間以内にメールでお届け</p>
+  </section>
+
+  <section class="card" aria-labelledby="faq-title">
+    <p class="section-label">FAQ</p>
+    <h2 id="faq-title">よくある質問</h2>
+    <h3>タグは何個がよいですか？</h3>
+    <p>このツールでは、1〜4個を少なめ、5〜10個を適正目安、11個以上を多めとして表示します。販売先ごとに上限や仕様が異なる場合があるため、販売先の上限を確認してください。</p>
+    <h3>入力したタグは送信されますか？</h3>
+    <p>送信されません。チェックはこのページ内だけで行います。</p>
+    <h3>タグ候補も作ってもらえますか？</h3>
+    <p>タグ候補の生成は有料プラン向けとして販売開始準備中です。無料ではチェックのみ行えます。料金は販売開始時に案内します。</p>
+    <h3>スコアが高ければ売れますか？</h3>
+    <p>スコアはタグの整い方を見るための目安です。※結果は目安です。実際の検索表示とは異なる場合があります。売上を保証するものではありません。</p>
+  </section>
+
+  <section class="tools" aria-labelledby="tools-title">
+    <p class="section-label">OTHER TOOLS</p>
+    <h2 id="tools-title">あわせて使える無料ツール</h2>
+    <div class="tool-grid">
+      <a href="../"><b>価格計算（無料）</b><span>手元に残る額まで無料で計算</span></a>
+      <a href="../title-checker/"><b>商品名チェック（無料）</b><span>簡易スコアまで無料で確認</span></a>
+    </div>
+    <p class="note">
+      <a href="https://www.instagram.com/shuppin.shitaku.ai/?utm_source=handmade_price_calculator&amp;utm_medium=tool&amp;utm_campaign=tag-checker">Instagram @shuppin.shitaku.ai</a>
+      ／
+      <a href="https://note.com/shuppinshitakuai?utm_source=handmade_price_calculator&amp;utm_medium=tool&amp;utm_campaign=tag-checker">note</a>
+    </p>
+  </section>
+
+  <section class="final-cta" aria-labelledby="final-title">
+    <h2 id="final-title">出品前に、作品全体も一度チェック</h2>
+    <p>1作品無料診断は先着30件です。</p>
+    <p><a class="cta" href="https://tally.so/r/jeB8P6?utm_source=handmade_price_calculator&amp;utm_medium=tool&amp;utm_campaign=tag-checker&amp;utm_content=free_diagnosis">1作品無料診断に申し込む（先着30件）</a></p>
+    <p class="cta-note">無料｜クレジットカード不要｜入力は3分ほど｜24時間以内にメールでお届け</p>
+    <p class="note">※結果は目安です。実際の検索表示とは異なる場合があります。売上を保証するものではありません。</p>
+  </section>
+</main>
+
+<footer>出品のしたくAI｜作品はそのまま。価格と伝え方を整えるお手伝い<br>売上を保証するものではありません</footer>
+<a class="sticky-cta" href="https://tally.so/r/jeB8P6?utm_source=handmade_price_calculator&amp;utm_medium=tool&amp;utm_campaign=tag-checker&amp;utm_content=free_diagnosis_sticky">1作品無料診断に申し込む（先着30件）<small>無料｜クレジットカード不要｜入力は3分ほど｜24時間以内にメールでお届け</small></a>
+<p class="privacy-note" style="font-size:12px;text-align:center;padding:16px 20px;">アクセス解析にGoogle Analyticsを使用しています。ツールへの入力値は送信されません。</p>
+
+<script>
+(function () {
+  'use strict';
+
+  var tagsInput = document.getElementById('tags');
+  var nameInput = document.getElementById('product-name');
+  var checkButton = document.getElementById('check-button');
+  var resultBody = document.getElementById('result-body');
+  var placeholder = document.getElementById('result-placeholder');
+  var copyArea = document.getElementById('copy-area');
+  var dedupedEl = document.getElementById('deduped-tags');
+  var copyButton = document.getElementById('copy-button');
+  var copyStatus = document.getElementById('copy-status');
+  var dedupedText = '';
+
+  function normalizeTag(raw) {
+    return String(raw)
+      .replace(/[\u3000\t\r\n]+/g, ' ')
+      .trim()
+      .replace(/^#+/, '')
+      .replace(/#/g, '')
+      .trim();
+  }
+
+  function parseTags(text) {
+    // 1行1個／カンマ・読点・空白区切り
+    return String(text)
+      .split(/[\r\n,、，\u3000 \t]+/)
+      .map(normalizeTag)
+      .filter(function (t) { return t.length > 0; });
+  }
+
+  function isSymbolOnly(tag) {
+    // 文字・数字を含まないもの
+    return !/[0-9A-Za-z\u3040-\u30FF\u3400-\u9FFF]/.test(tag);
+  }
+
+  function addLine(parent, text, className) {
+    var p = document.createElement('p');
+    if (className) p.className = className;
+    p.textContent = text;
+    parent.appendChild(p);
+    return p;
+  }
+
+  function addRow(parent, label, value, className) {
+    var p = document.createElement('p');
+    p.className = 'row';
+    var a = document.createElement('span');
+    a.textContent = label;
+    var b = document.createElement('span');
+    if (className) b.className = className;
+    b.textContent = value;
+    p.appendChild(a);
+    p.appendChild(document.createTextNode('：'));
+    p.appendChild(b);
+    parent.appendChild(p);
+  }
+
+  function check() {
+    var tags = parseTags(tagsInput.value);
+    var productName = normalizeTag(nameInput.value || '');
+
+    while (resultBody.firstChild) resultBody.removeChild(resultBody.firstChild);
+    if (placeholder) placeholder.hidden = true;
+    copyStatus.textContent = '';
+
+    var deductions = [];
+    var score = 100;
+
+    function deduct(points, reason) {
+      score -= points;
+      deductions.push('−' + points + '点：' + reason);
+    }
+
+    // 完全重複
+    var seen = {};
+    var duplicates = [];
+    var deduped = [];
+    tags.forEach(function (tag) {
+      if (Object.prototype.hasOwnProperty.call(seen, tag)) {
+        if (duplicates.indexOf(tag) === -1) duplicates.push(tag);
+      } else {
+        seen[tag] = true;
+        deduped.push(tag);
+      }
+    });
+    if (duplicates.length > 0) {
+      deduct(Math.min(30, duplicates.length * 10), '完全重複が' + duplicates.length + '種類あります');
+    }
+    // 個数判定は重複を除いた個数で見る
+    var count = deduped.length;
+    var countLabel;
+    if (count === 0) {
+      countLabel = '0個（要入力）';
+      deduct(100, 'タグが入力されていません');
+    } else if (count >= 1 && count <= 4) {
+      countLabel = count + '個（少なめ）';
+      deduct(15, 'タグが少なめです（1〜4個）');
+    } else if (count >= 5 && count <= 10) {
+      countLabel = count + '個（適正目安）';
+    } else {
+      countLabel = count + '個（多め）';
+      deduct(10, 'タグが多めです（11個以上）。販売先の上限を確認してください');
+    }
+
+
+    // 長すぎ・短すぎ・記号のみ（重複除去後で判定）
+    var tooLong = deduped.filter(function (t) { return t.length > 20; });
+    var tooShort = deduped.filter(function (t) { return t.length === 1; });
+    var symbolOnly = deduped.filter(isSymbolOnly);
+    if (tooLong.length > 0) deduct(Math.min(20, tooLong.length * 5), '20文字を超えるタグが' + tooLong.length + '個あります');
+    if (tooShort.length > 0) deduct(Math.min(15, tooShort.length * 5), '1文字のタグが' + tooShort.length + '個あります');
+    if (symbolOnly.length > 0) deduct(Math.min(20, symbolOnly.length * 10), '記号のみのタグが' + symbolOnly.length + '個あります');
+
+    // 似すぎ（部分一致ペア）
+    var partialPairs = [];
+    for (var i = 0; i < deduped.length; i++) {
+      for (var j = i + 1; j < deduped.length; j++) {
+        var a = deduped[i], b = deduped[j];
+        if (a !== b && (a.indexOf(b) !== -1 || b.indexOf(a) !== -1)) {
+          partialPairs.push(a + ' ／ ' + b);
+        }
+      }
+    }
+    if (partialPairs.length > 0) {
+      deduct(Math.min(20, partialPairs.length * 5), '似すぎ（部分一致）のペアが' + partialPairs.length + '組あります');
+    }
+
+    // 商品名との重複
+    var nameOverlap = [];
+    if (productName) {
+      deduped.forEach(function (tag) {
+        if (tag && productName.indexOf(tag) !== -1) nameOverlap.push(tag);
+      });
+      // 商品名との重なりは良否が意図によるため減点せず、確認用に表示のみ
+    }
+
+    if (score < 0) score = 0;
+
+    var big = document.createElement('p');
+    big.className = 'big';
+    big.textContent = score + '点（100点満点の目安）';
+    resultBody.appendChild(big);
+
+    addRow(resultBody, 'タグの個数', countLabel, count >= 5 && count <= 10 ? 'ok' : 'warn');
+    if (count >= 11) addLine(resultBody, '販売先の上限を確認してください。', 'warn');
+    addRow(resultBody, '入力されたタグ総数', tags.length + '個');
+
+    if (duplicates.length > 0) {
+      addLine(resultBody, '完全重複：' + duplicates.join('、'), 'warn');
+    } else if (count > 0) {
+      addLine(resultBody, '完全重複：なし', 'ok');
+    }
+    if (tooLong.length > 0) addLine(resultBody, '長すぎ（20文字超の目安）：' + tooLong.join('、'), 'warn');
+    if (tooShort.length > 0) addLine(resultBody, '短すぎ（1文字）：' + tooShort.join('、'), 'warn');
+    if (symbolOnly.length > 0) addLine(resultBody, '記号のみ：' + symbolOnly.join('、'), 'warn');
+    if (partialPairs.length > 0) {
+      addLine(resultBody, '似すぎ（部分一致）：' + partialPairs.join('；'), 'warn');
+    } else if (count > 0) {
+      addLine(resultBody, '似すぎ（部分一致）：なし', 'ok');
+    }
+    if (productName) {
+      if (nameOverlap.length > 0) {
+        addLine(resultBody, '商品名にもあるタグ（確認用）：' + nameOverlap.join('、'), 'note');
+      } else {
+        addLine(resultBody, '商品名にもあるタグ：なし', 'ok');
+      }
+    }
+
+    addLine(resultBody, 'スコアの根拠（減点方式）', 'result-label');
+    if (deductions.length === 0) {
+      addLine(resultBody, '減点なし', 'ok');
+    } else {
+      deductions.forEach(function (d) { addLine(resultBody, d, 'note'); });
+    }
+    addLine(resultBody, '※結果は目安です。実際の検索表示とは異なる場合があります。売上を保証するものではありません。', 'note');
+
+    dedupedText = deduped.join('\n');
+    dedupedEl.textContent = dedupedText;
+    copyArea.hidden = deduped.length === 0;
+  }
+
+  checkButton.addEventListener('click', check);
+
+  copyButton.addEventListener('click', function () {
+    if (!dedupedText) {
+      copyStatus.textContent = 'コピーするタグがありません。先にチェックしてください。';
+      return;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(dedupedText).then(function () {
+        copyStatus.textContent = 'コピーしました。';
+      }).catch(function () {
+        copyStatus.textContent = 'コピーできませんでした。上のタグ一覧を選択して手動でコピーしてください。';
+      });
+    } else {
+      copyStatus.textContent = 'このブラウザでは自動コピーに対応していません。上のタグ一覧を選択して手動でコピーしてください。';
+    }
+  });
+})();
+</script>
+<script src="../reveal.js" defer></script>
+</body>
+</html>
