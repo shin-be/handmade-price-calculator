@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FAF6EF">
+<title>ハンドメイド 色違い・バリエーション表示チェック｜バリエーションの案内を無料で確認</title>
+<meta name="description" content="ハンドメイド販売の色違い・サイズ違い・素材違いなどバリエーション表示を、8項目の自己チェックで無料確認。商品説明文を貼ると関連する案内の有無も目安として補助表示。登録不要、入力は送信されません。">
+<link rel="canonical" href="https://shin-be.github.io/handmade-price-calculator/variation-check/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ハンドメイド 色違い・バリエーション表示チェック｜バリエーションの案内を無料で確認">
+<meta property="og:description" content="選べる色・種類の一覧、色味の差への注意、価格差、在庫・受注可否、注文時の選び方、写真とバリエーションの対応、仕様差、品切れ・問い合わせ先など8項目を無料で自己チェック。登録不要、入力は送信されません。">
+<meta property="og:url" content="https://shin-be.github.io/handmade-price-calculator/variation-check/">
+<link rel="stylesheet" href="../style.css">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-10P26259W8"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-10P26259W8');
+</script>
+<style>
+textarea,input[type="text"]{width:100%;box-sizing:border-box;max-width:100%;}
+textarea{min-height:132px;padding:12px;line-height:1.6;}
+button{min-height:44px;box-sizing:border-box;max-width:100%;}
+label{display:block;margin:14px 0 6px;}
+.check-item{display:flex;align-items:flex-start;gap:10px;min-height:44px;box-sizing:border-box;margin:0;padding:10px 0;line-height:1.6;cursor:pointer;overflow-wrap:anywhere;}
+.check-item input[type="checkbox"]{width:22px;height:22px;min-width:22px;margin:2px 0 0;}
+.result ul{margin:6px 0 12px;padding-left:22px;line-height:1.7;overflow-wrap:anywhere;}
+</style>
+</head>
+<body>
+<header class="site-head">
+  <a class="logo" href="../">出品のしたく<span>AI</span></a>
+  <nav class="head-links" aria-label="関連リンク">
+    <a href="../">価格計算</a>
+    <a href="../title-checker/">商品名チェック</a>
+    <a href="https://www.instagram.com/shuppin.shitaku.ai/?utm_source=handmade_price_calculator&amp;utm_medium=tool&amp;utm_campaign=variation-check">Instagram</a>
+    <a href="https://note.com/shuppinshitakuai?utm_source=handmade_price_calculator&amp;utm_medium=tool&amp;utm_campaign=variation-check">note</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <p class="eyebrow">FREE VARIATION CHECK</p>
+  <h1>ハンドメイド 色違い・バリエーション表示チェック</h1>
+  <p class="sub">「何色から選べるの？」「色で価格は変わるの？」「注文のときにどう選べばいいの？」と迷わせないよう、色違い・サイズ違い・素材違いなどのバリエーション案内を、出品ページに書けているか8項目で確認できます。</p>
+
+  <div class="hero-visual" aria-hidden="true">
+    <svg viewBox="0 0 640 220" role="presentation" focusable="false" style="width:100%;height:auto;display:block">
+      <rect x="0" y="0" width="640" height="220" rx="24" fill="#F3E8D8"></rect>
+      <circle cx="528" cy="44" r="70" fill="#E8C9A8" opacity="0.65"></circle>
+      <circle cx="92" cy="190" r="62" fill="#D9C7E7" opacity="0.55"></circle>
+      <g stroke="#C9A87C" stroke-width="2">
+        <rect x="170" y="62" width="92" height="92" rx="12" fill="#E8A2A2"></rect>
+        <rect x="278" y="62" width="92" height="92" rx="12" fill="#A2C4E8"></rect>
+        <rect x="386" y="62" width="92" height="92" rx="12" fill="#FFFDF8" stroke-dasharray="7 6"></rect>
+      </g>
+      <g fill="none" stroke="#8A6D4B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.85">
+        <circle cx="216" cy="108" r="20"></circle>
+        <circle cx="324" cy="108" r="20"></circle>
+      </g>
+      <g fill="none" stroke="#8A6D4B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.8">
+        <polyline points="404,108 424,128 462,84"></polyline>
+      </g>
+      <g stroke="#8A6D4B" stroke-width="5" stroke-linecap="round" opacity="0.45">
+        <line x1="64" y1="78" x2="138" y2="78"></line>
+        <line x1="64" y1="102" x2="122" y2="102"></line>
+        <line x1="502" y1="96" x2="576" y2="96"></line>
+        <line x1="502" y1="120" x2="560" y2="120"></line>
+      </g>
+    </svg>
+  </div>
+
+  <div class="badges" aria-label="安心材料"><span>無料・登録不要</span><span>入力は送信されません</span><span>スマホで1分ほど</span></div>
+
+  <section class="problem" aria-labelledby="problem-title">
+    <p class="section-label">PROBLEM</p>
+    <h2 id="problem-title">こんなお悩みはありませんか？</h2>
+    <ul class="problem-list">
+      <li>選べる色・種類や、バリエーションごとの価格差・在庫を書き忘れている</li>
+      <li>写真がどの色・どの種類のものか分かりにくく、色味の差への注意も書けていない</li>
+      <li>注文時に備考欄や選択肢でどう指定すればよいか、案内が不足している</li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="tool-title">
+    <p class="section-label">VARIATION CHECK</p>
+    <h2 id="tool-title">色違い・バリエーション表示をチェック</h2>
+    <p class="note">出品ページにすでに書けている項目にチェックを入れてください。該当しない項目は、無理にチェックせず、そのまま未チェックで構いません。商品説明文を貼ると、関連する言葉が含まれているかを目安として補助表示します。このチェックは表示の有無を見るもので、実際の色味や在庫状況を断定したり、内容の適否や法令への適合を判断したりするものではありません。色味・在庫・価格などは、実際の商品や販売先の表示と合っているかご自身で確認してください。</p>
+
+    <label for="description">商品説明文（任意・案内の補助確認用）</label>
+    <textarea id="description" placeholder="例：カラーは赤・青・生成りの3色から選べます。モニター環境により色味が実物と異なる場合があります。大きいサイズは価格が変わります。在庫がない色は受注制作となります。ご希望の色は備考欄にご記入ください。掲載写真は赤の見本です。分からない点はメッセージでお問い合わせください。"></textarea>
+
+    <p class="note" id="check-group-label">自己チェック（8項目）</p>
+    <div role="group" aria-labelledby="check-group-label">
+      <label class="check-item" for="check-1"><input type="checkbox" id="check-1" data-label="選べる色・種類の一覧" data-next="まず、選べる色・種類を一覧で商品ページに書きましょう。色名だけでなく、種類やサイズの違いも分かるように並べると伝わりやすくなります。"><span>選べる色・種類の一覧を書いている</span></label>
+      <label class="check-item" for="check-2"><input type="checkbox" id="check-2" data-label="色名と実物の色味の差への注意" data-next="モニター環境や撮影条件、個体差により、色名や写真と実物の色味に差が出る場合があることを一文で書きましょう。実際の色味を断定する表現は避けましょう。"><span>色名と実物の色味の差（モニター差・個体差）への注意を書いている</span></label>
+      <label class="check-item" for="check-3"><input type="checkbox" id="check-3" data-label="バリエーションごとの価格差" data-next="バリエーションごとに価格が変わる場合は、その差や追加料金の目安を書きましょう。価格差がない場合も、その旨を書くと迷わせません。"><span>バリエーションごとの価格差を書いている</span></label>
+      <label class="check-item" for="check-4"><input type="checkbox" id="check-4" data-label="バリエーションごとの在庫・受注可否" data-next="バリエーションごとに在庫の有無や、受注制作ができるかどうかを書きましょう。在庫状況は変わるため、最新の表示と合っているか確認しましょう。"><span>バリエーションごとの在庫・受注可否を書いている</span></label>
+      <label class="check-item" for="check-5"><input type="checkbox" id="check-5" data-label="注文時の選び方（備考欄・選択肢の指定方法）" data-next="注文時に備考欄へ書くのか、選択肢から選ぶのかなど、指定方法を手順として書きましょう。記入例を添えると伝わりやすくなります。"><span>注文時の選び方（備考欄・選択肢の指定方法）を書いている</span></label>
+      <label class="check-item" for="check-6"><input type="checkbox" id="check-6" data-label="写真がどのバリエーションのものか" data-next="掲載写真がどの色・種類のものか、写真の近くや説明文で分かるようにしましょう。見本写真の場合は、その旨も書きましょう。"><span>写真がどのバリエーションのものか分かるようにしている</span></label>
+      <label class="check-item" for="check-7"><input type="checkbox" id="check-7" data-label="バリエーションごとの仕様差（サイズ・素材・付属品）" data-next="バリエーションごとにサイズ・素材・付属品などの仕様差がある場合は、違いを分けて書きましょう。差がない部分は無理に書く必要はありません。"><span>バリエーションごとの仕様差（サイズ・素材・付属品）を書いている</span></label>
+      <label class="check-item" for="check-8"><input type="checkbox" id="check-8" data-label="品切れ・再販予定／希望色がない場合の問い合わせ先" data-next="品切れや再販予定の案内と、希望の色・種類がない場合の問い合わせ先・連絡方法を書きましょう。個人の連絡先は無理に公開せず、販売先の仕組みの範囲で書きましょう。"><span>品切れ・再販予定や、希望色がない場合の問い合わせ先を書いている</span></label>
+    </div>
+
+    <p>
+      <button type="button" id="check-button">色違い・バリエーション表示をチェックする</button>
+    </p>
+
+    <div class="result" id="result" aria-live="polite">
+      <p class="result-label">チェック結果（目安）</p>
+      <p class="note" id="result-placeholder">項目にチェックを入れて「色違い・バリエーション表示をチェックする」を押してください。何もチェックしなくても、未達項目の一覧を表示します。</p>
+      <div id="result-body"></div>
+    </div>
+
+    <p class="note">※結果は目安です。説明文の言葉の検出は補助表示であり、案内内容の十分さを断定するものではありません。このチェックは表示の有無を見るもので、実際の色味・在庫・価格の正確さや法令への適合を判断・保証するものではありません。売上を保証するものではありません。</p>
+    <p class="privacy-note">入力内容はこのページ内だけで処理し、送信されません。</p>
+  </section>
+
+  <section class="cta-wrap" aria-labelledby="offer-title-1">
+    <h2 id="offer-title-1">色違い・バリエーション表示だけでなく、作品全体を見直したい方へ</h2>
+    <p>1作品無料診断では、出品ページの見直しポイントをメールでお届けします。先着30件です。</p>
+    <p><a class="cta" href="https://tally.so/r/jeB8P6?utm_source=handmade_price_calculator&amp;utm_medium=tool&amp;utm_campaign=variation-check&amp;utm_content=free_diagnosis">1作品無料診断に申し込む（先着30件）</a></p>
+    <p class="cta-note">無料｜クレジットカード不要｜入力は3分ほど｜24時間以内にメールでお届け</p>
+  </section>
+
+  <section aria-labelledby="how-title">
+    <p class="section-label">HOW TO USE</p>
+    <h2 id="how-title">使い方（3ステップ）</h2>
+    <div class="steps">
+      <div><b>STEP 1</b>貼る・選ぶ：商品説明文を貼り（任意）、すでに書けている項目にチェックを入れます。</div>
+      <div><b>STEP 2</b>見る：達成数と簡易スコア、未チェック項目、説明文に見つかった案内を確認します。</div>
+      <div><b>STEP 3</b>整える：「次の一手」を1つだけ商品ページに反映し、無理のない範囲で少しずつ整えます。</div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="faq-title">
+    <p class="section-label">FAQ</p>
+    <h2 id="faq-title">よくある質問</h2>
+    <h3>色味の差はどう書けばよいですか？</h3>
+    <p>モニター環境や撮影条件、個体差により、写真や色名と実物の色味に差が出る場合があることを一文で案内しましょう。実際の色味を断定する表現は避け、気になる場合の問い合わせ先も添えると伝わりやすくなります。</p>
+    <h3>入力した説明文は送信されますか？</h3>
+    <p>送信されません。チェックはこのページ内だけで行います。</p>
+    <h3>説明文に言葉が見つかれば十分ですか？</h3>
+    <p>言葉の検出は補助表示であり、内容の分かりやすさまで判定するものではありません。選べる色の一覧や注文時の選び方など具体的な内容が書けているかは、ご自身でも確認してください。</p>
+    <h3>バリエーションで価格差がない場合はどう案内すればよいですか？</h3>
+    <p>どの色・種類を選んでも価格が同じである旨を一文で書くと、価格差があるのか迷わせずに済みます。</p>
+    <h3>案内文案も作ってもらえますか？</h3>
+    <p>色違い・バリエーション表示の案内文案生成は有料プラン向けとして販売開始準備中です。無料ではチェックのみ行えます。料金は販売開始時に案内します。</p>
+    <h3>スコアが高ければ売れますか？</h3>
+    <p>スコアは案内の整い方を見るための目安です。※結果は目安です。売上を保証するものではありません。</p>
+  </section>
+
+  <section class="card" aria-labelledby="paid-title">
+    <p class="section-label">PAID PLAN</p>
+    <h2 id="paid-title">案内文案の生成は有料プラン向けです</h2>
+    <p>この無料ツールでは、色違い・バリエーション表示の8項目チェック、説明文の言葉の補助検出、簡易スコア（目安）のみ行います。</p>
+    <p>色違い・バリエーション表示の案内文案生成、商品名・説明文の改善案は有料プラン向けの機能として、現在は販売開始準備中です。料金は販売開始時に案内します。</p>
+  </section>
+
+  <section class="tools" aria-labelledby="tools-title">
+    <p class="section-label">OTHER TOOLS</p>
+    <h2 id="tools-title">あわせて使える無料ツール</h2>
+    <div class="tool-grid">
+      <a href="../"><b>価格計算（無料）</b><span>手元に残る額まで無料で計算</span></a>
+      <a href="../title-checker/"><b>商品名チェック（無料）</b><span>簡易スコアまで無料で確認</span></a>
+    </div>
+    <p class="note">
+      <a href="https://www.instagram.com/shuppin.shitaku.ai/?utm_source=handmade_price_calculator&amp;utm_medium=tool&amp;utm_campaign=variation-check">Instagram @shuppin.shitaku.ai</a>
+      ／
+      <a href="https://note.com/shuppinshitakuai?utm_source=handmade_price_calculator&amp;utm_medium=tool&amp;utm_campaign=variation-check">note</a>
+    </p>
+  </section>
+
+  <section class="final-cta" aria-labelledby="final-title">
+    <h2 id="final-title">出品前に、作品全体も一度チェック</h2>
+    <p>1作品無料診断は先着30件です。</p>
+    <p><a class="cta" href="https://tally.so/r/jeB8P6?utm_source=handmade_price_calculator&amp;utm_medium=tool&amp;utm_campaign=variation-check&amp;utm_content=free_diagnosis">1作品無料診断に申し込む（先着30件）</a></p>
+    <p class="cta-note">無料｜クレジットカード不要｜入力は3分ほど｜24時間以内にメールでお届け</p>
+    <p class="note">※結果は目安です。売上を保証するものではありません。</p>
+  </section>
+</main>
+
+<footer>出品のしたくAI｜作品はそのまま。価格と伝え方を整えるお手伝い<br>売上を保証するものではありません</footer>
+<a class="sticky-cta" href="https://tally.so/r/jeB8P6?utm_source=handmade_price_calculator&amp;utm_medium=tool&amp;utm_campaign=variation-check&amp;utm_content=free_diagnosis_sticky">1作品無料診断に申し込む（先着30件）<small>無料｜クレジットカード不要｜入力は3分ほど｜24時間以内にメールでお届け</small></a>
+<p class="privacy-note" style="font-size:12px;text-align:center;padding:16px 20px;">アクセス解析にGoogle Analyticsを使用しています。ツールへの入力値は送信されません。</p>
+
+<script>
+(function () {
+  'use strict';
+
+  var descriptionInput = document.getElementById('description');
+  var checkButton = document.getElementById('check-button');
+  var resultBody = document.getElementById('result-body');
+  var placeholder = document.getElementById('result-placeholder');
+  var checkboxes = [];
+  var i;
+  for (i = 1; i <= 8; i += 1) {
+    checkboxes.push(document.getElementById('check-' + i));
+  }
+
+  var keywordGroups = [
+    { label: '色・カラー', words: ['色違い', 'カラー', '色名', '色味', 'バリエーション', '種類'] },
+    { label: '価格差', words: ['価格差', '追加料金', '価格', '料金', '＋', '+'] },
+    { label: '在庫・品切れ', words: ['在庫', '品切れ', '売り切れ', '受注', '再販', '残り'] },
+    { label: '選び方・備考欄', words: ['備考欄', '選択', '選び方', '指定', 'ご希望', 'オプション'] },
+    { label: '写真・見本', words: ['写真', '見本', '画像', 'サンプル', '掲載写真'] },
+    { label: '仕様差・問い合わせ', words: ['サイズ', '素材', '付属品', '仕様', '問い合わせ', 'お問い合わせ', 'ご相談'] }
+  ];
+
+  function addLine(parent, text, className) {
+    var p = document.createElement('p');
+    if (className) p.className = className;
+    p.textContent = text;
+    parent.appendChild(p);
+    return p;
+  }
+
+  function addList(parent, items) {
+    var ul = document.createElement('ul');
+    items.forEach(function (item) {
+      var li = document.createElement('li');
+      li.textContent = item;
+      ul.appendChild(li);
+    });
+    parent.appendChild(ul);
+  }
+
+  function detectKeywords(text) {
+    var found = [];
+    keywordGroups.forEach(function (group) {
+      var hit = group.words.some(function (word) {
+        return text.indexOf(word) !== -1;
+      });
+      if (hit) found.push(group.label);
+    });
+    return found;
+  }
+
+  function check() {
+    var total = checkboxes.length;
+    var checked = checkboxes.filter(function (box) { return box.checked; });
+    var unchecked = checkboxes.filter(function (box) { return !box.checked; });
+    var achieved = checked.length;
+    var score = Math.round((achieved / total) * 100);
+    var description = descriptionInput.value || '';
+
+    while (resultBody.firstChild) resultBody.removeChild(resultBody.firstChild);
+    if (placeholder) placeholder.hidden = true;
+
+    addLine(resultBody, '達成数：' + achieved + ' / ' + total + ' 項目');
+    addLine(resultBody, '簡易スコア（目安）：' + score + ' 点');
+
+    if (description.trim().length > 0) {
+      var found = detectKeywords(description);
+      addLine(resultBody, '説明文に見つかった案内（補助・目安）');
+      if (found.length > 0) {
+        addList(resultBody, found);
+      } else {
+        addLine(resultBody, '関連する言葉は見つかりませんでした。別の言い回しで書かれている場合もあります。', 'note');
+      }
+      addLine(resultBody, '※言葉が見つかることと、内容が十分に伝わることは同じではありません。選べる色・種類や注文時の選び方などの具体性はご自身でも確認してください。', 'note');
+    }
+
+    if (unchecked.length > 0) {
+      addLine(resultBody, '未チェック項目（' + unchecked.length + '件）');
+      addList(resultBody, unchecked.map(function (box) {
+        return box.getAttribute('data-label');
+      }));
+      addLine(resultBody, '次の一手：' + unchecked[0].getAttribute('data-next'));
+    } else {
+      addLine(resultBody, '未チェック項目はありません。8項目すべてにチェックが入っています。');
+      addLine(resultBody, '次の一手：実際の商品ページで、色・種類の一覧や在庫・価格の案内が最新の情報と合っているかを一度確認しましょう。');
+    }
+  }
+
+  checkButton.addEventListener('click', check);
+})();
+</script>
+<script src="../reveal.js" defer></script>
+</body>
+</html>
